@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Belajar Seru Kelas 1 SD - Semester 1</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #e8f7ff;
+      --bg-sun: #fff6d6;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-soft: #475569;
+      --shadow-soft: 0 10px 25px rgba(30, 41, 59, 0.08);
+      --shadow-btn: 0 5px 0 rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--text-main);
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, #ffe699 0%, transparent 24%),
+        radial-gradient(circle at 88% 14%, #c7f0ff 0%, transparent 28%),
+        linear-gradient(180deg, #eef9ff 0%, #fffdf5 60%, #f1fff4 100%);
+      padding: 20px 16px 48px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    /* Header Ceria */
+    .hero {
+      background: linear-gradient(135deg, #4f8cff 0%, #38bdf8 55%, #34d399 100%);
+      border-radius: 28px;
+      padding: 26px 22px;
+      color: #ffffff;
+      box-shadow: 0 14px 30px rgba(56, 189, 248, 0.28);
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .hero::after {
+      content: "⭐🌈🎈";
+      position: absolute;
+      right: 18px;
+      bottom: 10px;
+      font-size: 2rem;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .badge-kelas {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.24);
+      backdrop-filter: blur(6px);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: clamp(1.75rem, 4.5vw, 2.6rem);
+      line-height: 1.15;
+      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      font-size: clamp(0.98rem, 2.4vw, 1.12rem);
+      opacity: 0.96;
+      max-width: 640px;
+    }
+
+    .sound-btn {
+      border: none;
+      background: #ffffff;
+      color: #0f172a;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 12px 18px;
+      border-radius: 18px;
+      cursor: pointer;
+      box-shadow: var(--shadow-btn);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease;
+    }
+
+    .sound-btn:active {
+      transform: translateY(3px);
+    }
+
+    /* Filter Mapel Cepat */
+    .filter-bar {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      flex: 0 0 auto;
+      border: 2px solid transparent;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      padding: 10px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+      transition: all 0.18s ease;
+    }
+
+    .filter-chip:hover {
+      transform: translateY(-2px);
+    }
+
+    .filter-chip.active {
+      background: #1e293b;
+      color: #ffffff;
+    }
+
+    /* Grid Mata Pelajaran */
+    .mapel-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .mapel-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+      border: 3px solid var(--accent-soft, #e2e8f0);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .mapel-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(30, 41, 59, 0.12);
+    }
+
+    .mapel-card.hidden {
+      display: none;
+    }
+
+    .mapel-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .icon-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      background: var(--accent-soft, #f1f5f9);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .mapel-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.35rem;
+      line-height: 1.2;
+      color: var(--text-main);
+    }
+
+    .mapel-sub {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-soft);
+      margin-top: 3px;
+    }
+
+    /* Tombol Latihan Ramah Sentuhan Anak */
+    .latihan-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .latihan-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      background: var(--accent-color, #3b82f6);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 1.05rem;
+      padding: 14px 18px;
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--accent-dark, #1d4ed8);
+      transition: transform 0.14s ease, filter 0.14s ease;
+      min-height: 54px;
+    }
+
+    .latihan-btn:hover {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .latihan-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 var(--accent-dark, #1d4ed8);
+    }
+
+    .latihan-label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .star-status {
+      font-size: 1.2rem;
+      background: rgba(255, 255, 255, 0.22);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* Tema Warna Tiap Mapel */
+    .theme-bindo {
+      --accent-color: #ff6b6b;
+      --accent-dark: #c93b3b;
+      --accent-soft: #ffe5e5;
+    }
+
+    .theme-pkn {
+      --accent-color: #f59e0b;
+      --accent-dark: #b45309;
+      --accent-soft: #fef3c7;
+    }
+
+    .theme-pai {
+      --accent-color: #10b981;
+      --accent-dark: #047857;
+      --accent-soft: #d1fae5;
+    }
+
+    .theme-pjok {
+      --accent-color: #f97316;
+      --accent-dark: #c2410c;
+      --accent-soft: #ffedd5;
+    }
+
+    .theme-plbj {
+      --accent-color: #8b5cf6;
+      --accent-dark: #5b21b6;
+      --accent-soft: #ede9fe;
+    }
+
+    .theme-matematika {
+      --accent-color: #0ea5e9;
+      --accent-dark: #0369a1;
+      --accent-soft: #e0f2fe;
+    }
+
+    .footer-note {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      background: rgba(255, 255, 255, 0.75);
+      padding: 14px 18px;
+      border-radius: 18px;
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 20px 16px;
+        border-radius: 22px;
+      }
+      .mapel-card {
+        padding: 16px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <div class="badge-kelas">🎒 Kelas 1 SD • Semester 1</div>
+          <h1>Ayo Bermain &amp; Belajar!</h1>
+          <p>Pilih mata pelajaran lalu ketuk latihan yang ingin kamu kerjakan. Semangat ya, jagoan cilik!</p>
+        </div>
+        <button class="sound-btn" id="soundToggle" type="button" aria-pressed="true">
+          <span id="soundIcon">🔊</span>
+          <span id="soundText">Suara: Aktif</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="filter-bar" aria-label="Filter Mata Pelajaran">
+      <button class="filter-chip active" data-filter="all" type="button">✨ Semua Mapel</button>
+      <button class="filter-chip" data-filter="b-indo" type="button">📖 Bahasa Indonesia</button>
+      <button class="filter-chip" data-filter="pkn" type="button">🇮🇩 PKN</button>
+      <button class="filter-chip" data-filter="pai" type="button">🕌 PAI</button>
+      <button class="filter-chip" data-filter="pjok" type="button">⚽ PJOK</button>
+      <button class="filter-chip" data-filter="plbj" type="button">🏛️ PLBJ</button>
+      <button class="filter-chip" data-filter="matematika" type="button">🔢 Matematika</button>
+    </nav>
+
+    <main class="mapel-grid" id="mapelGrid"></main>
+
+    <footer class="footer-note">
+      💡 Tips: Ketuk salah satu tombol latihan untuk membuka soal. Tanda ⭐ akan muncul setelah latihan diklik.
+    </footer>
+  </div>
+
+  <script>
+    const daftarMapel = [
+      {
+        id: "b-indo",
+        nama: "Bahasa Indonesia",
+        icon: "📖",
+        tema: "theme-bindo",
+        latihan: [
+          { label: "Latihan 1", file: "./b-indo/lat1.html" },
+          { label: "Latihan 2", file: "./b-indo/lat2.html" },
+          { label: "Latihan 3", file: "./b-indo/lat3.html" }
+        ]
+      },
+      {
+        id: "pkn",
+        nama: "PKN",
+        icon: "🇮🇩",
+        tema: "theme-pkn",
+        latihan: [
+          { label: "Latihan 1", file: "./pkn/lat1.html" },
+          { label: "Latihan 2", file: "./pkn/lat2.html" },
+          { label: "Latihan 3", file: "./pkn/lat3.html" }
+        ]
+      },
+      {
+        id: "pai",
+        nama: "PAI",
+        icon: "🕌",
+        tema: "theme-pai",
+        latihan: [
+          { label: "Latihan 1", file: "./pai/lat1.html" },
+          { label: "Latihan 2", file: "./pai/lat2.html" },
+          { label: "Latihan 3", file: "./pai/lat3.html" }
+        ]
+      },
+      {
+        id: "pjok",
+        nama: "PJOK",
+        icon: "⚽",
+        tema: "theme-pjok",
+        latihan: [
+          { label: "Latihan 1", file: "./pjok/lat1.html" },
+          { label: "Latihan 2", file: "./pjok/lat2.html" }
+        ]
+      },
+      {
+        id: "plbj",
+        nama: "PLBJ",
+        icon: "🏛️",
+        tema: "theme-plbj",
+        latihan: [
+          { label: "Latihan 1", file: "./plbj/lat1.html" },
+          { label: "Latihan 2", file: "./plbj/lat2.html" }
+        ]
+      },
+      {
+        id: "matematika",
+        nama: "Matematika",
+        icon: "🔢",
+        tema: "theme-matematika",
+        latihan: [
+          { label: "Latihan 1", file: "./matematika/lat1.html" },
+          { label: "Latihan 2", file: "./matematika/lat2.html" },
+          { label: "Latihan 3", file: "./matematika/lat3.html" }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = "kelas1_smt1_diklik_v1";
+    let suaraAktif = true;
+
+    function getDiklik() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch {
+        return {};
+      }
+    }
+
+    function tandaiDiklik(path) {
+      const data = getDiklik();
+      data[path] = true;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      } catch {
+        // Abaikan jika penyimpanan browser dibatasi
+      }
+    }
+
+    function bunyiPop() {
+      if (!suaraAktif) return;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return;
+      try {
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(520, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(780, ctx.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.12, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.13);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.14);
+      } catch {
+        // Abaikan jika audio diblokir browser
+      }
+    }
+
+    function renderKartu() {
+      const grid = document.getElementById("mapelGrid");
+      const diklik = getDiklik();
+      grid.innerHTML = "";
+
+      daftarMapel.forEach((mapel) => {
+        const card = document.createElement("section");
+        card.className = `mapel-card ${mapel.tema}`;
+        card.dataset.mapel = mapel.id;
+
+        const tombolHtml = mapel.latihan
+          .map((item) => {
+            const sudah = Boolean(diklik[item.file]);
+            return `
+              <a class="latihan-btn" href="${item.file}" data-file="${item.file}">
+                <span class="latihan-label">
+                  <span>▶</span>
+                  <span>${item.label}</span>
+                </span>
+                <span class="star-status">${sudah ? "⭐ Dibuka" : "Mulai"}</span>
+              </a>
+            `;
+          })
+          .join("");
+
+        card.innerHTML = `
+          <div class="mapel-header">
+            <div class="icon-box" aria-hidden="true">${mapel.icon}</div>
+            <div>
+              <h2 class="mapel-title">${mapel.nama}</h2>
+              <div class="mapel-sub">${mapel.latihan.length} Paket Latihan</div>
+            </div>
+          </div>
+          <div class="latihan-list">${tombolHtml}</div>
+        `;
+
+        grid.appendChild(card);
+      });
+
+      document.querySelectorAll(".latihan-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const file = btn.getAttribute("data-file");
+          tandaiDiklik(file);
+          bunyiPop();
+          const badge = btn.querySelector(".star-status");
+          if (badge) badge.textContent = "⭐ Dibuka";
+        });
+      });
+    }
+
+    // Filter mata pelajaran
+    document.querySelectorAll(".filter-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        bunyiPop();
+        document.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+
+        const target = chip.getAttribute("data-filter");
+        document.querySelectorAll(".mapel-card").forEach((card) => {
+          const cocok = target === "all" || card.dataset.mapel === target;
+          card.classList.toggle("hidden", !cocok);
+        });
+      });
+    });
+
+    // Tombol suara
+    const soundToggle = document.getElementById("soundToggle");
+    soundToggle.addEventListener("click", () => {
+      suaraAktif = !suaraAktif;
+      soundToggle.setAttribute("aria-pressed", String(suaraAktif));
+      document.getElementById("soundIcon").textContent = suaraAktif ? "🔊" : "🔇";
+      document.getElementById("soundText").textContent = suaraAktif ? "Suara: Aktif" : "Suara: Mati";
+      if (suaraAktif) bunyiPop();
+    });
+
+    renderKartu();
+  </script>
+</body>
+</html>

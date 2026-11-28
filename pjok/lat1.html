@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal PJOK Kelas 1 SD - Semester 1 (Kurikulum Merdeka)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #E0F4FF;
+      --bg-cream: #FFFDF7;
+      --primary: #FF6B35;
+      --primary-dark: #E0521E;
+      --secondary: #2EC4B6;
+      --secondary-dark: #209E92;
+      --accent-yellow: #FFBE0B;
+      --accent-blue: #3A86FF;
+      --accent-purple: #8338EC;
+      --success: #22C55E;
+      --success-bg: #DCFCE7;
+      --danger: #EF4444;
+      --danger-bg: #FEE2E2;
+      --text-main: #1E293B;
+      --text-muted: #64748B;
+      --card-shadow: 0 8px 24px rgba(30, 41, 59, 0.08);
+      --border-radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #E0F4FF 0%, #F0FDF4 50%, #FFF7ED 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 60px;
+    }
+
+    h1, h2, h3, .badge, .btn {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Header Banner */
+    .hero-header {
+      background: linear-gradient(120deg, #3A86FF 0%, #2EC4B6 100%);
+      color: white;
+      padding: 24px 20px 32px;
+      border-bottom-left-radius: 32px;
+      border-bottom-right-radius: 32px;
+      box-shadow: 0 10px 25px rgba(58, 134, 255, 0.25);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::before {
+      content: "⚽ 🏃‍♂️ 🤸‍♀️ 🏅 🏀";
+      position: absolute;
+      top: 8px;
+      left: 0;
+      right: 0;
+      font-size: 20px;
+      opacity: 0.25;
+      letter-spacing: 24px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(4px);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero-header h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      text-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      margin-bottom: 6px;
+    }
+
+    .hero-header p {
+      font-size: 1.05rem;
+      opacity: 0.95;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    /* Student Name Bar */
+    .student-bar {
+      max-width: 1240px;
+      margin: -20px auto 24px;
+      padding: 0 20px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .student-card {
+      background: white;
+      border-radius: 20px;
+      padding: 16px 24px;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      border: 3px solid #BAE6FD;
+    }
+
+    .student-input-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 260px;
+    }
+
+    .student-input-group label {
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: #0369A1;
+      white-space: nowrap;
+    }
+
+    .student-input-group input {
+      width: 100%;
+      max-width: 280px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      border: 2px solid #CBD5E1;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .student-input-group input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .quiz-info-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .info-pill {
+      background: #F1F5F9;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Main Layout: Questions Left + Sticky Sidebar Right */
+    .main-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Result Score Banner (Hidden until submitted) */
+    .score-banner {
+      display: none;
+      background: white;
+      border-radius: 26px;
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+      border: 4px solid var(--accent-yellow);
+      text-align: center;
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .score-banner.visible {
+      display: block;
+    }
+
+    .score-trophy {
+      font-size: 3.5rem;
+      margin-bottom: 8px;
+    }
+
+    .score-title {
+      font-size: 1.6rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    .score-number-box {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #FFBE0B 0%, #FB5607 100%);
+      color: white;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      margin: 14px auto;
+      box-shadow: 0 8px 20px rgba(251, 86, 7, 0.3);
+      border: 5px solid #FFFBEB;
+    }
+
+    .score-number-box span.big-num {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .score-number-box span.label-num {
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0.95;
+      margin-top: 4px;
+    }
+
+    .score-stats {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin: 16px 0 20px;
+    }
+
+    .stat-chip {
+      padding: 10px 20px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .stat-correct {
+      background: var(--success-bg);
+      color: #15803D;
+    }
+
+    .stat-wrong {
+      background: var(--danger-bg);
+      color: #B91C1C;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .question-card {
+      background: white;
+      border-radius: var(--border-radius);
+      padding: 24px 26px;
+      box-shadow: var(--card-shadow);
+      border: 3px solid #E2E8F0;
+      transition: transform 0.2s, border-color 0.2s;
+      scroll-margin-top: 24px;
+    }
+
+    .question-card:hover {
+      border-color: #93C5FD;
+    }
+
+    .question-card.card-correct {
+      border-color: var(--success);
+      background: #F0FDF4;
+    }
+
+    .question-card.card-wrong {
+      border-color: var(--danger);
+      background: #FEF2F2;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .q-number-badge {
+      background: var(--accent-blue);
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 6px 16px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .q-topic-tag {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #0284C7;
+      background: #E0F2FE;
+      padding: 5px 12px;
+      border-radius: 10px;
+    }
+
+    .q-body-grid {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .q-body-grid.no-image {
+      display: block;
+    }
+
+    .q-illustration {
+      flex-shrink: 0;
+      width: 175px;
+      height: 175px;
+      background: #F8FAFC;
+      border: 2.5px dashed #CBD5E1;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      position: relative;
+    }
+
+    .q-illustration svg {
+      width: 140px;
+      height: 140px;
+    }
+
+    .q-illustration .img-caption {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #64748B;
+      margin-top: 2px;
+      text-align: center;
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.5;
+      color: #0F172A;
+    }
+
+    /* Options */
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: 2.5px solid #CBD5E1;
+      border-radius: 16px;
+      padding: 13px 18px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: #1E293B;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: #EFF6FF;
+      border-color: var(--accent-blue);
+      transform: translateX(4px);
+    }
+
+    .option-letter {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid #94A3B8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: #334155;
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+
+    .option-btn.selected {
+      background: #DBEAFE;
+      border-color: var(--accent-blue);
+      color: #1E3A8A;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: white;
+    }
+
+    /* Post-submit option states */
+    .option-btn.opt-correct-answer {
+      background: #DCFCE7 !important;
+      border-color: #16A34A !important;
+      color: #14532D !important;
+    }
+
+    .option-btn.opt-correct-answer .option-letter {
+      background: #16A34A !important;
+      border-color: #16A34A !important;
+      color: white !important;
+    }
+
+    .option-btn.opt-wrong-selected {
+      background: #FEE2E2 !important;
+      border-color: #DC2626 !important;
+      color: #7F1D1D !important;
+    }
+
+    .option-btn.opt-wrong-selected .option-letter {
+      background: #DC2626 !important;
+      border-color: #DC2626 !important;
+      color: white !important;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    /* Pembahasan Box */
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      padding: 15px 18px;
+      border-radius: 16px;
+      background: #FFFBEB;
+      border: 2px solid #FCD34D;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      color: #78350F;
+    }
+
+    .explanation-box.visible {
+      display: block;
+    }
+
+    .explanation-box strong.exp-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.02rem;
+      color: #B45309;
+      margin-bottom: 4px;
+    }
+
+    /* Sticky Side Navigation Panel */
+    .side-panel {
+      position: sticky;
+      top: 20px;
+      background: white;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--card-shadow);
+      border: 3px solid #BAE6FD;
+      max-height: calc(100vh - 40px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .side-panel-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0369A1;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .progress-summary {
+      background: #F1F5F9;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .progress-bar-track {
+      width: 100%;
+      height: 10px;
+      background: #CBD5E1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #3A86FF, #2EC4B6);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #475569;
+    }
+
+    .legend-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+
+    .dot-unanswered { background: #F1F5F9; border: 2px solid #CBD5E1; }
+    .dot-answered { background: #3A86FF; }
+    .dot-correct { background: #22C55E; }
+    .dot-wrong { background: #EF4444; }
+
+    /* Number Grid inside Side Panel */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      overflow-y: auto;
+      padding-right: 4px;
+      margin-bottom: 16px;
+      max-height: 360px;
+    }
+
+    .nav-grid::-webkit-scrollbar {
+      width: 6px;
+    }
+    .nav-grid::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 999px;
+    }
+
+    .nav-num-btn {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #475569;
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-num-btn:hover {
+      transform: scale(1.08);
+      border-color: var(--accent-blue);
+    }
+
+    .nav-num-btn.status-answered {
+      background: #3A86FF;
+      border-color: #2563EB;
+      color: white;
+    }
+
+    .nav-num-btn.status-correct {
+      background: #22C55E;
+      border-color: #16A34A;
+      color: white;
+    }
+
+    .nav-num-btn.status-wrong {
+      background: #EF4444;
+      border-color: #DC2626;
+      color: white;
+    }
+
+    /* Action Buttons */
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 16px;
+      font-size: 1.08rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);
+      color: white;
+      box-shadow: 0 6px 16px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-reset {
+      background: linear-gradient(135deg, #FF6B35 0%, #F77F00 100%);
+      color: white;
+      box-shadow: 0 6px 16px rgba(255, 107, 53, 0.3);
+      margin-top: 10px;
+    }
+
+    .btn-reset:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(255, 107, 53, 0.4);
+    }
+
+    .bottom-submit-wrap {
+      margin-top: 28px;
+      background: white;
+      padding: 24px;
+      border-radius: 22px;
+      text-align: center;
+      box-shadow: var(--card-shadow);
+      border: 3px solid #BAE6FD;
+    }
+
+    /* Custom Modal Alert */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 26px;
+      padding: 28px;
+      max-width: 420px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      border: 4px solid #3A86FF;
+      animation: popIn 0.25s ease;
+    }
+
+    .modal-box h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #0F172A;
+    }
+
+    .modal-box p {
+      font-size: 1rem;
+      color: #475569;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-cancel {
+      background: #E2E8F0;
+      color: #334155;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 960px) {
+      .main-container {
+        grid-template-columns: 1fr;
+      }
+      .side-panel {
+        position: sticky;
+        top: 10px;
+        z-index: 50;
+        max-height: none;
+        order: -1;
+      }
+      .nav-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 140px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .q-body-grid {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .q-illustration {
+        width: 100%;
+        height: 165px;
+      }
+      .nav-grid {
+        grid-template-columns: repeat(10, 1fr);
+      }
+      .hero-header h1 {
+        font-size: 1.55rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-header">
+    <div class="hero-tag">📚 Kurikulum Merdeka • Kelas 1 SD • Semester 1</div>
+    <h1>Latihan Soal Interaktif PJOK</h1>
+    <p>Ayo kerjakan 50 soal pilihan ganda dengan semangat! Perhatikan gambar dengan teliti dan pilih jawaban yang paling tepat.</p>
+  </header>
+
+  <div class="student-bar">
+    <div class="student-card">
+      <div class="student-input-group">
+        <label for="studentName">👦👧 Nama Siswa:</label>
+        <input type="text" id="studentName" placeholder="Tulis namamu di sini..." />
+      </div>
+      <div class="quiz-info-pills">
+        <div class="info-pill">📝 50 Soal</div>
+        <div class="info-pill">🔀 Soal & Pilihan Diacak</div>
+        <div class="info-pill">💡 Lengkap dengan Pembahasan</div>
+      </div>
+    </div>
+  </div>
+
+  <main class="main-container">
+    <!-- Left Column: Questions & Score Result -->
+    <div>
+      <section id="scoreBanner" class="score-banner">
+        <div class="score-trophy" id="scoreTrophy">🏆</div>
+        <h2 class="score-title" id="scoreGreeting">Hebat! Kamu Sudah Menyelesaikan Semua Soal!</h2>
+        <div class="score-number-box">
+          <span class="big-num" id="finalScoreText">100</span>
+          <span class="label-num">NILAI KAMU</span>
+        </div>
+        <div class="score-stats">
+          <div class="stat-chip stat-correct">✅ Benar: <span id="correctCountText">0</span></div>
+          <div class="stat-chip stat-wrong">❌ Salah: <span id="wrongCountText">0</span></div>
+        </div>
+        <p style="color:#475569; font-weight:700; margin-bottom:18px;" id="scoreMessage">
+          Gulir ke bawah untuk melihat pembahasan setiap soal, atau tekan tombol di bawah untuk mengulang dengan soal yang diacak kembali!
+        </p>
+        <button class="btn btn-reset" style="max-width: 320px;" onclick="resetAndShuffleQuiz()">
+          🔄 Ulangi Latihan (Acak Soal Baru)
+        </button>
+      </section>
+
+      <div id="questionsContainer" class="questions-list"></div>
+
+      <div class="bottom-submit-wrap" id="bottomActionWrap">
+        <p style="font-weight:700; color:#475569; margin-bottom:14px;">
+          Sudah yakin dengan semua jawabanmu? Yuk kumpulkan untuk melihat nilai dan pembahasannya!
+        </p>
+        <button class="btn btn-submit" style="max-width: 340px;" onclick="handleSubmitClick()">
+          ✅ Selesai & Lihat Nilai
+        </button>
+      </div>
+    </div>
+
+    <!-- Right Column: Sticky Navigation Panel -->
+    <aside class="side-panel" aria-label="Panel Navigasi Soal">
+      <div class="side-panel-title">
+        <span>🧭 Daftar Nomor Soal</span>
+        <span id="shuffleBadge" style="font-size:0.78rem; background:#E0F2FE; color:#0284C7; padding:3px 9px; border-radius:8px;">Acak #1</span>
+      </div>
+
+      <div class="progress-summary">
+        <div style="display:flex; justify-content:space-between;">
+          <span>Sudah Dikerjakan:</span>
+          <span id="answeredProgressText">0 / 50</span>
+        </div>
+        <div class="progress-bar-track">
+          <div class="progress-bar-fill" id="progressBarFill"></div>
+        </div>
+      </div>
+
+      <div class="legend-grid">
+        <div class="legend-item"><span class="legend-dot dot-unanswered"></span> Belum Dijawab</div>
+        <div class="legend-item"><span class="legend-dot dot-answered"></span> Sudah Dijawab</div>
+        <div class="legend-item"><span class="legend-dot dot-correct"></span> Jawaban Benar</div>
+        <div class="legend-item"><span class="legend-dot dot-wrong"></span> Jawaban Salah</div>
+      </div>
+
+      <div id="navGrid" class="nav-grid"></div>
+
+      <button id="sideSubmitBtn" class="btn btn-submit" onclick="handleSubmitClick()">
+        ✅ Selesai & Cek Nilai
+      </button>
+      <button id="sideResetBtn" class="btn btn-reset" onclick="resetAndShuffleQuiz()">
+        🔀 Acak Soal Ulang
+      </button>
+    </aside>
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="confirmModal" class="modal-overlay">
+    <div class="modal-box">
+      <div style="font-size:2.8rem; margin-bottom:8px;">🤔</div>
+      <h3 id="modalTitle">Masih Ada Soal Belum Dijawab!</h3>
+      <p id="modalDesc">Kamu baru mengerjakan 10 dari 50 soal. Apakah kamu yakin ingin langsung melihat nilai sekarang?</p>
+      <div class="modal-actions">
+        <button class="btn btn-cancel" onclick="closeModal()">Kembali Mengerjakan</button>
+        <button class="btn btn-submit" onclick="finalizeQuiz()">Ya, Lihat Nilai</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KUMPULAN ILUSTRASI SVG EDUKATIF & AKURAT SESUAI GERAKAN PJOK KELAS 1 SD
+    // =========================================================================
+    const SVG_ART = {
+      // 1. Anak Berjalan (Lokomotor)
+      walking: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="132" width="140" height="14" rx="7" fill="#BBF7D0"/>
+          <!-- Motion arrow -->
+          <path d="M22 28 H65 M57 21 L66 28 L57 35" stroke="#3A86FF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Back leg -->
+          <path d="M74 92 L58 124 L46 124" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <ellipse cx="44" cy="126" rx="8" ry="5" fill="#EF4444"/>
+          <!-- Front leg -->
+          <path d="M84 92 L102 124 L114 124" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <ellipse cx="116" cy="126" rx="8" ry="5" fill="#EF4444"/>
+          <!-- Torso -->
+          <rect x="67" y="54" width="26" height="42" rx="12" fill="#FF6B35"/>
+          <!-- Back arm -->
+          <path d="M70 62 L54 82" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Front arm -->
+          <path d="M90 62 L106 80" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="80" cy="36" r="16" fill="#FDBA74"/>
+          <path d="M64 33 C64 20, 96 20, 96 33 C92 26, 68 26, 64 33 Z" fill="#1E293B"/>
+          <circle cx="85" cy="35" r="2.2" fill="#1E293B"/>
+          <path d="M82 42 Q86 45 90 41" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 2. Anak Berlari (Lokomotor cepat)
+      running: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="134" width="140" height="12" rx="6" fill="#FED7AA"/>
+          <!-- Speed lines -->
+          <line x1="16" y1="54" x2="40" y2="54" stroke="#3A86FF" stroke-width="3" stroke-linecap="round"/>
+          <line x1="12" y1="70" x2="34" y2="70" stroke="#3A86FF" stroke-width="3" stroke-linecap="round"/>
+          <line x1="18" y1="86" x2="38" y2="86" stroke="#3A86FF" stroke-width="3" stroke-linecap="round"/>
+          <!-- Back leg kicked up -->
+          <path d="M74 90 L52 104 L38 92" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <ellipse cx="35" cy="90" rx="7" ry="5" fill="#FACC15"/>
+          <!-- Front leg striding -->
+          <path d="M86 90 L108 106 L116 126" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <ellipse cx="120" cy="127" rx="8" ry="5" fill="#FACC15"/>
+          <!-- Leaning torso -->
+          <g transform="rotate(14 80 74)">
+            <rect x="68" y="52" width="25" height="42" rx="12" fill="#EF4444"/>
+          </g>
+          <!-- Arms bent running -->
+          <path d="M72 60 L54 72 L62 84" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M92 60 L110 52 L116 40" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Head -->
+          <circle cx="88" cy="35" r="16" fill="#FDBA74"/>
+          <path d="M72 31 C73 18, 104 19, 104 32 C98 25, 78 25, 72 31 Z" fill="#1E293B"/>
+          <circle cx="94" cy="34" r="2.2" fill="#1E293B"/>
+          <path d="M90 41 Q95 45 99 41" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 3. Anak Melompat (Lokomotor ke atas/depan)
+      jumping: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="142" rx="34" ry="6" fill="#CBD5E1"/>
+          <!-- Upward arrows -->
+          <path d="M30 95 V55 M24 63 L30 54 L36 63" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M130 95 V55 M124 63 L130 54 L136 63" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Bent jumping legs -->
+          <path d="M72 84 L62 104 L70 118" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M88 84 L98 104 L90 118" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <ellipse cx="68" cy="120" rx="7" ry="4.5" fill="#FF6B35"/>
+          <ellipse cx="92" cy="120" rx="7" ry="4.5" fill="#FF6B35"/>
+          <!-- Torso -->
+          <rect x="67" y="46" width="26" height="40" rx="12" fill="#2EC4B6"/>
+          <!-- Arms raised up -->
+          <path d="M68 52 L48 32" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <path d="M92 52 L112 32" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="80" cy="28" r="15" fill="#FDBA74"/>
+          <path d="M65 25 C66 13, 94 13, 95 25 Z" fill="#1E293B"/>
+          <circle cx="75" cy="27" r="2" fill="#1E293B"/>
+          <circle cx="85" cy="27" r="2" fill="#1E293B"/>
+          <path d="M75 33 Q80 38 85 33" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 4. Anak Mengayun Lengan di Tempat (Nonlokomotor - mirip gambar soal no. 2)
+      swingArms: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="142" rx="36" ry="7" fill="#E2E8F0"/>
+          <!-- Dashed circular swing path -->
+          <path d="M52 50 A 38 38 0 1 0 118 68" stroke="#64748B" stroke-width="2.5" stroke-dasharray="4 4" fill="none"/>
+          <path d="M113 73 L119 67 L122 75" stroke="#64748B" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Standing legs -->
+          <rect x="69" y="92" width="10" height="42" rx="5" fill="#0284C7"/>
+          <rect x="81" y="92" width="10" height="42" rx="5" fill="#0369A1"/>
+          <ellipse cx="74" cy="136" rx="8" ry="5" fill="#78350F"/>
+          <ellipse cx="88" cy="136" rx="8" ry="5" fill="#78350F"/>
+          <!-- Torso (Blue tracksuit like uploaded doc) -->
+          <rect x="67" y="52" width="26" height="44" rx="11" fill="#0EA5E9"/>
+          <!-- Both arms swinging forward -->
+          <path d="M84 60 L124 52" stroke="#0284C7" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="126" cy="52" r="4.5" fill="#FDBA74"/>
+          <!-- Head facing right -->
+          <circle cx="80" cy="34" r="16" fill="#FDBA74"/>
+          <path d="M64 34 C62 18, 92 15, 95 28 C86 26, 74 28, 72 40 C66 40, 64 37, 64 34 Z" fill="#1E293B"/>
+          <circle cx="88" cy="33" r="2.2" fill="#1E293B"/>
+          <path d="M86 40 Q90 43 93 40" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 5. Anak Membungkuk Menyentuh Ujung Kaki (Nonlokomotor)
+      bending: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="138" width="128" height="10" rx="5" fill="#DCFCE7"/>
+          <!-- Curved bend arrow -->
+          <path d="M105 42 Q125 65 112 95" stroke="#FF6B35" stroke-width="3" stroke-dasharray="4 3" fill="none"/>
+          <path d="M108 89 L112 96 L118 91" stroke="#FF6B35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Straight standing legs -->
+          <rect x="54" y="84" width="12" height="48" rx="6" fill="#1E3A8A"/>
+          <ellipse cx="64" cy="134" rx="10" ry="5" fill="#EF4444"/>
+          <!-- Bent torso forward -->
+          <path d="M60 86 Q68 58 96 68" stroke="#3A86FF" stroke-width="22" stroke-linecap="round" fill="none"/>
+          <!-- Arms reaching down to toes -->
+          <path d="M92 70 L84 122" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head looking down -->
+          <circle cx="104" cy="84" r="14" fill="#FDBA74"/>
+          <path d="M92 76 C100 66, 118 72, 116 86 Z" fill="#1E293B"/>
+          <circle cx="100" cy="88" r="2" fill="#1E293B"/>
+        </svg>`,
+
+      // 6. Anak Memutar Pinggang / Badan di Tempat (Nonlokomotor)
+      twisting: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <ellipse cx="80" cy="142" rx="38" ry="7" fill="#E2E8F0"/>
+          <!-- Waist rotation arrows -->
+          <path d="M40 82 C40 94, 120 94, 120 82" stroke="#8338EC" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+          <path d="M114 78 L121 82 L115 88" stroke="#8338EC" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M46 78 L39 82 L45 88" stroke="#8338EC" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Legs apart -->
+          <path d="M72 92 L62 134" stroke="#1E3A8A" stroke-width="11" stroke-linecap="round"/>
+          <path d="M88 92 L98 134" stroke="#1E3A8A" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="60" cy="136" rx="8" ry="5" fill="#2EC4B6"/>
+          <ellipse cx="100" cy="136" rx="8" ry="5" fill="#2EC4B6"/>
+          <!-- Torso -->
+          <rect x="66" y="50" width="28" height="44" rx="12" fill="#FFBE0B"/>
+          <!-- Hands on hips -->
+          <path d="M66 58 L52 74 L66 82" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M94 58 L108 74 L94 82" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Head -->
+          <circle cx="80" cy="32" r="15" fill="#FDBA74"/>
+          <path d="M65 29 C66 17, 94 17, 95 29 Z" fill="#1E293B"/>
+          <circle cx="75" cy="31" r="2" fill="#1E293B"/>
+          <circle cx="85" cy="31" r="2" fill="#1E293B"/>
+          <path d="M75 37 Q80 41 85 37" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 7. Anak Pemanasan / Peregangan (Warm up - mirip gambar soal no. 19)
+      warmup: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="138" width="132" height="10" rx="5" fill="#FEF08A"/>
+          <!-- Sparkles -->
+          <text x="22" y="42" font-size="18">✨</text>
+          <text x="122" y="42" font-size="18">✨</text>
+          <!-- Legs -->
+          <rect x="67" y="94" width="10" height="40" rx="5" fill="#2563EB"/>
+          <rect x="83" y="94" width="10" height="40" rx="5" fill="#2563EB"/>
+          <ellipse cx="71" cy="136" rx="8" ry="4.5" fill="#1E293B"/>
+          <ellipse cx="89" cy="136" rx="8" ry="4.5" fill="#1E293B"/>
+          <!-- White singlet/sport shirt -->
+          <rect x="66" y="54" width="28" height="42" rx="11" fill="#38BDF8"/>
+          <!-- Arms stretched high above head clasping hands -->
+          <path d="M68 58 Q56 34 76 16" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <path d="M92 58 Q104 34 84 16" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" fill="none"/>
+          <circle cx="80" cy="15" r="5" fill="#FDBA74"/>
+          <!-- Head -->
+          <circle cx="80" cy="38" r="14" fill="#FDBA74"/>
+          <path d="M66 35 C67 24, 93 24, 94 35 Z" fill="#1E293B"/>
+          <circle cx="75" cy="37" r="2" fill="#1E293B"/>
+          <circle cx="85" cy="37" r="2" fill="#1E293B"/>
+          <path d="M76 43 Q80 46 84 43" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 8. Gerak Keseimbangan: Sikap Kapal Terbang / Berdiri Satu Kaki
+      balance: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="138" width="128" height="10" rx="5" fill="#DDD6FE"/>
+          <!-- Standing leg -->
+          <rect x="75" y="84" width="10" height="50" rx="5" fill="#1E3A8A"/>
+          <ellipse cx="82" cy="136" rx="9" ry="5" fill="#EF4444"/>
+          <!-- Extended back leg horizontal -->
+          <path d="M76 84 L30 78" stroke="#2563EB" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="27" cy="76" rx="5" ry="8" fill="#EF4444"/>
+          <!-- Horizontal torso (airplane pose) -->
+          <rect x="72" y="68" width="42" height="20" rx="10" fill="#2EC4B6"/>
+          <!-- Arms spread wide like airplane wings -->
+          <path d="M94 72 L76 42" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <path d="M94 84 L110 112" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="124" cy="76" r="14" fill="#FDBA74"/>
+          <path d="M112 70 C116 58, 136 60, 136 74 Z" fill="#1E293B"/>
+          <circle cx="129" cy="75" r="2" fill="#1E293B"/>
+          <path d="M126 81 Q130 84 133 81" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 9. Gerak Keseimbangan: Berjalan di Atas Garis Lurus / Balok Titian
+      balanceBeam: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- Balance beam -->
+          <rect x="14" y="124" width="132" height="12" rx="4" fill="#D97706"/>
+          <rect x="28" y="136" width="12" height="14" fill="#92400E"/>
+          <rect x="120" y="136" width="12" height="14" fill="#92400E"/>
+          <!-- Legs carefully stepping on beam -->
+          <path d="M74 84 L68 120" stroke="#1E3A8A" stroke-width="9" stroke-linecap="round"/>
+          <path d="M86 84 L92 120" stroke="#2563EB" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="68" cy="121" rx="7" ry="4" fill="#3A86FF"/>
+          <ellipse cx="94" cy="121" rx="7" ry="4" fill="#3A86FF"/>
+          <!-- Torso -->
+          <rect x="67" y="46" width="26" height="40" rx="11" fill="#FFBE0B"/>
+          <!-- Arms stretched sideways for balance -->
+          <path d="M67 56 L32 54" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <path d="M93 56 L128 54" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="80" cy="29" r="14" fill="#FDBA74"/>
+          <path d="M66 26 C67 14, 93 14, 94 26 Z" fill="#1E293B"/>
+          <circle cx="75" cy="28" r="2" fill="#1E293B"/>
+          <circle cx="85" cy="28" r="2" fill="#1E293B"/>
+          <path d="M76 34 Q80 37 84 34" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 10. Gerak Manipulatif: Melempar Bola
+      throwing: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="138" width="132" height="10" rx="5" fill="#BBF7D0"/>
+          <!-- Ball & arc -->
+          <path d="M98 34 Q122 24 138 42" stroke="#3A86FF" stroke-width="2.5" stroke-dasharray="4 3" fill="none"/>
+          <circle cx="138" cy="45" r="11" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+          <!-- Legs -->
+          <path d="M62 92 L50 134" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round"/>
+          <path d="M74 92 L88 134" stroke="#2563EB" stroke-width="10" stroke-linecap="round"/>
+          <ellipse cx="48" cy="136" rx="8" ry="4.5" fill="#1E293B"/>
+          <ellipse cx="90" cy="136" rx="8" ry="4.5" fill="#1E293B"/>
+          <!-- Torso -->
+          <rect x="55" y="52" width="26" height="42" rx="11" fill="#3A86FF"/>
+          <!-- Throwing arm -->
+          <path d="M78 58 L98 36" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Other arm -->
+          <path d="M56 60 L42 78" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="68" cy="34" r="15" fill="#FDBA74"/>
+          <path d="M53 31 C54 19, 82 19, 83 31 Z" fill="#1E293B"/>
+          <circle cx="74" cy="33" r="2" fill="#1E293B"/>
+          <path d="M72 39 Q76 42 79 39" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 11. Gerak Manipulatif: Menendang Bola
+      kicking: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="12" y="138" width="136" height="10" rx="5" fill="#BBF7D0"/>
+          <!-- Soccer ball -->
+          <circle cx="122" cy="122" r="14" fill="white" stroke="#1E293B" stroke-width="2.5"/>
+          <polygon points="122,115 128,120 126,127 118,127 116,120" fill="#1E293B"/>
+          <path d="M136 110 L146 102" stroke="#FF6B35" stroke-width="3" stroke-linecap="round"/>
+          <!-- Supporting leg -->
+          <rect x="56" y="90" width="11" height="44" rx="5.5" fill="#1E3A8A"/>
+          <ellipse cx="62" cy="136" rx="8" ry="4.5" fill="#EF4444"/>
+          <!-- Kicking leg -->
+          <path d="M70 90 L98 118" stroke="#2563EB" stroke-width="11" stroke-linecap="round"/>
+          <ellipse cx="101" cy="120" rx="8" ry="5" fill="#EF4444"/>
+          <!-- Torso -->
+          <rect x="52" y="50" width="26" height="42" rx="11" fill="#FF6B35"/>
+          <!-- Arms for balance -->
+          <path d="M52 58 L36 74" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <path d="M78 58 L94 72" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="65" cy="32" r="15" fill="#FDBA74"/>
+          <path d="M50 29 C51 17, 79 17, 80 29 Z" fill="#1E293B"/>
+          <circle cx="71" cy="31" r="2" fill="#1E293B"/>
+          <path d="M68 38 Q72 41 75 38" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 12. Gerak Manipulatif: Menangkap Bola
+      catching: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="14" y="138" width="132" height="10" rx="5" fill="#DCFCE7"/>
+          <!-- Incoming ball -->
+          <circle cx="116" cy="64" r="12" fill="#FFBE0B" stroke="#D97706" stroke-width="2"/>
+          <path d="M132 54 L144 48" stroke="#3A86FF" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Legs slightly bent ready -->
+          <path d="M60 92 L54 114 L58 134" stroke="#1E3A8A" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M74 92 L80 114 L76 134" stroke="#2563EB" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <ellipse cx="60" cy="136" rx="8" ry="4.5" fill="#2EC4B6"/>
+          <ellipse cx="78" cy="136" rx="8" ry="4.5" fill="#2EC4B6"/>
+          <!-- Torso -->
+          <rect x="54" y="52" width="26" height="42" rx="11" fill="#8338EC"/>
+          <!-- Two arms extended forward to catch -->
+          <path d="M76 62 L102 64" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <path d="M76 70 L102 70" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="67" cy="34" r="15" fill="#FDBA74"/>
+          <path d="M52 31 C53 19, 81 19, 82 31 Z" fill="#1E293B"/>
+          <circle cx="73" cy="33" r="2" fill="#1E293B"/>
+          <path d="M70 39 Q74 42 77 39" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 13. Menjaga Jarak Saat Berolahraga (Keselamatan)
+      safeDistance: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="138" width="140" height="10" rx="5" fill="#E0F2FE"/>
+          <!-- Distance double arrow between two kids -->
+          <path d="M56 76 H104 M62 71 L55 76 L62 81 M98 71 L105 76 L98 81" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <rect x="64" y="54" width="32" height="16" rx="6" fill="#DCFCE7"/>
+          <text x="80" y="65" font-size="9" font-weight="bold" fill="#15803D" text-anchor="middle">JARAK</text>
+          <!-- Kid 1 (Left) -->
+          <rect x="26" y="96" width="8" height="38" rx="4" fill="#1E3A8A"/>
+          <rect x="38" y="96" width="8" height="38" rx="4" fill="#1E3A8A"/>
+          <rect x="24" y="60" width="24" height="38" rx="10" fill="#FF6B35"/>
+          <circle cx="36" cy="44" r="13" fill="#FDBA74"/>
+          <path d="M23 41 C24 30, 48 30, 49 41 Z" fill="#1E293B"/>
+          <!-- Kid 2 (Right) -->
+          <rect x="114" y="96" width="8" height="38" rx="4" fill="#1E3A8A"/>
+          <rect x="126" y="96" width="8" height="38" rx="4" fill="#1E3A8A"/>
+          <rect x="112" y="60" width="24" height="38" rx="10" fill="#3A86FF"/>
+          <circle cx="124" cy="44" r="13" fill="#FDBA74"/>
+          <path d="M111 41 C112 30, 136 30, 137 41 Z" fill="#1E293B"/>
+        </svg>`,
+
+      // 14. Menekuk Lutut / Jongkok (Nonlokomotor)
+      squat: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <rect x="16" y="138" width="128" height="10" rx="5" fill="#FEF3C7"/>
+          <!-- Bent knees (squatting) -->
+          <path d="M74 96 L94 112 L76 134" stroke="#1E3A8A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <ellipse cx="80" cy="136" rx="9" ry="5" fill="#EF4444"/>
+          <!-- Torso upright -->
+          <rect x="62" y="58" width="26" height="42" rx="11" fill="#22C55E"/>
+          <!-- Arms forward for balance -->
+          <path d="M84 68 L118 68" stroke="#FDBA74" stroke-width="8" stroke-linecap="round"/>
+          <!-- Head -->
+          <circle cx="75" cy="40" r="15" fill="#FDBA74"/>
+          <path d="M60 37 C61 25, 89 25, 90 37 Z" fill="#1E293B"/>
+          <circle cx="81" cy="39" r="2" fill="#1E293B"/>
+          <path d="M78 45 Q82 48 85 45" stroke="#9A3412" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>`,
+
+      // 15. Anak Sehat & Bugar Berolahraga
+      healthy: `
+        <svg viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="80" cy="80" r="64" fill="#FEF9C3"/>
+          <text x="20" y="45" font-size="20">💪</text>
+          <text x="120" y="45" font-size="20">❤️</text>
+          <!-- Legs -->
+          <rect x="68" y="96" width="10" height="38" rx="5" fill="#1E3A8A"/>
+          <rect x="82" y="96" width="10" height="38" rx="5" fill="#1E3A8A"/>
+          <ellipse cx="72" cy="136" rx="8" ry="4.5" fill="#FF6B35"/>
+          <ellipse cx="88" cy="136" rx="8" ry="4.5" fill="#FF6B35"/>
+          <!-- Torso -->
+          <rect x="66" y="56" width="28" height="42" rx="12" fill="#EF4444"/>
+          <!-- Flexed strong arms -->
+          <path d="M66 64 L48 56 L52 42" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M94 64 L112 56 L108 42" stroke="#FDBA74" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <!-- Head -->
+          <circle cx="80" cy="38" r="15" fill="#FDBA74"/>
+          <path d="M65 35 C66 23, 94 23, 95 35 Z" fill="#1E293B"/>
+          <circle cx="75" cy="37" r="2" fill="#1E293B"/>
+          <circle cx="85" cy="37" r="2" fill="#1E293B"/>
+          <path d="M74 43 Q80 49 86 43" stroke="#9A3412" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+        </svg>`
+    };
+
+    // =========================================================================
+    // BANK 50 SOAL PILIHAN GANDA PJOK KELAS 1 SD SEMESTER 1 (KURIKULUM MERDEKA)
+    // Disusun berdasarkan kisi-kisi dokumen:
+    // 1. Gerak Lokomotor (Pengertian, ciri, contoh: berjalan, berlari, melompat, meloncat, merangkak)
+    // 2. Gerak Nonlokomotor (Pengertian, ciri, contoh: mengayun lengan, membungkuk, memutar badan/pinggang, menekuk lutut, menggeleng kepala)
+    // 3. Perbandingan & Pasangan Gerak Lokomotor vs Nonlokomotor
+    // 4. Gerak Keseimbangan (Berdiri satu kaki/kapal terbang, berjalan di garis lurus/balok titian)
+    // 5. Gerak Manipulatif (Melempar, menangkap, menendang, memukul bola)
+    // 6. Pemanasan & Pendinginan (Tujuan pemanasan, contoh gerakan peregangan)
+    // 7. Manfaat Olahraga & Sikap Keselamatan/Sportivitas
+    // =========================================================================
+    const QUESTION_BANK = [
+      // --- KELOMPOK 1: PENGERTIAN & CIRI GERAK LOKOMOTOR ---
+      {
+        id: 1,
+        topic: "Gerak Lokomotor",
+        question: "Gerakan berpindah dari satu tempat ke tempat lain disebut ....",
+        image: null,
+        options: ["gerak diam", "gerak lokomotor", "gerak nonlokomotor"],
+        correctIndex: 1,
+        explanation: "Gerak lokomotor adalah gerak dasar yang ditandai dengan perpindahan tubuh dari satu tempat ke tempat lainnya, seperti berjalan dan berlari."
+      },
+      {
+        id: 2,
+        topic: "Gerak Lokomotor",
+        question: "Gerak lokomotor dilakukan dengan cara berpindah ....",
+        image: "walking",
+        imageCaption: "Anak sedang berjalan maju",
+        options: ["tempat", "warna", "suara"],
+        correctIndex: 0,
+        explanation: "Ciri utama gerak lokomotor adalah tubuh berpindah tempat dari titik awal ke titik tujuan."
+      },
+      {
+        id: 3,
+        topic: "Gerak Lokomotor",
+        question: "Perhatikan gambar di samping! Anak pada gambar sedang melakukan gerak lokomotor berupa ....",
+        image: "running",
+        imageCaption: "Gerakan melangkah cepat",
+        options: ["berlari", "membungkuk", "memutar pinggang"],
+        correctIndex: 0,
+        explanation: "Gambar menunjukkan anak sedang berlari. Berlari adalah gerak melangkahkan kaki dengan cepat untuk berpindah tempat."
+      },
+      {
+        id: 4,
+        topic: "Gerak Lokomotor",
+        question: "Berjalan dari ruang kelas menuju ke lapangan sekolah termasuk contoh gerak ....",
+        image: "walking",
+        imageCaption: "Berjalan ke lapangan",
+        options: ["lokomotor", "nonlokomotor", "manipulatif"],
+        correctIndex: 0,
+        explanation: "Berjalan dari kelas ke lapangan menyebabkan tubuh berpindah tempat, sehingga termasuk gerak lokomotor."
+      },
+      {
+        id: 5,
+        topic: "Gerak Lokomotor",
+        question: "Gerak lokomotor yang dilakukan dengan melangkahkan kaki lebih cepat daripada berjalan adalah ....",
+        image: "running",
+        imageCaption: "Gerak lokomotor cepat",
+        options: ["berlari", "mengayun", "menekuk"],
+        correctIndex: 0,
+        explanation: "Berlari memiliki gerakan kaki yang lebih cepat daripada berjalan dan ada saat kedua kaki melayang di udara."
+      },
+      {
+        id: 6,
+        topic: "Gerak Lokomotor",
+        question: "Perhatikan gambar! Gerakan menolakkan kaki ke atas dan berpindah tempat disebut ....",
+        image: "jumping",
+        imageCaption: "Gerakan menolak ke atas",
+        options: ["melompat", "menggeleng", "membungkuk"],
+        correctIndex: 0,
+        explanation: "Melompat adalah gerakan mengangkat tubuh ke udara dengan tolakan kaki dan mendarat di tempat lain, termasuk gerak lokomotor."
+      },
+      {
+        id: 7,
+        topic: "Gerak Lokomotor",
+        question: "Manakah di bawah ini yang merupakan contoh gerak lokomotor?",
+        image: null,
+        options: ["Berjalan dan melompat", "Membungkuk dan mengayun", "Memutar kepala dan menekuk lutut"],
+        correctIndex: 0,
+        explanation: "Berjalan dan melompat sama-sama membuat tubuh berpindah tempat, sehingga keduanya termasuk gerak lokomotor."
+      },
+      {
+        id: 8,
+        topic: "Gerak Lokomotor",
+        question: "Saat menirukan katak bergerak maju ke depan, gerakan yang kita lakukan adalah ....",
+        image: "jumping",
+        imageCaption: "Menirukan katak bergerak",
+        options: ["meloncat", "berdiri diam", "memutar badan"],
+        correctIndex: 0,
+        explanation: "Katak bergerak berpindah tempat dengan cara meloncat menggunakan dua kaki secara bersamaan."
+      },
+      {
+        id: 9,
+        topic: "Gerak Lokomotor",
+        question: "Berjalan mundur ke belakang dan berjalan menyamping termasuk gerak ....",
+        image: null,
+        options: ["lokomotor", "nonlokomotor", "diam di tempat"],
+        correctIndex: 0,
+        explanation: "Meskipun arahnya mundur atau menyamping, tubuh tetap berpindah tempat sehingga tetap termasuk gerak lokomotor."
+      },
+      {
+        id: 10,
+        topic: "Gerak Lokomotor",
+        question: "Anggota tubuh yang paling utama digunakan untuk melakukan gerak berjalan dan berlari adalah ....",
+        image: "walking",
+        imageCaption: "Melangkah teratur",
+        options: ["kaki", "kepala", "telinga"],
+        correctIndex: 0,
+        explanation: "Kaki berfungsi menopang tubuh dan melangkah saat kita berjalan maupun berlari."
+      },
+
+      // --- KELOMPOK 2: PENGERTIAN & CIRI GERAK NONLOKOMOTOR ---
+      {
+        id: 11,
+        topic: "Gerak Nonlokomotor",
+        question: "Gerakan menggerakkan anggota tubuh tanpa berpindah tempat disebut gerak ....",
+        image: null,
+        options: ["nonlokomotor", "lokomotor", "berlari"],
+        correctIndex: 0,
+        explanation: "Gerak nonlokomotor adalah gerak yang dilakukan di tempat tanpa disertai perpindahan tempat."
+      },
+      {
+        id: 12,
+        topic: "Gerak Nonlokomotor",
+        question: "Perhatikan gambar! Gerakan mengayunkan tangan di tempat termasuk gerak ....",
+        image: "swingArms",
+        imageCaption: "Mengayun lengan di tempat",
+        options: ["nonlokomotor", "lokomotor", "berlari"],
+        correctIndex: 0,
+        explanation: "Saat mengayunkan lengan, kedua kaki tetap berdiri di tempat dan tubuh tidak berpindah, sehingga termasuk gerak nonlokomotor."
+      },
+      {
+        id: 13,
+        topic: "Gerak Nonlokomotor",
+        question: "Lihatlah gambar di samping! Anak tersebut sedang melakukan gerakan ....",
+        image: "bending",
+        imageCaption: "Tangan menyentuh ujung kaki",
+        options: ["membungkukkan badan", "berlari kencang", "melompat tinggi"],
+        correctIndex: 0,
+        explanation: "Gambar menunjukkan gerakan membungkukkan badan ke depan untuk menyentuh ujung kaki tanpa berpindah tempat."
+      },
+      {
+        id: 14,
+        topic: "Gerak Nonlokomotor",
+        question: "Membungkukkan badan di tempat termasuk contoh gerak ....",
+        image: "bending",
+        imageCaption: "Gerak di tempat",
+        options: ["nonlokomotor", "lokomotor", "manipulatif"],
+        correctIndex: 0,
+        explanation: "Membungkuk dilakukan dengan menekuk pinggang di tempat tanpa berpindah posisi, maka disebut gerak nonlokomotor."
+      },
+      {
+        id: 15,
+        topic: "Gerak Nonlokomotor",
+        question: "Perhatikan gambar! Kedua tangan di pinggang lalu memutar badan ke kiri dan ke kanan disebut gerak ....",
+        image: "twisting",
+        imageCaption: "Memutar pinggang di tempat",
+        options: ["nonlokomotor", "lokomotor", "melompat"],
+        correctIndex: 0,
+        explanation: "Memutar pinggang ke kiri dan kanan dilakukan di tempat tanpa berpindah, sehingga termasuk gerak nonlokomotor."
+      },
+      {
+        id: 16,
+        topic: "Gerak Nonlokomotor",
+        question: "Perhatikan gambar di samping! Gerakan menekuk kedua lutut di tempat termasuk gerak ....",
+        image: "squat",
+        imageCaption: "Menekuk lutut di tempat",
+        options: ["nonlokomotor", "lokomotor", "berlari"],
+        correctIndex: 0,
+        explanation: "Menekuk lutut atau jongkok di tempat tidak membuat tubuh berpindah tempat, jadi termasuk gerak nonlokomotor."
+      },
+      {
+        id: 17,
+        topic: "Gerak Nonlokomotor",
+        question: "Menggelengkan kepala ke kiri dan ke kanan saat senam merupakan contoh gerak ....",
+        image: null,
+        options: ["nonlokomotor", "lokomotor", "berpindah tempat"],
+        correctIndex: 0,
+        explanation: "Menggelengkan kepala hanya menggerakkan leher di tempat tanpa berpindah lokasi, sehingga termasuk gerak nonlokomotor."
+      },
+      {
+        id: 18,
+        topic: "Gerak Nonlokomotor",
+        question: "Manakah di bawah ini yang merupakan contoh gerak nonlokomotor?",
+        image: null,
+        options: ["Mengayun lengan dan memutar badan", "Berjalan dan berlari", "Melompat dan merangkak"],
+        correctIndex: 0,
+        explanation: "Mengayun lengan dan memutar badan sama-sama dilakukan di tempat tanpa berpindah."
+      },
+      {
+        id: 19,
+        topic: "Gerak Nonlokomotor",
+        question: "Saat menirukan pohon tertiup angin dengan meliukkan badan ke kiri dan kanan di tempat, kita melakukan gerak ....",
+        image: null,
+        options: ["nonlokomotor", "lokomotor", "manipulatif"],
+        correctIndex: 0,
+        explanation: "Meliukkan badan ke kiri dan kanan dilakukan dengan kaki tetap diam di tempat, sehingga termasuk gerak nonlokomotor."
+      },
+      {
+        id: 20,
+        topic: "Gerak Nonlokomotor",
+        question: "Ciri utama dari gerak nonlokomotor adalah tubuh ....",
+        image: "swingArms",
+        imageCaption: "Kaki tetap di tempat",
+        options: ["tidak berpindah tempat", "berpindah sangat jauh", "selalu menggunakan bola"],
+        correctIndex: 0,
+        explanation: "Kata 'non' berarti tidak. Jadi nonlokomotor artinya gerak yang tidak berpindah tempat."
+      },
+
+      // --- KELOMPOK 3: MEMBEDAKAN & MEMASANGKAN GERAK LOKOMOTOR & NONLOKOMOTOR ---
+      {
+        id: 21,
+        topic: "Perbandingan Gerak",
+        question: "Manakah pasangan pernyataan di bawah ini yang paling tepat?",
+        image: null,
+        options: [
+          "berlari: lokomotor, memutar badan: nonlokomotor",
+          "berjalan dan membungkuk: sama-sama lokomotor",
+          "melompat dan mengayun: sama-sama nonlokomotor"
+        ],
+        correctIndex: 0,
+        explanation: "Berlari adalah gerak berpindah tempat (lokomotor), sedangkan memutar badan dilakukan di tempat (nonlokomotor)."
+      },
+      {
+        id: 22,
+        topic: "Perbandingan Gerak",
+        question: "Perbedaan antara gerak berjalan dan mengayun lengan di tempat adalah ....",
+        image: null,
+        options: [
+          "berjalan berpindah tempat, mengayun tidak berpindah tempat",
+          "berjalan menggunakan tangan, mengayun menggunakan kepala",
+          "berjalan di tempat, mengayun berpindah tempat"
+        ],
+        correctIndex: 0,
+        explanation: "Berjalan membuat tubuh berpindah posisi (lokomotor), sedangkan mengayun lengan di tempat tidak berpindah posisi (nonlokomotor)."
+      },
+      {
+        id: 23,
+        topic: "Perbandingan Gerak",
+        question: "Budi melompat ke depan, lalu Budi memutar pinggang. Urutan gerak yang dilakukan Budi adalah ....",
+        image: null,
+        options: [
+          "gerak lokomotor lalu gerak nonlokomotor",
+          "gerak nonlokomotor lalu gerak lokomotor",
+          "keduanya gerak nonlokomotor"
+        ],
+        correctIndex: 0,
+        explanation: "Melompat ke depan adalah gerak lokomotor (berpindah tempat), kemudian memutar pinggang adalah gerak nonlokomotor (di tempat)."
+      },
+      {
+        id: 24,
+        topic: "Perbandingan Gerak",
+        question: "Di bawah ini yang BUKAN termasuk gerak lokomotor adalah ....",
+        image: null,
+        options: ["membungkukkan badan", "berjalan cepat", "melompat ke depan"],
+        correctIndex: 0,
+        explanation: "Membungkukkan badan dilakukan di tempat sehingga termasuk gerak nonlokomotor, bukan lokomotor."
+      },
+      {
+        id: 25,
+        topic: "Perbandingan Gerak",
+        question: "Di bawah ini yang BUKAN termasuk gerak nonlokomotor adalah ....",
+        image: null,
+        options: ["berlari keliling lapangan", "mengayun kedua lengan", "menekuk lutut di tempat"],
+        correctIndex: 0,
+        explanation: "Berlari keliling lapangan membuat tubuh berpindah tempat sehingga termasuk gerak lokomotor."
+      },
+
+      // --- KELOMPOK 4: GERAK KESEIMBANGAN ---
+      {
+        id: 26,
+        topic: "Gerak Keseimbangan",
+        question: "Salah satu contoh gerak keseimbangan adalah ....",
+        image: "balance",
+        imageCaption: "Menirukan sikap kapal terbang",
+        options: ["berdiri dengan satu kaki", "berlari sekencang-kencangnya", "melempar bola ke keranjang"],
+        correctIndex: 0,
+        explanation: "Berdiri dengan satu kaki (seperti sikap kapal terbang) melatih tubuh agar tetap seimbang dan tidak mudah jatuh."
+      },
+      {
+        id: 27,
+        topic: "Gerak Keseimbangan",
+        question: "Perhatikan gambar di samping! Anak pada gambar sedang menirukan sikap ....",
+        image: "balance",
+        imageCaption: "Satu kaki diangkat ke belakang",
+        options: ["kapal terbang", "katak melompat", "bola menggelinding"],
+        correctIndex: 0,
+        explanation: "Sikap kapal terbang dilakukan dengan berdiri menggunakan satu kaki, merentangkan kedua tangan, dan meluruskan satu kaki ke belakang."
+      },
+      {
+        id: 28,
+        topic: "Gerak Keseimbangan",
+        question: "Lihatlah gambar di samping! Berjalan di atas balok titian atau garis lurus bertujuan untuk melatih ....",
+        image: "balanceBeam",
+        imageCaption: "Berjalan di atas balok titian",
+        options: ["keseimbangan tubuh", "kekuatan gigi", "kecepatan tidur"],
+        correctIndex: 0,
+        explanation: "Berjalan perlahan di atas garis lurus atau balok titian melatih fokus dan keseimbangan tubuh agar tidak terjatuh."
+      },
+      {
+        id: 29,
+        topic: "Gerak Keseimbangan",
+        question: "Saat berjalan di atas garis lurus, posisi kedua tangan sebaiknya direntangkan ke samping agar ....",
+        image: "balanceBeam",
+        imageCaption: "Tangan direntangkan",
+        options: ["tubuh tetap seimbang dan tidak jatuh", "bisa terbang tinggi", "tangan menjadi lelah"],
+        correctIndex: 0,
+        explanation: "Merentangkan kedua tangan ke samping membantu menjaga titik keseimbangan tubuh saat melangkah di lintasan sempit."
+      },
+      {
+        id: 30,
+        topic: "Gerak Keseimbangan",
+        question: "Berdiri dengan ujung jari kaki diangkat (berjinjit) di tempat termasuk latihan ....",
+        image: null,
+        options: ["keseimbangan", "melempar bola", "berlari cepat"],
+        correctIndex: 0,
+        explanation: "Berdiri berjinjit bertumpu pada ujung kaki melatih kekuatan otot kaki dan keseimbangan badan."
+      },
+
+      // --- KELOMPOK 5: GERAK MANIPULATIF ---
+      {
+        id: 31,
+        topic: "Gerak Manipulatif",
+        question: "Salah satu contoh gerak manipulatif adalah ....",
+        image: "throwing",
+        imageCaption: "Menggunakan alat berupa bola",
+        options: ["melempar dan menangkap bola", "berjalan santai", "menggelengkan kepala"],
+        correctIndex: 0,
+        explanation: "Gerak manipulatif adalah gerak yang menggunakan alat atau benda di luar tubuh, seperti melempar, menangkap, atau menendang bola."
+      },
+      {
+        id: 32,
+        topic: "Gerak Manipulatif",
+        question: "Perhatikan gambar! Anak pada gambar sedang melakukan gerak manipulatif berupa ....",
+        image: "kicking",
+        imageCaption: "Menggerakkan bola dengan kaki",
+        options: ["menendang bola", "menangkap bola", "memukul bola"],
+        correctIndex: 0,
+        explanation: "Gambar memperlihatkan anak mengayunkan kaki untuk menendang bola sepak."
+      },
+      {
+        id: 33,
+        topic: "Gerak Manipulatif",
+        question: "Lihatlah gambar di samping! Gerakan menghentikan bola yang datang menggunakan kedua tangan disebut ....",
+        image: "catching",
+        imageCaption: "Kedua tangan siap menerima bola",
+        options: ["menangkap bola", "menendang bola", "melompati bola"],
+        correctIndex: 0,
+        explanation: "Menangkap bola dilakukan dengan mengarahkan pandangan ke bola dan menyambutnya menggunakan kedua telapak tangan."
+      },
+      {
+        id: 34,
+        topic: "Gerak Manipulatif",
+        question: "Perhatikan gambar di samping! Gerakan mengarahkan bola menggunakan tangan ke depan disebut ....",
+        image: "throwing",
+        imageCaption: "Mengarahkan bola dengan tangan",
+        options: ["melempar bola", "menendang bola", "menginjak bola"],
+        correctIndex: 0,
+        explanation: "Melempar bola adalah gerak manipulatif melontarkan bola menggunakan tangan ke arah sasaran atau teman."
+      },
+      {
+        id: 35,
+        topic: "Gerak Manipulatif",
+        question: "Permainan sepak bola banyak menggunakan gerak manipulatif berupa ....",
+        image: "kicking",
+        imageCaption: "Olahraga sepak bola",
+        options: ["menendang bola", "memukul kok", "melempar cakram"],
+        correctIndex: 0,
+        explanation: "Dalam permainan sepak bola, gerakan utamanya adalah menendang dan menggiring bola menggunakan kaki."
+      },
+
+      // --- KELOMPOK 6: PEMANASAN & PENDINGINAN ---
+      {
+        id: 36,
+        topic: "Pemanasan",
+        question: "Sebelum berlari atau berolahraga, sebaiknya kita ....",
+        image: "warmup",
+        imageCaption: "Peregangan sebelum olahraga",
+        options: ["melakukan pemanasan", "langsung berlari sekencang-kencangnya", "saling mendorong teman"],
+        correctIndex: 0,
+        explanation: "Pemanasan wajib dilakukan sebelum olahraga inti agar otot-otot siap bergerak dan terhindar dari cedera."
+      },
+      {
+        id: 37,
+        topic: "Pemanasan",
+        question: "Perhatikan gambar di samping! Kegiatan meregangkan otot seperti pada gambar dilakukan sebelum olahraga dan disebut ....",
+        image: "warmup",
+        imageCaption: "Meregangkan tangan ke atas",
+        options: ["pemanasan", "tidur siang", "makan bersama"],
+        correctIndex: 0,
+        explanation: "Gerakan meregangkan tangan ke atas merupakan contoh gerak pemanasan (peregangan) sebelum memulai olahraga."
+      },
+      {
+        id: 38,
+        topic: "Pemanasan",
+        question: "Tujuan utama melakukan pemanasan sebelum berolahraga adalah ....",
+        image: "warmup",
+        imageCaption: "Menyiapkan tubuh",
+        options: ["menyiapkan tubuh dan mencegah cedera", "membuat tubuh cepat mengantuk", "membuat kaki menjadi kram"],
+        correctIndex: 0,
+        explanation: "Pemanasan menaikkan suhu tubuh secara perlahan dan melemaskan otot sehingga kita terhindar dari kram atau cedera."
+      },
+      {
+        id: 39,
+        topic: "Pemanasan",
+        question: "Jika kita langsung berlari kencang tanpa pemanasan terlebih dahulu, akibatnya otot bisa mengalami ....",
+        image: null,
+        options: ["cedera atau kram", "lebih kenyang", "semakin dingin"],
+        correctIndex: 0,
+        explanation: "Otot yang masih kaku jika dipaksa bergerak berat tiba-tiba dapat mengalami kram atau cedera."
+      },
+      {
+        id: 40,
+        topic: "Pemanasan",
+        question: "Gerakan pemanasan dilakukan secara teratur mulai dari bagian kepala, tangan, pinggang, hingga ke ....",
+        image: null,
+        options: ["kaki", "baju", "sepatu"],
+        correctIndex: 0,
+        explanation: "Pemanasan yang baik dilakukan berurutan dari anggota tubuh bagian atas (kepala) turun ke tangan, pinggang, hingga bagian bawah (kaki)."
+      },
+
+      // --- KELOMPOK 7: MANFAAT OLAHRAGA, KESELAMATAN & SPORTIVITAS ---
+      {
+        id: 41,
+        topic: "Manfaat Olahraga",
+        question: "Berolahraga secara teratur membuat tubuh kita menjadi ....",
+        image: "healthy",
+        imageCaption: "Anak rajin berolahraga",
+        options: ["sehat dan bugar", "mudah sakit", "selalu lelah"],
+        correctIndex: 0,
+        explanation: "Olahraga teratur melancarkan peredaran darah, menguatkan otot dan jantung, sehingga tubuh selalu sehat dan bugar."
+      },
+      {
+        id: 42,
+        topic: "Manfaat Olahraga",
+        question: "Bergerak aktif secara teratur setiap hari dapat membantu tubuh menjadi ....",
+        image: "healthy",
+        imageCaption: "Tubuh kuat dan ceria",
+        options: ["sehat dan kuat", "lemas dan lesu", "malas belajar"],
+        correctIndex: 0,
+        explanation: "Tubuh yang aktif bergerak akan tumbuh kuat, sehat, dan bersemangat saat belajar."
+      },
+      {
+        id: 43,
+        topic: "Keselamatan Gerak",
+        question: "Perhatikan gambar! Saat bermain gerak bersama teman-teman di lapangan, kita harus menjaga jarak agar ....",
+        image: "safeDistance",
+        imageCaption: "Menjaga jarak aman",
+        options: ["tidak saling bertabrakan", "tidak bisa melihat teman", "cepat pulang ke rumah"],
+        correctIndex: 0,
+        explanation: "Menjaga jarak saat berbaris atau bergerak bebas sangat penting agar tangan dan kaki tidak saling bertabrakan."
+      },
+      {
+        id: 44,
+        topic: "Keselamatan Gerak",
+        question: "Ketika berolahraga di sekolah, sebaiknya kita mengenakan pakaian ....",
+        image: null,
+        options: ["seragam olahraga dan sepatu", "seragam pramuka lengkap", "pakaian tidur"],
+        correctIndex: 0,
+        explanation: "Seragam olahraga menyerap keringat dan sepatu olahraga melindungi kaki saat berlari atau melompat."
+      },
+      {
+        id: 45,
+        topic: "Keselamatan Gerak",
+        question: "Saat mengikuti pelajaran PJOK di lapangan, kita harus mendengarkan dan mematuhi petunjuk ....",
+        image: null,
+        options: ["guru PJOK", "pedagang di luar sekolah", "penonton di jalan"],
+        correctIndex: 0,
+        explanation: "Mematuhi aba-aba dan petunjuk guru PJOK menjaga kegiatan olahraga berjalan tertib dan aman."
+      },
+      {
+        id: 46,
+        topic: "Sikap Sportif",
+        question: "Ketika bermain lomba lari bersama teman dan kita kalah, sikap yang baik adalah ....",
+        image: null,
+        options: ["menerima dengan lapang dada dan memberi selamat", "marah dan menangis", "mendorong teman yang menang"],
+        correctIndex: 0,
+        explanation: "Sikap sportif berarti jujur, mematuhi aturan, dan menerima kemenangan maupun kekalahan dengan hati gembira."
+      },
+      {
+        id: 47,
+        topic: "Gerak Lokomotor",
+        question: "Pada saat berjalan ke depan, pandangan mata sebaiknya diarahkan ke ....",
+        image: "walking",
+        imageCaption: "Pandangan lurus ke depan",
+        options: ["depan", "bawah sepatu terus-menerus", "belakang"],
+        correctIndex: 0,
+        explanation: "Pandangan lurus ke depan membantu kita melihat arah jalan dan menghindari rintangan di depan."
+      },
+      {
+        id: 48,
+        topic: "Gerak Nonlokomotor",
+        question: "Saat melakukan gerakan mengayun lengan ke depan dan ke belakang, posisi kedua kaki adalah ....",
+        image: "swingArms",
+        imageCaption: "Posisi kaki saat mengayun",
+        options: ["berdiri tegak di tempat", "berlari keliling lapangan", "melompat-lompat"],
+        correctIndex: 0,
+        explanation: "Mengayun lengan adalah gerak nonlokomotor sehingga posisi kedua kaki tetap berdiri di tempat."
+      },
+      {
+        id: 49,
+        topic: "Gerak Manipulatif",
+        question: "Benda yang paling sering digunakan dalam latihan gerak manipulatif di kelas 1 SD adalah ....",
+        image: "throwing",
+        imageCaption: "Alat permainan sederhana",
+        options: ["bola", "buku tulis", "pensil warna"],
+        correctIndex: 0,
+        explanation: "Bola kecil maupun bola besar sering digunakan untuk melatih gerak manipulatif melempar, menangkap, dan menendang."
+      },
+      {
+        id: 50,
+        topic: "Manfaat Olahraga",
+        question: "Setelah selesai berolahraga dan berkeringat, sebaiknya kita ....",
+        image: null,
+        options: ["melakukan pendinginan dan minum air putih", "langsung minum air es banyak-banyak", "berlari lagi sampai kelelahan"],
+        correctIndex: 0,
+        explanation: "Pendinginan menenangkan detak jantung kembali normal, dan minum air putih menggantikan cairan tubuh yang hilang."
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI KUIS
+    // =========================================================================
+    let activeQuestions = [];
+    let userAnswers = {}; // key: questionId, value: selectedOptionText
+    let isSubmitted = false;
+    let shuffleCount = 0;
+
+    // Fisher-Yates Shuffle Algorithm
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Prepare randomized questions AND randomized options
+    function buildShuffledQuiz() {
+      shuffleCount++;
+      document.getElementById('shuffleBadge').textContent = `Acak #${shuffleCount}`;
+
+      const shuffledQs = shuffleArray(QUESTION_BANK);
+      activeQuestions = shuffledQs.map((q) => {
+        const correctAnswerText = q.options[q.correctIndex];
+        const shuffledOptions = shuffleArray(q.options);
+        return {
+          ...q,
+          shuffledOptions,
+          correctAnswerText
+        };
+      });
+
+      userAnswers = {};
+      isSubmitted = false;
+    }
+
+    // Render all questions and side navigation panel
+    function renderQuiz() {
+      const container = document.getElementById('questionsContainer');
+      const navGrid = document.getElementById('navGrid');
+      container.innerHTML = '';
+      navGrid.innerHTML = '';
+
+      const letters = ['A', 'B', 'C'];
+
+      activeQuestions.forEach((q, idx) => {
+        const displayNum = idx + 1;
+
+        // 1. Create Nav Button in Sticky Side Panel
+        const navBtn = document.createElement('button');
+        navBtn.className = 'nav-num-btn';
+        navBtn.id = `nav-btn-${q.id}`;
+        navBtn.textContent = displayNum;
+        navBtn.title = `Ke Soal Nomor ${displayNum}`;
+        navBtn.onclick = () => {
+          document.getElementById(`q-card-${q.id}`).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        };
+        navGrid.appendChild(navBtn);
+
+        // 2. Create Question Card
+        const card = document.createElement('article');
+        card.className = 'question-card';
+        card.id = `q-card-${q.id}`;
+
+        const hasImage = q.image && SVG_ART[q.image];
+        const imageHTML = hasImage
+          ? `<div class="q-illustration">
+               ${SVG_ART[q.image]}
+               <span class="img-caption">${q.imageCaption || ''}</span>
+             </div>`
+          : '';
+
+        const optionsHTML = q.shuffledOptions
+          .map((optText, optIdx) => {
+            return `
+              <button
+                type="button"
+                class="option-btn"
+                id="opt-${q.id}-${optIdx}"
+                onclick="selectOption(${q.id}, ${optIdx})"
+              >
+                <span class="option-letter">${letters[optIdx]}</span>
+                <span>${optText}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number-badge">Soal ${displayNum}</span>
+            <span class="q-topic-tag">📌 ${q.topic}</span>
+          </div>
+          <div class="q-body-grid ${hasImage ? '' : 'no-image'}">
+            ${imageHTML}
+            <div class="q-text">${q.question}</div>
+          </div>
+          <div class="options-grid" id="opts-wrap-${q.id}">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-box" id="exp-${q.id}">
+            <strong class="exp-title">💡 Pembahasan & Kunci Jawaban:</strong>
+            <p id="exp-text-${q.id}"></p>
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+
+      updateProgressUI();
+    }
+
+    // Handle option selection
+    function selectOption(questionId, optIdx) {
+      if (isSubmitted) return; // Lock answers after submission
+
+      const qObj = activeQuestions.find((item) => item.id === questionId);
+      if (!qObj) return;
+
+      const chosenText = qObj.shuffledOptions[optIdx];
+      userAnswers[questionId] = chosenText;
+
+      // Update option button styles
+      qObj.shuffledOptions.forEach((_, idx) => {
+        const btn = document.getElementById(`opt-${questionId}-${idx}`);
+        if (idx === optIdx) {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.remove('selected');
+        }
+      });
+
+      // Update side panel indicator
+      const navBtn = document.getElementById(`nav-btn-${questionId}`);
+      if (navBtn) {
+        navBtn.classList.add('status-answered');
+      }
+
+      updateProgressUI();
+    }
+
+    function updateProgressUI() {
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = activeQuestions.length;
+      document.getElementById('answeredProgressText').textContent = `${answeredCount} / ${total}`;
+      const pct = Math.round((answeredCount / total) * 100);
+      document.getElementById('progressBarFill').style.width = `${pct}%`;
+    }
+
+    // Handle Submit Click (check if any unanswered)
+    function handleSubmitClick() {
+      if (isSubmitted) return;
+
+      const answeredCount = Object.keys(userAnswers).length;
+      const total = activeQuestions.length;
+
+      if (answeredCount < total) {
+        const unanswered = total - answeredCount;
+        document.getElementById('modalTitle').textContent = `Masih Ada ${unanswered} Soal Belum Dijawab!`;
+        document.getElementById('modalDesc').textContent = `Kamu baru mengerjakan ${answeredCount} dari ${total} soal. Soal yang belum dijawab akan dianggap salah. Yakin ingin melihat nilai sekarang?`;
+        document.getElementById('confirmModal').classList.add('open');
+      } else {
+        finalizeQuiz();
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('confirmModal').classList.remove('open');
+    }
+
+    // Grade quiz, show score, show all explanations, and color side panel (green=correct, red=wrong)
+    function finalizeQuiz() {
+      closeModal();
+      isSubmitted = true;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      const letters = ['A', 'B', 'C'];
+
+      activeQuestions.forEach((q) => {
+        const selectedText = userAnswers[q.id];
+        const isCorrect = selectedText === q.correctAnswerText;
+
+        if (isCorrect) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+
+        // Update Card Styling
+        const card = document.getElementById(`q-card-${q.id}`);
+        card.classList.add(isCorrect ? 'card-correct' : 'card-wrong');
+
+        // Update Side Panel Button Styling (Correct = Green, Wrong/Unanswered = Red)
+        const navBtn = document.getElementById(`nav-btn-${q.id}`);
+        navBtn.classList.remove('status-answered');
+        navBtn.classList.add(isCorrect ? 'status-correct' : 'status-wrong');
+
+        // Highlight Correct & Wrong Options and Disable Buttons
+        let correctLetter = 'A';
+        q.shuffledOptions.forEach((optText, idx) => {
+          const btn = document.getElementById(`opt-${q.id}-${idx}`);
+          btn.disabled = true;
+
+          if (optText === q.correctAnswerText) {
+            correctLetter = letters[idx];
+            btn.classList.add('opt-correct-answer');
+          } else if (optText === selectedText && !isCorrect) {
+            btn.classList.add('opt-wrong-selected');
+          }
+        });
+
+        // Reveal Explanation on ALL 50 questions
+        const expBox = document.getElementById(`exp-${q.id}`);
+        const expText = document.getElementById(`exp-text-${q.id}`);
+        const statusLabel = isCorrect
+          ? '✅ Jawabanmu BENAR!'
+          : selectedText
+          ? `❌ Jawabanmu kurang tepat. Kunci jawaban yang benar adalah (${correctLetter}) ${q.correctAnswerText}.`
+          : `⚠️ Belum dijawab. Kunci jawaban yang benar adalah (${correctLetter}) ${q.correctAnswerText}.`;
+
+        expText.innerHTML = `<strong>${statusLabel}</strong><br>${q.explanation}`;
+        expBox.classList.add('visible');
+      });
+
+      // Calculate Final Score (0 - 100)
+      const finalScore = Math.round((correctCount / activeQuestions.length) * 100);
+      const studentNameInput = document.getElementById('studentName').value.trim();
+      const displayName = studentNameInput ? studentNameInput : "Anak Hebat";
+
+      document.getElementById('finalScoreText').textContent = finalScore;
+      document.getElementById('correctCountText').textContent = correctCount;
+      document.getElementById('wrongCountText').textContent = wrongCount;
+
+      let trophy = '🏆';
+      let greeting = `Luar Biasa, ${displayName}!`;
+      if (finalScore >= 90) {
+        trophy = '🏆🌟';
+        greeting = `Sempurna & Luar Biasa, ${displayName}!`;
+      } else if (finalScore >= 75) {
+        trophy = '🥇👏';
+        greeting = `Bagus Sekali, ${displayName}!`;
+      } else if (finalScore >= 60) {
+        trophy = '👍😊';
+        greeting = `Cukup Bagus, ${displayName}! Terus Berlatih Ya!`;
+      } else {
+        trophy = '💪📚';
+        greeting = `Tetap Semangat Belajar, ${displayName}!`;
+      }
+
+      document.getElementById('scoreTrophy').textContent = trophy;
+      document.getElementById('scoreGreeting').textContent = greeting;
+
+      const scoreBanner = document.getElementById('scoreBanner');
+      scoreBanner.classList.add('visible');
+
+      // Hide submit buttons after grading
+      document.getElementById('sideSubmitBtn').style.display = 'none';
+      document.getElementById('bottomActionWrap').style.display = 'none';
+
+      // Scroll smoothly to top to show score
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Reset and Re-shuffle all questions & options so order is different next attempt
+    function resetAndShuffleQuiz() {
+      document.getElementById('scoreBanner').classList.remove('visible');
+      document.getElementById('sideSubmitBtn').style.display = 'inline-flex';
+      document.getElementById('bottomActionWrap').style.display = 'block';
+
+      buildShuffledQuiz();
+      renderQuiz();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize on load
+    window.addEventListener('DOMContentLoaded', () => {
+      buildShuffledQuiz();
+      renderQuiz();
+    });
+  </script>
+</body>
+</html>

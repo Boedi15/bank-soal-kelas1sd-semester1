@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Seru PLBJ Kelas 1 SD - Semester 1</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #FFF8E7;
+            --primary: #FF6B35;
+            --primary-dark: #E85A2A;
+            --secondary: #00A8E8;
+            --accent: #FFD166;
+            --green: #06D6A0;
+            --green-dark: #05B384;
+            --red: #EF476F;
+            --text-dark: #2B2D42;
+            --card-bg: #FFFFFF;
+            --border-radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--bg-color);
+            background-image: radial-gradient(#FFD166 2px, transparent 2px), radial-gradient(#00A8E8 2px, #FFF8E7 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+
+        /* Header Khas Betawi */
+        header {
+            background: linear-gradient(135deg, #FF6B35 0%, #F7931E 100%);
+            color: white;
+            text-align: center;
+            padding: 25px 20px 35px;
+            position: relative;
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.3);
+            border-bottom: 8px solid #06D6A0;
+        }
+
+        header h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 0px rgba(0,0,0,0.15);
+            margin-bottom: 8px;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.15rem;
+            font-weight: 700;
+            background: rgba(255, 255, 255, 0.25);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 30px;
+        }
+
+        /* Ornamen Gigi Balang CSS di bawah header */
+        .gigi-balang-border {
+            height: 22px;
+            width: 100%;
+            background: 
+                linear-gradient(135deg, #06D6A0 50%, transparent 50%) 0 0,
+                linear-gradient(225deg, #06D6A0 50%, transparent 50%) 0 0;
+            background-size: 28px 22px;
+            background-repeat: repeat-x;
+            margin-bottom: 25px;
+        }
+
+        /* Layout Utama */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            gap: 28px;
+            align-items: flex-start;
+        }
+
+        /* Kolom Soal (Kiri) */
+        .quiz-column {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Panel Samping Sticky (Kanan) */
+        .sidebar-panel {
+            width: 310px;
+            position: sticky;
+            top: 20px;
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+            border: 4px solid var(--secondary);
+            max-height: calc(100vh - 40px);
+            overflow-y: auto;
+            z-index: 100;
+        }
+
+        .sidebar-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.3rem;
+            color: var(--secondary);
+            text-align: center;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 3px dashed #E0F4FC;
+        }
+
+        /* Legenda Status */
+        .legend-box {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            background: #F4F7FA;
+            padding: 4px 10px;
+            border-radius: 12px;
+        }
+
+        .dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .dot-unanswered { background: #E2E8F0; border: 2px solid #94A3B8; }
+        .dot-answered { background: var(--secondary); }
+        .dot-correct { background: var(--green); }
+        .dot-wrong { background: var(--red); }
+
+        /* Grid Nomor Soal */
+        .nav-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .nav-btn {
+            aspect-ratio: 1;
+            border: 2px solid #CBD5E1;
+            background: #F8FAFC;
+            border-radius: 12px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.08);
+            border-color: var(--primary);
+        }
+
+        .nav-btn.answered {
+            background: var(--secondary);
+            color: white;
+            border-color: #0086BA;
+        }
+
+        .nav-btn.correct {
+            background: var(--green);
+            color: white;
+            border-color: var(--green-dark);
+        }
+
+        .nav-btn.wrong {
+            background: var(--red);
+            color: white;
+            border-color: #C93054;
+        }
+
+        /* Statistik Ringkas di Sidebar */
+        .sidebar-stats {
+            background: #FFF8E7;
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            border: 2px solid #FFD166;
+        }
+
+        /* Tombol Aksi */
+        .btn-submit, .btn-reset {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 5px 0 rgba(0,0,0,0.15);
+        }
+
+        .btn-submit {
+            background: var(--green);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            background: var(--green-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-reset {
+            background: var(--primary);
+            color: white;
+            margin-top: 10px;
+        }
+
+        .btn-reset:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Kartu Nilai Hasil */
+        .score-banner {
+            display: none;
+            background: linear-gradient(135deg, #FFD166 0%, #FFB703 100%);
+            border: 5px solid white;
+            border-radius: 25px;
+            padding: 25px;
+            text-align: center;
+            margin-bottom: 28px;
+            box-shadow: 0 12px 30px rgba(255, 183, 3, 0.35);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .score-banner h2 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2rem;
+            color: #2B2D42;
+            margin-bottom: 8px;
+        }
+
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            background: white;
+            border-radius: 50%;
+            margin: 15px auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 6px solid var(--primary);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+        .score-number {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #64748B;
+        }
+
+        .score-details {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: #2B2D42;
+            margin-top: 10px;
+        }
+
+        /* Kartu Soal */
+        .question-card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            border: 3px solid #E2E8F0;
+            transition: border-color 0.3s;
+            scroll-margin-top: 25px;
+        }
+
+        .question-card.card-correct {
+            border-color: var(--green);
+            background: #F4FFF9;
+        }
+
+        .question-card.card-wrong {
+            border-color: var(--red);
+            background: #FFF5F7;
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .q-badge {
+            background: var(--primary);
+            color: white;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            padding: 5px 16px;
+            border-radius: 20px;
+        }
+
+        .q-topic {
+            background: #E0F4FC;
+            color: #0077B6;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        /* Kotak Ilustrasi SVG */
+        .illustration-box {
+            background: #F8FAFC;
+            border: 3px dashed #CBD5E1;
+            border-radius: 18px;
+            padding: 15px;
+            margin: 14px 0;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .illustration-box svg {
+            max-width: 100%;
+            height: auto;
+            max-height: 210px;
+            border-radius: 12px;
+        }
+
+        .illustration-caption {
+            font-size: 0.85rem;
+            color: #64748B;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .q-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-dark);
+            margin-bottom: 18px;
+        }
+
+        /* Pilihan Jawaban */
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 14px 18px;
+            background: #F8FAFC;
+            border: 3px solid #E2E8F0;
+            border-radius: 16px;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-weight: 700;
+            transition: all 0.2s;
+            user-select: none;
+        }
+
+        .option-label:hover:not(.disabled) {
+            background: #EFF6FF;
+            border-color: var(--secondary);
+            transform: translateX(4px);
+        }
+
+        .option-label input[type="radio"] {
+            display: none;
+        }
+
+        .option-letter {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: white;
+            border: 2px solid #CBD5E1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            margin-right: 14px;
+            flex-shrink: 0;
+            color: var(--text-dark);
+        }
+
+        .option-label.selected {
+            background: #E0F4FC;
+            border-color: var(--secondary);
+        }
+
+        .option-label.selected .option-letter {
+            background: var(--secondary);
+            color: white;
+            border-color: var(--secondary);
+        }
+
+        /* Status Jawaban Setelah Submit */
+        .option-label.opt-correct {
+            background: #D1FAE5 !important;
+            border-color: var(--green) !important;
+            color: #065F46;
+        }
+
+        .option-label.opt-correct .option-letter {
+            background: var(--green) !important;
+            color: white !important;
+            border-color: var(--green) !important;
+        }
+
+        .option-label.opt-wrong {
+            background: #FFE4E6 !important;
+            border-color: var(--red) !important;
+            color: #9F1239;
+        }
+
+        .option-label.opt-wrong .option-letter {
+            background: var(--red) !important;
+            color: white !important;
+            border-color: var(--red) !important;
+        }
+
+        /* Kotak Pembahasan */
+        .explanation-box {
+            display: none;
+            margin-top: 18px;
+            padding: 16px 20px;
+            background: #FFFBEB;
+            border-left: 6px solid #F59E0B;
+            border-radius: 12px;
+            font-size: 1.05rem;
+        }
+
+        .explanation-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            color: #B45309;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Responsif untuk Layar Kecil / HP */
+        @media (max-width: 860px) {
+            .main-container {
+                flex-direction: column-reverse;
+            }
+            .sidebar-panel {
+                width: 100%;
+                position: sticky;
+                top: 0;
+                border-radius: 0 0 20px 20px;
+                max-height: 240px;
+                padding: 12px 15px;
+            }
+            .nav-grid {
+                grid-template-columns: repeat(10, 1fr);
+                gap: 5px;
+            }
+            .nav-btn {
+                font-size: 0.85rem;
+                border-radius: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🎭 Latihan Soal Seru PLBJ Kelas 1 SD 🎭</h1>
+        <p>Semester 1 • Kurikulum Merdeka • Budaya Betawi</p>
+    </header>
+    <div class="gigi-balang-border"></div>
+
+    <div class="main-container">
+        <!-- Kolom Soal Utama -->
+        <div class="quiz-column">
+            <!-- Banner Nilai (Muncul setelah selesai) -->
+            <div id="scoreBanner" class="score-banner">
+                <h2>🎉 Hore! Kamu Sudah Selesai! 🎉</h2>
+                <div class="score-circle">
+                    <span class="score-number" id="finalScore">0</span>
+                    <span class="score-label">NILAI KAMU</span>
+                </div>
+                <div class="score-details" id="scoreDetails">
+                    Benar: 0 | Salah: 0 dari 50 Soal
+                </div>
+                <p style="margin-top: 10px; font-weight: 700;">Yuk, periksa pembahasan di setiap soal di bawah ini!</p>
+            </div>
+
+            <!-- Wadah Daftar Soal -->
+            <div id="quizContainer"></div>
+        </div>
+
+        <!-- Panel Samping Tetap (Sticky) -->
+        <aside class="sidebar-panel">
+            <div class="sidebar-title">📋 Peta Soal (50 Nomor)</div>
+            
+            <div class="legend-box">
+                <div class="legend-item"><span class="dot dot-unanswered"></span> Belum</div>
+                <div class="legend-item"><span class="dot dot-answered"></span> Dijawab</div>
+                <div class="legend-item"><span class="dot dot-correct"></span> Benar</div>
+                <div class="legend-item"><span class="dot dot-wrong"></span> Salah</div>
+            </div>
+
+            <div class="sidebar-stats" id="progressText">
+                Terjawab: 0 / 50 Soal
+            </div>
+
+            <div class="nav-grid" id="navGrid"></div>
+
+            <button class="btn-submit" id="submitBtn" onclick="submitQuiz()">✅ Selesai & Lihat Nilai</button>
+            <button class="btn-reset" id="resetBtn" onclick="resetAndShuffleQuiz()">🔄 Acak Soal & Ulangi</button>
+        </aside>
+    </div>
+
+    <script>
+        // Koleksi Ilustrasi SVG Mendekati Aslinya
+        const illustrations = {
+            hompimpa: `
+                <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="320" height="180" rx="16" fill="#E0F7FA"/>
+                    <circle cx="160" cy="90" r="65" fill="#B2EBF2" stroke="#00ACC1" stroke-width="3" stroke-dasharray="6,4"/>
+                    <!-- Tangan 1 (Telapak Putih / Atas) -->
+                    <g transform="translate(135, 25)">
+                        <rect x="10" y="25" width="30" height="35" rx="12" fill="#FFCCBC" stroke="#D84315" stroke-width="2"/>
+                        <rect x="8" y="8" width="6" height="22" rx="3" fill="#FFCCBC" stroke="#D84315" stroke-width="2"/>
+                        <rect x="16" y="4" width="6" height="25" rx="3" fill="#FFCCBC" stroke="#D84315" stroke-width="2"/>
+                        <rect x="24" y="6" width="6" height="23" rx="3" fill="#FFCCBC" stroke="#D84315" stroke-width="2"/>
+                        <rect x="32" y="10" width="6" height="20" rx="3" fill="#FFCCBC" stroke="#D84315" stroke-width="2"/>
+                        <rect x="2" y="32" width="12" height="6" rx="3" transform="rotate(-30 2 32)" fill="#FFCCBC" stroke="#D84315" stroke-width="2"/>
+                        <text x="25" y="48" font-size="10" font-weight="bold" text-anchor="middle" fill="#BF360C">Putih</text>
+                    </g>
+                    <!-- Tangan 2 (Punggung Tangan / Hitam) -->
+                    <g transform="translate(65, 85) rotate(-45)">
+                        <rect x="10" y="25" width="30" height="35" rx="12" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <rect x="10" y="8" width="6" height="22" rx="3" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <rect x="18" y="4" width="6" height="25" rx="3" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <rect x="26" y="6" width="6" height="23" rx="3" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <rect x="34" y="10" width="6" height="20" rx="3" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <text x="25" y="48" font-size="9" font-weight="bold" text-anchor="middle" fill="#FFF">Hitam</text>
+                    </g>
+                    <!-- Tangan 3 (Punggung Tangan / Hitam) -->
+                    <g transform="translate(220, 60) rotate(45)">
+                        <rect x="10" y="25" width="30" height="35" rx="12" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <rect x="10" y="8" width="6" height="22" rx="3" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <rect x="18" y="4" width="6" height="25" rx="3" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <rect x="26" y="6" width="6" height="23" rx="3" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <rect x="34" y="10" width="6" height="20" rx="3" fill="#8D6E63" stroke="#4E342E" stroke-width="2"/>
+                        <text x="25" y="48" font-size="9" font-weight="bold" text-anchor="middle" fill="#FFF">Hitam</text>
+                    </g>
+                    <text x="160" y="168" font-family="Fredoka, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#006064">"Hompimpa Alaium Gambreng!"</text>
+                </svg>
+            `,
+            ondel_laki: `
+                <svg viewBox="0 0 280 210" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="280" height="210" rx="16" fill="#FFF3E0"/>
+                    <!-- Kembang Kelape -->
+                    <g stroke-width="3" stroke-linecap="round">
+                        <line x1="140" y1="55" x2="105" y2="15" stroke="#FF1744"/>
+                        <line x1="140" y1="55" x2="122" y2="10" stroke="#FFD600"/>
+                        <line x1="140" y1="55" x2="140" y2="8" stroke="#00E676"/>
+                        <line x1="140" y1="55" x2="158" y2="10" stroke="#2979FF"/>
+                        <line x1="140" y1="55" x2="175" y2="15" stroke="#D500F9"/>
+                        <circle cx="105" cy="15" r="4" fill="#FF1744"/>
+                        <circle cx="122" cy="10" r="4" fill="#FFD600"/>
+                        <circle cx="140" cy="8" r="4" fill="#00E676"/>
+                        <circle cx="158" cy="10" r="4" fill="#2979FF"/>
+                        <circle cx="175" cy="15" r="4" fill="#D500F9"/>
+                    </g>
+                    <!-- Badan Baju Pangsi -->
+                    <path d="M100,125 L180,125 L195,195 L85,195 Z" fill="#1E88E5" stroke="#0D47A1" stroke-width="3"/>
+                    <!-- Kain Selendang / Sarung Selempang -->
+                    <path d="M110,125 L175,185 L155,195 L95,135 Z" fill="#FF6F00"/>
+                    <!-- Kepala Ondel-Ondel Laki-laki (Wajah Merah) -->
+                    <rect x="112" y="55" width="56" height="68" rx="26" fill="#E53935" stroke="#B71C1C" stroke-width="3"/>
+                    <!-- Ikat Kepala / Tanjak -->
+                    <path d="M110,68 Q140,58 170,68 L168,55 Q140,45 112,55 Z" fill="#FFB300" stroke="#E65100" stroke-width="2"/>
+                    <!-- Mata Bulat Besar -->
+                    <circle cx="128" cy="82" r="7" fill="white"/>
+                    <circle cx="128" cy="82" r="3.5" fill="black"/>
+                    <circle cx="152" cy="82" r="7" fill="white"/>
+                    <circle cx="152" cy="82" r="3.5" fill="black"/>
+                    <!-- Alis Tebal -->
+                    <path d="M120,73 Q128,68 136,73" stroke="black" stroke-width="3" fill="none"/>
+                    <path d="M144,73 Q152,68 160,73" stroke="black" stroke-width="3" fill="none"/>
+                    <!-- Kumis & Mulut -->
+                    <path d="M124,102 Q140,94 156,102" stroke="black" stroke-width="4" fill="none"/>
+                    <path d="M130,108 Q140,115 150,108" stroke="white" stroke-width="3" fill="none"/>
+                </svg>
+            `,
+            ondel_perempuan: `
+                <svg viewBox="0 0 280 210" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="280" height="210" rx="16" fill="#FCE4EC"/>
+                    <!-- Kembang Kelape -->
+                    <g stroke-width="3" stroke-linecap="round">
+                        <line x1="140" y1="55" x2="105" y2="15" stroke="#FF4081"/>
+                        <line x1="140" y1="55" x2="122" y2="10" stroke="#FFD740"/>
+                        <line x1="140" y1="55" x2="140" y2="8" stroke="#69F0AE"/>
+                        <line x1="140" y1="55" x2="158" y2="10" stroke="#40C4FF"/>
+                        <line x1="140" y1="55" x2="175" y2="15" stroke="#E040FB"/>
+                    </g>
+                    <!-- Badan Kebaya Encim -->
+                    <path d="M102,125 L178,125 L192,195 L88,195 Z" fill="#EC407A" stroke="#AD1457" stroke-width="3"/>
+                    <!-- Selendang -->
+                    <path d="M165,125 L105,190 L120,195 L178,132 Z" fill="#FFD54F"/>
+                    <!-- Kepala Ondel-Ondel Perempuan (Wajah Putih) -->
+                    <rect x="114" y="55" width="52" height="66" rx="25" fill="#FFF8E1" stroke="#D7CCC8" stroke-width="3"/>
+                    <!-- Mahkota / Sanggul -->
+                    <path d="M112,68 Q140,56 168,68 L166,54 Q140,42 114,54 Z" fill="#FFD700" stroke="#F57F17" stroke-width="2"/>
+                    <!-- Mata Lentik -->
+                    <circle cx="129" cy="82" r="6" fill="white" stroke="black" stroke-width="1.5"/>
+                    <circle cx="129" cy="82" r="3" fill="black"/>
+                    <circle cx="151" cy="82" r="6" fill="white" stroke="black" stroke-width="1.5"/>
+                    <circle cx="151" cy="82" r="3" fill="black"/>
+                    <!-- Pipi Merah & Bibir Merah -->
+                    <circle cx="123" cy="94" r="5" fill="#FF8A80" opacity="0.7"/>
+                    <circle cx="157" cy="94" r="5" fill="#FF8A80" opacity="0.7"/>
+                    <path d="M132,105 Q140,112 148,105" stroke="#D50000" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                </svg>
+            `,
+            gigi_balang: `
+                <svg viewBox="0 0 340 160" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="340" height="160" rx="16" fill="#E8F5E9"/>
+                    <!-- Papan Lisplang Atas -->
+                    <rect x="20" y="25" width="300" height="32" fill="#2E7D32" stroke="#1B5E20" stroke-width="3"/>
+                    <!-- Hiasan Bulatan di Papan -->
+                    <circle cx="50" cy="41" r="7" fill="#FFD600"/>
+                    <circle cx="95" cy="41" r="7" fill="#FFD600"/>
+                    <circle cx="140" cy="41" r="7" fill="#FFD600"/>
+                    <circle cx="185" cy="41" r="7" fill="#FFD600"/>
+                    <circle cx="230" cy="41" r="7" fill="#FFD600"/>
+                    <circle cx="275" cy="41" r="7" fill="#FFD600"/>
+                    <!-- Segitiga Gigi Balang (Belalang) -->
+                    <polygon points="25,57 47,115 70,57" fill="#FFD600" stroke="#F57F17" stroke-width="3"/>
+                    <polygon points="70,57 92,115 115,57" fill="#FFD600" stroke="#F57F17" stroke-width="3"/>
+                    <polygon points="115,57 137,115 160,57" fill="#FFD600" stroke="#F57F17" stroke-width="3"/>
+                    <polygon points="160,57 182,115 205,57" fill="#FFD600" stroke="#F57F17" stroke-width="3"/>
+                    <polygon points="205,57 227,115 250,57" fill="#FFD600" stroke="#F57F17" stroke-width="3"/>
+                    <polygon points="250,57 272,115 295,57" fill="#FFD600" stroke="#F57F17" stroke-width="3"/>
+                    <text x="170" y="145" font-family="Fredoka, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#1B5E20">Ornamen Rumah Adat Betawi</text>
+                </svg>
+            `,
+            kerak_telor: `
+                <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="180" rx="16" fill="#FFF8E1"/>
+                    <!-- Wajan Hitam -->
+                    <path d="M55,95 Q150,165 245,95 Z" fill="#37474F" stroke="#263238" stroke-width="3"/>
+                    <rect x="35" y="88" width="25" height="10" rx="4" fill="#263238"/>
+                    <rect x="240" y="88" width="25" height="10" rx="4" fill="#263238"/>
+                    <!-- Kerak Telor Kuning Kecokelatan -->
+                    <ellipse cx="150" cy="95" rx="82" ry="26" fill="#FFB300" stroke="#E65100" stroke-width="3"/>
+                    <!-- Taburan Serundeng Kelapa & Bawang Goreng -->
+                    <circle cx="120" cy="90" r="4" fill="#BF360C"/>
+                    <circle cx="145" cy="86" r="5" fill="#D84315"/>
+                    <circle cx="170" cy="92" r="4" fill="#BF360C"/>
+                    <circle cx="135" cy="100" r="4" fill="#8D6E63"/>
+                    <circle cx="160" cy="98" r="5" fill="#D84315"/>
+                    <circle cx="185" cy="95" r="3" fill="#BF360C"/>
+                    <circle cx="110" cy="96" r="3" fill="#8D6E63"/>
+                    <!-- Asap Harum -->
+                    <path d="M120,60 Q115,45 125,35" stroke="#90A4AE" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M150,55 Q145,40 155,30" stroke="#90A4AE" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    <path d="M180,60 Q175,45 185,35" stroke="#90A4AE" stroke-width="3" fill="none" stroke-linecap="round"/>
+                </svg>
+            `,
+            kue_cucur: `
+                <svg viewBox="0 0 300 175" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="175" rx="16" fill="#EFEBE9"/>
+                    <!-- Piring Putih -->
+                    <ellipse cx="150" cy="125" rx="105" ry="28" fill="#FFFFFF" stroke="#B0BEC5" stroke-width="3"/>
+                    <!-- Kue Cucur Gula Merah -->
+                    <ellipse cx="150" cy="112" rx="72" ry="24" fill="#8D5524" stroke="#5D3A1A" stroke-width="3"/>
+                    <!-- Bagian Tengah Kue Cucur yang Menggembung -->
+                    <ellipse cx="150" cy="105" rx="42" ry="16" fill="#A06532"/>
+                    <!-- Serat-serat khas Kue Cucur -->
+                    <circle cx="120" cy="110" r="2" fill="#4E2A0E"/>
+                    <circle cx="135" cy="116" r="2" fill="#4E2A0E"/>
+                    <circle cx="165" cy="114" r="2" fill="#4E2A0E"/>
+                    <circle cx="180" cy="109" r="2" fill="#4E2A0E"/>
+                    <circle cx="150" cy="118" r="2" fill="#4E2A0E"/>
+                    <text x="150" y="45" font-family="Fredoka, sans-serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#5D3A1A">Kue Tradisional Betawi</text>
+                </svg>
+            `,
+            es_selendang_mayang: `
+                <svg viewBox="0 0 280 190" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="280" height="190" rx="16" fill="#E3F2FD"/>
+                    <!-- Gelas Kaca -->
+                    <path d="M100,45 L180,45 L170,165 L110,165 Z" fill="#FFFFFF" fill-opacity="0.85" stroke="#64B5F6" stroke-width="3"/>
+                    <!-- Kuah Santan & Sirup Merah -->
+                    <path d="M104,75 L176,75 L170,163 L110,163 Z" fill="#F8BBD0"/>
+                    <!-- Lapisan Kue Selendang Mayang (Hijau, Putih, Merah) -->
+                    <rect x="115" y="135" width="50" height="14" rx="4" fill="#4CAF50"/>
+                    <rect x="114" y="118" width="52" height="14" rx="4" fill="#FFF9C4"/>
+                    <rect x="113" y="101" width="54" height="14" rx="4" fill="#E91E63"/>
+                    <!-- Es Batu -->
+                    <rect x="120" y="80" width="18" height="16" rx="4" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2"/>
+                    <rect x="144" y="82" width="18" height="16" rx="4" fill="#E1F5FE" stroke="#81D4FA" stroke-width="2"/>
+                    <!-- Sedotan -->
+                    <line x1="155" y1="95" x2="185" y2="20" stroke="#FF5252" stroke-width="6" stroke-linecap="round"/>
+                </svg>
+            `,
+            karya_rante: `
+                <svg viewBox="0 0 320 165" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="320" height="165" rx="16" fill="#F3E5F5"/>
+                    <!-- Cincin Kertas Rante-Rante Saling Kait -->
+                    <ellipse cx="65" cy="82" rx="32" ry="20" fill="none" stroke="#FF1744" stroke-width="10"/>
+                    <ellipse cx="112" cy="82" rx="32" ry="20" fill="none" stroke="#FFD600" stroke-width="10"/>
+                    <ellipse cx="160" cy="82" rx="32" ry="20" fill="none" stroke="#00E676" stroke-width="10"/>
+                    <ellipse cx="208" cy="82" rx="32" ry="20" fill="none" stroke="#2979FF" stroke-width="10"/>
+                    <ellipse cx="255" cy="82" rx="32" ry="20" fill="none" stroke="#D500F9" stroke-width="10"/>
+                    <text x="160" y="142" font-family="Fredoka, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#6A1B9A">Hiasan Kertas Warna-Warni Saling Terkait</text>
+                </svg>
+            `,
+            pong_pong_balong: `
+                <svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="320" height="180" rx="16" fill="#FFFDE7"/>
+                    <!-- Tumpukan Kepalan Tangan Bertingkat -->
+                    <rect x="125" y="122" width="70" height="24" rx="12" fill="#FFCC80" stroke="#E65100" stroke-width="2.5"/>
+                    <rect x="125" y="98" width="70" height="24" rx="12" fill="#FFE0B2" stroke="#E65100" stroke-width="2.5"/>
+                    <rect x="125" y="74" width="70" height="24" rx="12" fill="#FFCC80" stroke="#E65100" stroke-width="2.5"/>
+                    <rect x="125" y="50" width="70" height="24" rx="12" fill="#FFE0B2" stroke="#E65100" stroke-width="2.5"/>
+                    <!-- Garis Jari Mengepal -->
+                    <line x1="142" y1="50" x2="142" y2="146" stroke="#E65100" stroke-width="1.5"/>
+                    <line x1="160" y1="50" x2="160" y2="146" stroke="#E65100" stroke-width="1.5"/>
+                    <line x1="178" y1="50" x2="178" y2="146" stroke="#E65100" stroke-width="1.5"/>
+                    <text x="160" y="32" font-family="Fredoka, sans-serif" font-size="14" font-weight="bold" text-anchor="middle" fill="#E65100">"Pong-pong balong, biji marengkong..."</text>
+                    <text x="160" y="168" font-size="12" font-weight="bold" text-anchor="middle" fill="#5D4037">Tangan mengepal bertumpuk ke atas</text>
+                </svg>
+            `,
+            gerak_tangan: `
+                <svg viewBox="0 0 300 180" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="300" height="180" rx="16" fill="#E8EAF6"/>
+                    <!-- Anak Menari dengan Tangan di Pinggang -->
+                    <!-- Kepala -->
+                    <circle cx="150" cy="48" r="22" fill="#FFCCBC" stroke="#D84315" stroke-width="2"/>
+                    <path d="M130,42 Q150,22 170,42" fill="#3E2723"/>
+                    <circle cx="143" cy="46" r="2.5" fill="black"/>
+                    <circle cx="157" cy="46" r="2.5" fill="black"/>
+                    <path d="M144,55 Q150,60 156,55" stroke="#D84315" stroke-width="2" fill="none"/>
+                    <!-- Badan -->
+                    <rect x="132" y="72" width="36" height="48" rx="10" fill="#FF7043"/>
+                    <!-- Kedua Tangan Bertolak di Pinggang -->
+                    <path d="M132,78 L108,95 L132,110" fill="none" stroke="#FFCCBC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M168,78 L192,95 L168,110" fill="none" stroke="#FFCCBC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <!-- Kaki -->
+                    <line x1="142" y1="120" x2="142" y2="155" stroke="#3949AB" stroke-width="9" stroke-linecap="round"/>
+                    <line x1="158" y1="120" x2="158" y2="155" stroke="#3949AB" stroke-width="9" stroke-linecap="round"/>
+                    <text x="150" y="173" font-family="Fredoka, sans-serif" font-size="13" font-weight="bold" text-anchor="middle" fill="#283593">Gerak Tangan di Pinggang</text>
+                </svg>
+            `
+        };
+
+        // Bank 50 Soal PLBJ Kelas 1 Semester 1 Sesuai Kisi-Kisi Bab 1 - Bab 7
+        const masterQuestions = [
+            // ================= BAB 1: Lagu Permainan Anak-Anak (Hompimpa) =================
+            {
+                id: 1,
+                bab: "Bab 1 • Lagu Hompimpa",
+                image: "hompimpa",
+                caption: "Ilustrasi: Anak-anak melakukan hompimpa sebelum bermain",
+                question: "Lagu 'Hompimpa Alaium Gambreng' biasanya dinyanyikan saat anak-anak akan ...",
+                options: [
+                    "Memulai permainan bersama teman",
+                    "Tidur siang di kamar",
+                    "Makan malam bersama keluarga"
+                ],
+                answer: 0,
+                explanation: "Lagu Hompimpa adalah lagu permainan tradisional Betawi yang dinyanyikan untuk menentukan urutan pemain sebelum memulai permainan."
+            },
+            {
+                id: 2,
+                bab: "Bab 1 • Lagu Hompimpa",
+                question: "Lanjutan syair lagu 'Hompimpa alaium ...' adalah ...",
+                options: [
+                    "Gambreng",
+                    "Balong",
+                    "Sayang"
+                ],
+                answer: 0,
+                explanation: "Syair lagu permainan Betawi tersebut berbunyi: 'Hompimpa alaium gambreng!'."
+            },
+            {
+                id: 3,
+                bab: "Bab 1 • Lagu Hompimpa",
+                question: "Lagu permainan 'Hompimpa' berasal dari daerah ...",
+                options: [
+                    "Betawi (Jakarta)",
+                    "Bali",
+                    "Papua"
+                ],
+                answer: 0,
+                explanation: "Hompimpa merupakan lagu dan tradisi permainan anak-anak yang berasal dari budaya Betawi (Jakarta)."
+            },
+            {
+                id: 4,
+                bab: "Bab 1 • Lagu Hompimpa",
+                image: "hompimpa",
+                caption: "Ilustrasi: Posisi telapak tangan dan punggung tangan saat hompimpa",
+                question: "Saat mengucapkan kata 'gambreng', anak-anak menunjukkan ... tangan mereka.",
+                options: [
+                    "Telapak atau punggung",
+                    "Siku",
+                    "Jari kelingking saja"
+                ],
+                answer: 0,
+                explanation: "Saat kata 'gambreng' diucapkan, setiap anak membalikkan tangannya untuk menunjukkan telapak tangan (putih) atau punggung tangan (hitam)."
+            },
+            {
+                id: 5,
+                bab: "Bab 1 • Lagu Hompimpa",
+                question: "Dalam bermain hompimpa, anak yang warna tangannya berbeda sendiri dinyatakan ...",
+                options: [
+                    "Menang lebih dulu",
+                    "Kalah dan dihukum",
+                    "Tidak boleh ikut main"
+                ],
+                answer: 0,
+                explanation: "Anak yang posisi tangannya (telapak atau punggung) berbeda sendiri dari teman-temannya dianggap menang lebih dulu."
+            },
+            {
+                id: 6,
+                bab: "Bab 1 • Lagu Hompimpa",
+                question: "Jika pemain hanya tersisa dua orang setelah hompimpa, maka mereka melakukan ...",
+                options: [
+                    "Suit (suten)",
+                    "Lomba lari",
+                    "Tebak gambar"
+                ],
+                answer: 0,
+                explanation: "Hompimpa dilakukan oleh 3 orang atau lebih. Jika tersisa 2 orang, penentuan pemenang dilanjutkan dengan suit."
+            },
+            {
+                id: 7,
+                bab: "Bab 1 • Lagu Hompimpa",
+                question: "Sikap yang baik saat kita kalah dalam bermain hompimpa adalah ...",
+                options: [
+                    "Menerima dengan lapang dada dan tetap rukun",
+                    "Marah dan menangis keras",
+                    "Menyalahkan teman bermain"
+                ],
+                answer: 0,
+                explanation: "Dalam bermain bersama teman, kita harus sportif, tidak marah saat kalah, dan selalu menjaga kerukunan."
+            },
+
+            // ================= BAB 2: Keragaman Warna Gambar Ondel-Ondel =================
+            {
+                id: 8,
+                bab: "Bab 2 • Warna Gambar Ondel-Ondel",
+                image: "ondel_laki",
+                caption: "Ilustrasi: Ondel-ondel laki-laki khas Betawi",
+                question: "Perhatikan gambar di atas! Ondel-ondel laki-laki memiliki wajah berwarna ...",
+                options: [
+                    "Merah",
+                    "Putih",
+                    "Hijau"
+                ],
+                answer: 0,
+                explanation: "Ondel-ondel laki-laki khas Betawi memiliki wajah berwarna merah yang melambangkan keberanian dan semangat."
+            },
+            {
+                id: 9,
+                bab: "Bab 2 • Warna Gambar Ondel-Ondel",
+                image: "ondel_perempuan",
+                caption: "Ilustrasi: Ondel-ondel perempuan khas Betawi",
+                question: "Perhatikan gambar di atas! Ondel-ondel perempuan memiliki wajah berwarna ...",
+                options: [
+                    "Putih",
+                    "Merah",
+                    "Hitam"
+                ],
+                answer: 0,
+                explanation: "Ondel-ondel perempuan memiliki wajah berwarna putih yang melambangkan kesucian dan kebaikan hati."
+            },
+            {
+                id: 10,
+                bab: "Bab 2 • Warna Gambar Ondel-Ondel",
+                image: "ondel_laki",
+                caption: "Ilustrasi: Hiasan kepala ondel-ondel yang menjulang warna-warni",
+                question: "Hiasan warna-warni di atas kepala ondel-ondel disebut ...",
+                options: [
+                    "Kembang kelape",
+                    "Gigi balang",
+                    "Mahkota raja"
+                ],
+                answer: 0,
+                explanation: "Hiasan lidi berbungkus kertas warna-warni di kepala ondel-ondel dinamakan kembang kelape."
+            },
+            {
+                id: 11,
+                bab: "Bab 2 • Warna Gambar Ondel-Ondel",
+                question: "Alat yang digunakan untuk mewarnai gambar ondel-ondel di buku gambar adalah ...",
+                options: [
+                    "Krayon atau pensil warna",
+                    "Penggaris besi",
+                    "Penghapus karet"
+                ],
+                answer: 0,
+                explanation: "Krayon, pensil warna, atau spidol adalah alat mewarnai yang digunakan agar gambar ondel-ondel tampak indah."
+            },
+            {
+                id: 12,
+                bab: "Bab 2 • Warna Gambar Ondel-Ondel",
+                question: "Warna baju ondel-ondel dan kembang kelape sebaiknya diberi warna yang ...",
+                options: [
+                    "Cerah dan beragam (warna-warni)",
+                    "Satu warna gelap saja",
+                    "Tidak perlu diwarnai"
+                ],
+                answer: 0,
+                explanation: "Ondel-ondel mencerminkan keceriaan budaya Betawi sehingga pakaian dan kembang kelapenya diwarnai dengan warna-warna cerah dan beragam."
+            },
+            {
+                id: 13,
+                bab: "Bab 2 • Warna Gambar Ondel-Ondel",
+                question: "Agar hasil mewarnai gambar ondel-ondel terlihat rapi, kita harus mewarnai ...",
+                options: [
+                    "Tidak keluar dari garis gambar",
+                    "Mencoret-coret sembarangan",
+                    "Terburu-buru agar cepat selesai"
+                ],
+                answer: 0,
+                explanation: "Mewarnai dengan pelan dan tidak keluar dari garis gambar membuat hasil karya terlihat bersih dan rapi."
+            },
+            {
+                id: 14,
+                bab: "Bab 2 • Warna Gambar Ondel-Ondel",
+                question: "Setelah selesai mewarnai gambar ondel-ondel, alat mewarnai sebaiknya ...",
+                options: [
+                    "Dirapikan kembali ke dalam tempatnya",
+                    "Dibiarkan berantakan di lantai",
+                    "Dibuang ke tempat sampah"
+                ],
+                answer: 0,
+                explanation: "Sikap baik setelah selesai berkarya adalah merapikan kembali krayon atau pensil warna ke tempatnya."
+            },
+
+            // ================= BAB 3: Gerak Anggota Tubuh dalam Lagu Hompimpa =================
+            {
+                id: 15,
+                bab: "Bab 3 • Gerak Lagu Hompimpa",
+                image: "gerak_tangan",
+                caption: "Ilustrasi: Gerakan menari mengikuti irama lagu",
+                question: "Menari mengikuti irama lagu Hompimpa dapat menggerakkan anggota tubuh seperti ...",
+                options: [
+                    "Kepala, tangan, dan kaki",
+                    "Rambut dan kuku saja",
+                    "Telinga saja"
+                ],
+                answer: 0,
+                explanation: "Dalam tarian lagu Hompimpa, anggota tubuh utama yang digerakkan adalah kepala, tangan, dan kaki."
+            },
+            {
+                id: 16,
+                bab: "Bab 3 • Gerak Lagu Hompimpa",
+                question: "Gerakan kepala saat menari lagu Hompimpa adalah menoleh ke ...",
+                options: [
+                    "Kanan dan ke kiri",
+                    "Belakang punggung",
+                    "Bawah lantai terus-menerus"
+                ],
+                answer: 0,
+                explanation: "Gerakan kepala dalam tarian Hompimpa dilakukan dengan menoleh ke kanan dan ke kiri mengikuti irama lagu."
+            },
+            {
+                id: 17,
+                bab: "Bab 3 • Gerak Lagu Hompimpa",
+                image: "gerak_tangan",
+                caption: "Ilustrasi: Sikap tangan saat menari",
+                question: "Pada gambar di atas, kedua tangan penari diletakkan di ...",
+                options: [
+                    "Pinggang",
+                    "Atas kepala",
+                    "Belakang punggung"
+                ],
+                answer: 0,
+                explanation: "Salah satu gerakan dasar tari anak adalah meletakkan kedua tangan bertolak di pinggang."
+            },
+            {
+                id: 18,
+                bab: "Bab 3 • Gerak Lagu Hompimpa",
+                question: "Gerakan kaki saat menari tarian Hompimpa dapat dilakukan dengan cara ...",
+                options: [
+                    "Melangkah ke samping kanan dan kiri",
+                    "Duduk bersila diam",
+                    "Berbaring di lantai"
+                ],
+                answer: 0,
+                explanation: "Kaki digerakkan dengan melangkah ringan ke samping kanan dan kiri sesuai hitungan lagu."
+            },
+            {
+                id: 19,
+                bab: "Bab 3 • Gerak Lagu Hompimpa",
+                question: "Saat menari tarian Hompimpa bersama teman, ekspresi wajah kita sebaiknya ...",
+                options: [
+                    "Gembira dan tersenyum",
+                    "Cemberut dan marah",
+                    "Menangis sedih"
+                ],
+                answer: 0,
+                explanation: "Tarian permainan anak menggambarkan keceriaan sehingga harus ditarikan dengan wajah gembira dan tersenyum."
+            },
+            {
+                id: 20,
+                bab: "Bab 3 • Gerak Lagu Hompimpa",
+                question: "Agar tarian Hompimpa terlihat kompak saat dilakukan berkelompok, kita harus bergerak sesuai ...",
+                options: [
+                    "Irama lagu dan hitungan",
+                    "Keinginan sendiri-sendiri",
+                    "Suara klakson mobil"
+                ],
+                answer: 0,
+                explanation: "Mengikuti irama lagu dan hitungan membuat gerakan kelompok terlihat serasi dan kompak."
+            },
+            {
+                id: 21,
+                bab: "Bab 3 • Gerak Lagu Hompimpa",
+                question: "Sikap yang baik saat melihat teman sedang berlatih menari tarian Hompimpa adalah ...",
+                options: [
+                    "Memberi semangat dan bertepuk tangan",
+                    "Mengejek gerakannya",
+                    "Mendorong teman hingga jatuh"
+                ],
+                answer: 0,
+                explanation: "Kita harus menghargai usaha teman dengan memberi dukungan dan tepuk tangan yang ramah."
+            },
+
+            // ================= BAB 4: Membuat Karya Rante-Rante =================
+            {
+                id: 22,
+                bab: "Bab 4 • Karya Rante-Rante",
+                image: "karya_rante",
+                caption: "Ilustrasi: Kerajinan tangan rante-rante dari kertas",
+                question: "Perhatikan gambar di atas! Kerajinan tangan yang berbentuk lingkaran saling menyambung disebut ...",
+                options: [
+                    "Rante-rante",
+                    "Layang-layang",
+                    "Ketupat"
+                ],
+                answer: 0,
+                explanation: "Karya kerajinan dari potongan kertas yang disambung membentuk cincin berantai disebut rante-rante."
+            },
+            {
+                id: 23,
+                bab: "Bab 4 • Karya Rante-Rante",
+                question: "Karya rante-rante biasanya digunakan untuk ...",
+                options: [
+                    "Hiasan kelas atau ruangan saat acara",
+                    "Alas makan di meja",
+                    "Pengganti buku tulis"
+                ],
+                answer: 0,
+                explanation: "Rante-rante yang warna-warni sangat indah dipakai sebagai hiasan dinding kelas, pintu, atau panggung acara."
+            },
+            {
+                id: 24,
+                bab: "Bab 4 • Karya Rante-Rante",
+                question: "Bahan buatan yang paling sering digunakan untuk membuat karya rante-rante adalah ...",
+                options: [
+                    "Kertas warna (kertas lipat/origami)",
+                    "Batu kerikil",
+                    "Tanah liat"
+                ],
+                answer: 0,
+                explanation: "Kertas warna (origami) merupakan bahan buatan yang mudah digunting, dilengkungkan, dan dilem menjadi rante-rante."
+            },
+            {
+                id: 25,
+                bab: "Bab 4 • Karya Rante-Rante",
+                question: "Contoh bahan alam yang juga dapat dimanfaatkan untuk membuat kerajinan rante-rante adalah ...",
+                options: [
+                    "Daun kelapa muda (janur) atau daun pisang",
+                    "Sedotan plastik",
+                    "Kertas kado"
+                ],
+                answer: 0,
+                explanation: "Daun kelapa muda (janur) dan daun pisang kering adalah contoh bahan alam yang bisa dirangkai menjadi rante-rante."
+            },
+            {
+                id: 26,
+                bab: "Bab 4 • Karya Rante-Rante",
+                question: "Alat yang digunakan untuk merekatkan kedua ujung potongan kertas saat membuat rante-rante adalah ...",
+                options: [
+                    "Lem kertas",
+                    "Penghapus",
+                    "Rautan pensil"
+                ],
+                answer: 0,
+                explanation: "Lem kertas digunakan untuk menempelkan kedua ujung kertas agar membentuk lingkaran cincin yang kuat."
+            },
+            {
+                id: 27,
+                bab: "Bab 4 • Karya Rante-Rante",
+                question: "Alat untuk memotong kertas menjadi bagian panjang sebelum dilem adalah ...",
+                options: [
+                    "Gunting",
+                    "Penggaris",
+                    "Pensil warna"
+                ],
+                answer: 0,
+                explanation: "Gunting digunakan untuk memotong kertas menjadi strip panjang berukuran sama."
+            },
+            {
+                id: 28,
+                bab: "Bab 4 • Karya Rante-Rante",
+                question: "Saat menggunakan gunting untuk membuat rante-rante, kita harus bersikap ...",
+                options: [
+                    "Hati-hati agar tidak melukai tangan",
+                    "Bercanda sambil mengayunkan gunting",
+                    "Berlari-lari membawa gunting"
+                ],
+                answer: 0,
+                explanation: "Gunting adalah benda tajam sehingga harus digunakan dengan hati-hati dan tidak untuk bercanda."
+            },
+            {
+                id: 29,
+                bab: "Bab 4 • Karya Rante-Rante",
+                question: "Potongan kertas sisa menggunting rante-rante sebaiknya dibuang ke ...",
+                options: [
+                    "Tempat sampah",
+                    "Laci meja teman",
+                    "Bawah karpet kelas"
+                ],
+                answer: 0,
+                explanation: "Menjaga kebersihan kelas dengan membuang sisa potongan kertas ke tempat sampah adalah sikap terpuji."
+            },
+
+            // ================= BAB 5: Beragam Kuliner Betawi =================
+            {
+                id: 30,
+                bab: "Bab 5 • Kuliner Betawi",
+                image: "kerak_telor",
+                caption: "Ilustrasi: Makanan khas Betawi yang dimasak di atas wajan dengan serundeng",
+                question: "Perhatikan gambar di atas! Makanan khas Betawi yang terbuat dari beras ketan putih, telur, dan taburan serundeng adalah ...",
+                options: [
+                    "Kerak telor",
+                    "Papeda",
+                    "Gudeg"
+                ],
+                answer: 0,
+                explanation: "Kerak telor adalah makanan ikonik khas Betawi yang dibuat dari beras ketan putih, telur ayam/bebek, ebi, dan serundeng kelapa."
+            },
+            {
+                id: 31,
+                bab: "Bab 5 • Kuliner Betawi",
+                image: "kue_cucur",
+                caption: "Ilustrasi: Kue khas Betawi berwarna cokelat manis dari gula merah",
+                question: "Perhatikan gambar di atas! Kue tradisional khas Betawi yang rasanya manis dari gula merah dan pinggirnya berserat renyah adalah ...",
+                options: [
+                    "Kue cucur",
+                    "Kue pukis",
+                    "Kue lapis legit"
+                ],
+                answer: 0,
+                explanation: "Kue cucur adalah kue tradisional Betawi yang dibuat dari tepung beras dan gula merah dengan bentuk bulat menggembung di tengah."
+            },
+            {
+                id: 32,
+                bab: "Bab 5 • Kuliner Betawi",
+                image: "es_selendang_mayang",
+                caption: "Ilustrasi: Minuman segar warna-warni khas Betawi dengan kuah santan",
+                question: "Perhatikan gambar di atas! Minuman segar khas Betawi yang berisi potongan kue berlapis warna merah, putih, hijau dengan kuah santan dan gula merah adalah ...",
+                options: [
+                    "Es selendang mayang",
+                    "Es cendol dawet",
+                    "Es pisang ijo"
+                ],
+                answer: 0,
+                explanation: "Es selendang mayang adalah minuman tradisional Betawi yang segar, berisi kue tepung beras/sagu aren berlapis warna cerah."
+            },
+            {
+                id: 33,
+                bab: "Bab 5 • Kuliner Betawi",
+                question: "Makanan khas Betawi berupa sayuran segar yang disiram bumbu kacang adalah ...",
+                options: [
+                    "Gado-gado",
+                    "Rendang",
+                    "Pempek"
+                ],
+                answer: 0,
+                explanation: "Gado-gado adalah kuliner khas Betawi yang berisi aneka sayuran rebus, tahu, tempe, telur, dan disiram saus kacang."
+            },
+            {
+                id: 34,
+                bab: "Bab 5 • Kuliner Betawi",
+                question: "Minuman hangat khas Betawi yang terbuat dari rempah-rempah seperti jahe, kayu manis, dan kayu secang berwarna merah adalah ...",
+                options: [
+                    "Bir pletok",
+                    "Teh tarik",
+                    "Kopi tubruk"
+                ],
+                answer: 0,
+                explanation: "Bir pletok adalah minuman kesehatan khas Betawi yang terbuat dari rempah-rempah alami (tidak memabukkan) dan berwarna merah dari kayu secang."
+            },
+            {
+                id: 35,
+                bab: "Bab 5 • Kuliner Betawi",
+                question: "Kue khas Betawi yang rasanya manis, empuk, dan berbentuk seperti bunga mekar adalah ...",
+                options: [
+                    "Kue ape atau kue mangkok",
+                    "Roti tawar",
+                    "Donat kentang"
+                ],
+                answer: 0,
+                explanation: "Kue ape dan kue mangkok merupakan jajanan pasar tradisional yang sangat populer di masyarakat Betawi."
+            },
+            {
+                id: 36,
+                bab: "Bab 5 • Kuliner Betawi",
+                question: "Sikap yang baik terhadap makanan khas Betawi adalah ...",
+                options: [
+                    "Bangga dan mau mencicipinya",
+                    "Mengejek bau dan bentuknya",
+                    "Membuang makanan yang tidak habis"
+                ],
+                answer: 0,
+                explanation: "Kita harus bangga melestarikan kuliner daerah Betawi dan menghargai makanan dengan tidak mencelanya."
+            },
+
+            // ================= BAB 6: Keragaman Ornamen Betawi =================
+            {
+                id: 37,
+                bab: "Bab 6 • Ornamen Betawi",
+                image: "gigi_balang",
+                caption: "Ilustrasi: Ornamen segitiga berderet pada atap rumah Betawi",
+                question: "Perhatikan gambar di atas! Ornamen khas rumah adat Betawi yang berbentuk deretan segitiga seperti gigi belalang disebut ...",
+                options: [
+                    "Gigi balang",
+                    "Bunga melati",
+                    "Sayap burung"
+                ],
+                answer: 0,
+                explanation: "Gigi balang adalah ornamen khas rumah adat Betawi yang berbentuk segitiga berjajar menyerupai gigi belalang."
+            },
+            {
+                id: 38,
+                bab: "Bab 6 • Ornamen Betawi",
+                image: "gigi_balang",
+                caption: "Ilustrasi: Letak ornamen gigi balang",
+                question: "Ornamen gigi balang biasanya dipasang pada bagian ... rumah adat Betawi.",
+                options: [
+                    "Atap / lisplang rumah",
+                    "Lantai kamar mandi",
+                    "Bawah kolong tempat tidur"
+                ],
+                answer: 0,
+                explanation: "Ornamen gigi balang dipasang memanjang di bagian lisplang atau pinggiran atap rumah adat Betawi."
+            },
+            {
+                id: 39,
+                bab: "Bab 6 • Ornamen Betawi",
+                question: "Kata 'balang' pada nama ornamen gigi balang berasal dari bahasa Betawi yang artinya ...",
+                options: [
+                    "Belalang",
+                    "Bawang",
+                    "Bintang"
+                ],
+                answer: 0,
+                explanation: "Dalam bahasa Betawi, 'balang' berarti belalang. Bentuk segitiganya menyerupai gigi belalang yang melambangkan kejujuran dan keuletan."
+            },
+            {
+                id: 40,
+                bab: "Bab 6 • Ornamen Betawi",
+                question: "Selain gigi balang, bentuk ornamen khas Betawi lainnya yang sering dijumpai adalah ...",
+                options: [
+                    "Bunga matahari dan kembang kelape",
+                    "Menara Eiffel",
+                    "Kapal selam"
+                ],
+                answer: 0,
+                explanation: "Ornamen Betawi banyak terinspirasi dari alam, seperti motif bunga matahari, kembang kelape, dan tapak dara."
+            },
+            {
+                id: 41,
+                bab: "Bab 6 • Ornamen Betawi",
+                question: "Ornamen gigi balang umumnya diwarnai dengan warna-warna cerah khas Betawi, seperti ...",
+                options: [
+                    "Kuning dan hijau",
+                    "Abu-abu pucat saja",
+                    "Hitam seluruhnya"
+                ],
+                answer: 0,
+                explanation: "Warna kuning dan hijau merupakan perpaduan warna yang paling khas dan sering digunakan pada ornamen gigi balang Betawi."
+            },
+            {
+                id: 42,
+                bab: "Bab 6 • Ornamen Betawi",
+                question: "Ornamen gigi balang yang berbentuk segitiga berjajar memiliki sifat ...",
+                options: [
+                    "Kuat dan ulet seperti belalang",
+                    "Malas bekerja",
+                    "Cepat menyerah"
+                ],
+                answer: 0,
+                explanation: "Ornamen gigi balang mengajarkan nilai kejujuran, kerja keras, dan keuletan dalam kehidupan."
+            },
+            {
+                id: 43,
+                bab: "Bab 6 • Ornamen Betawi",
+                question: "Saat ini, ornamen gigi balang tidak hanya ada di rumah adat, tetapi juga sering dipasang pada ...",
+                options: [
+                    "Gedung sekolah, kantor, dan jembatan di Jakarta",
+                    "Ban sepeda motor",
+                    "Buku pelajaran matematika"
+                ],
+                answer: 0,
+                explanation: "Sebagai pelestarian budaya Betawi, ornamen gigi balang banyak menghiasi gedung sekolah, kantor pemerintahan, dan halte di Jakarta."
+            },
+
+            // ================= BAB 7: Permainan Pong-Pong Balong =================
+            {
+                id: 44,
+                bab: "Bab 7 • Permainan Pong-Pong Balong",
+                image: "pong_pong_balong",
+                caption: "Ilustrasi: Tangan anak-anak mengepal bertumpuk ke atas dalam permainan Pong-Pong Balong",
+                question: "Perhatikan gambar di atas! Permainan tradisional asli Betawi yang dimainkan dengan cara menumpuk kepalan tangan ke atas sambil bernyanyi adalah ...",
+                options: [
+                    "Pong-pong balong",
+                    "Petak umpet",
+                    "Lompat tali"
+                ],
+                answer: 0,
+                explanation: "Pong-pong balong adalah permainan tradisional Betawi yang dimainkan dengan menumpuk kepalan tangan sambil menyanyikan lagu 'Pong-pong balong'."
+            },
+            {
+                id: 45,
+                bab: "Bab 7 • Permainan Pong-Pong Balong",
+                question: "Lanjutan syair lagu permainan 'Pong-pong balong, biji ...' adalah ...",
+                options: [
+                    "Marengkong",
+                    "Kedondong",
+                    "Melon"
+                ],
+                answer: 0,
+                explanation: "Syair lagu permainan Betawi ini berbunyi: 'Pong-pong balong, biji marengkong...'."
+            },
+            {
+                id: 46,
+                bab: "Bab 7 • Permainan Pong-Pong Balong",
+                image: "pong_pong_balong",
+                caption: "Ilustrasi: Posisi tangan saat bermain Pong-Pong Balong",
+                question: "Saat bermain Pong-pong balong, posisi jari tangan anak-anak adalah ...",
+                options: [
+                    "Mengepal bertumpuk ke atas",
+                    "Direntangkan lebar ke samping",
+                    "Dimasukkan ke saku celana"
+                ],
+                answer: 0,
+                explanation: "Setiap anak mengepalkan kedua tangannya lalu ditumpuk bersusun ke atas menyerupai menara."
+            },
+            {
+                id: 47,
+                bab: "Bab 7 • Permainan Pong-Pong Balong",
+                question: "Permainan Pong-pong balong biasanya dimainkan secara ...",
+                options: [
+                    "Berkelompok (bersama teman-teman)",
+                    "Sendirian di kamar",
+                    "Menggunakan komputer"
+                ],
+                answer: 0,
+                explanation: "Pong-pong balong adalah permainan berkelompok yang dimainkan oleh 3 sampai 5 anak atau lebih secara bersama-sama."
+            },
+            {
+                id: 48,
+                bab: "Bab 7 • Permainan Pong-Pong Balong",
+                question: "Permainan Pong-pong balong biasanya dimainkan sambil duduk di ...",
+                options: [
+                    "Teras rumah atau lantai yang bersih",
+                    "Tengah jalan raya",
+                    "Atas atap rumah"
+                ],
+                answer: 0,
+                explanation: "Permainan ini dilakukan sambil duduk melingkar di tempat yang aman dan bersih seperti teras rumah atau halaman."
+            },
+            {
+                id: 49,
+                bab: "Bab 7 • Permainan Pong-Pong Balong",
+                question: "Di akhir nyanyian Pong-pong balong, tangan yang berada paling bawah akan dipindahkan ke ...",
+                options: [
+                    "Paling atas sambil mencubit ringan punggung tangan di bawahnya",
+                    "Belakang badan lalu pulang",
+                    "Atas kepala sendiri"
+                ],
+                answer: 0,
+                explanation: "Pada bagian akhir lagu, kepalan tangan paling bawah pindah ke posisi paling atas secara bergantian sehingga menciptakan suasana seru dan lucu."
+            },
+            {
+                id: 50,
+                bab: "Bab 7 • Permainan Pong-Pong Balong",
+                question: "Manfaat bermain permainan tradisional Pong-pong balong bersama teman adalah ...",
+                options: [
+                    "Melatih kekompakan dan mempererat persahabatan",
+                    "Membuat teman menjadi bertengkar",
+                    "Membuat badan malas bergerak"
+                ],
+                answer: 0,
+                explanation: "Bermain Pong-pong balong melatih kekompakan, kelincahan tangan, serta mempererat rasa kebersamaan antar teman."
+            }
+        ];
+
+        let currentQuestions = [];
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        // Fungsi Acak Array (Fisher-Yates Shuffle)
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Acak soal dan pilihan jawaban
+        function prepareShuffledQuestions() {
+            const shuffledQs = shuffleArray(masterQuestions);
+            return shuffledQs.map((q) => {
+                // Simpan teks jawaban benar sebelum opsi diacak
+                const correctText = q.options[q.answer];
+                const shuffledOptions = shuffleArray(q.options);
+                const newAnswerIndex = shuffledOptions.indexOf(correctText);
+                return {
+                    ...q,
+                    options: shuffledOptions,
+                    answer: newAnswerIndex
+                };
+            });
+        }
+
+        // Render Kuis & Panel Navigasi
+        function renderQuiz() {
+            const quizContainer = document.getElementById('quizContainer');
+            const navGrid = document.getElementById('navGrid');
+            quizContainer.innerHTML = '';
+            navGrid.innerHTML = '';
+
+            const letters = ['A', 'B', 'C'];
+
+            currentQuestions.forEach((q, index) => {
+                const qNum = index + 1;
+
+                // 1. Buat Tombol di Panel Samping
+                const navBtn = document.createElement('button');
+                navBtn.className = 'nav-btn';
+                navBtn.id = `nav-btn-${index}`;
+                navBtn.textContent = qNum;
+                navBtn.title = `Ke Soal Nomor ${qNum}`;
+                navBtn.onclick = () => {
+                    document.getElementById(`q-card-${index}`).scrollIntoView({ behavior: 'smooth' });
+                };
+                navGrid.appendChild(navBtn);
+
+                // 2. Buat Kartu Soal
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `q-card-${index}`;
+
+                let illustrationHTML = '';
+                if (q.image && illustrations[q.image]) {
+                    illustrationHTML = `
+                        <div class="illustration-box">
+                            ${illustrations[q.image]}
+                            <div class="illustration-caption">🖼️ ${q.caption}</div>
+                        </div>
+                    `;
+                }
+
+                let optionsHTML = '';
+                q.options.forEach((opt, optIdx) => {
+                    optionsHTML += `
+                        <label class="option-label" id="opt-label-${index}-${optIdx}" onclick="selectOption(${index}, ${optIdx})">
+                            <input type="radio" name="question_${index}" value="${optIdx}">
+                            <span class="option-letter">${letters[optIdx]}</span>
+                            <span>${opt}</span>
+                        </label>
+                    `;
+                });
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <span class="q-badge">Soal ${qNum}</span>
+                        <span class="q-topic">${q.bab}</span>
+                    </div>
+                    ${illustrationHTML}
+                    <div class="q-text">${q.question}</div>
+                    <div class="options-list" id="options-list-${index}">
+                        ${optionsHTML}
+                    </div>
+                    <div class="explanation-box" id="explanation-${index}">
+                        <div class="explanation-title">💡 Pembahasan Soal ${qNum}:</div>
+                        <div><strong>Jawaban Benar: ${letters[q.answer]}. ${q.options[q.answer]}</strong></div>
+                        <p style="margin-top: 4px;">${q.explanation}</p>
+                    </div>
+                `;
+
+                quizContainer.appendChild(card);
+            });
+
+            updateSidebarStats();
+        }
+
+        // Fungsi Saat Siswa Memilih Jawaban
+        function selectOption(qIndex, optIndex) {
+            if (isSubmitted) return; // Kunci jawaban setelah disubmit
+
+            userAnswers[qIndex] = optIndex;
+
+            // Update tampilan opsi terpilih
+            const optionsList = document.getElementById(`options-list-${qIndex}`);
+            const labels = optionsList.querySelectorAll('.option-label');
+            labels.forEach((lbl, idx) => {
+                if (idx === optIndex) {
+                    lbl.classList.add('selected');
+                } else {
+                    lbl.classList.remove('selected');
+                }
+            });
+
+            // Update warna tombol di panel samping menjadi "Sudah Dijawab"
+            const navBtn = document.getElementById(`nav-btn-${qIndex}`);
+            navBtn.classList.add('answered');
+
+            updateSidebarStats();
+        }
+
+        // Update Penghitung Soal Terjawab
+        function updateSidebarStats() {
+            const answeredCount = Object.keys(userAnswers).length;
+            const total = currentQuestions.length;
+            const progressEl = document.getElementById('progressText');
+            if (!isSubmitted) {
+                progressEl.innerHTML = `Terjawab: <strong>${answeredCount} / ${total}</strong> Soal`;
+            }
+        }
+
+        // Fungsi Submit & Tampilkan Nilai + Pembahasan
+        function submitQuiz() {
+            if (isSubmitted) return;
+
+            const answeredCount = Object.keys(userAnswers).length;
+            const total = currentQuestions.length;
+
+            if (answeredCount < total) {
+                const sisa = total - answeredCount;
+                const yakin = confirm(`Masih ada ${sisa} soal yang belum kamu jawab. Apakah kamu yakin ingin menyelesaikan sekarang?`);
+                if (!yakin) return;
+            }
+
+            isSubmitted = true;
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            currentQuestions.forEach((q, index) => {
+                const selected = userAnswers[index];
+                const isCorrect = selected === q.answer;
+                const card = document.getElementById(`q-card-${index}`);
+                const navBtn = document.getElementById(`nav-btn-${index}`);
+                const explanationBox = document.getElementById(`explanation-${index}`);
+
+                // Nonaktifkan klik pada semua opsi
+                const labels = document.querySelectorAll(`#options-list-${index} .option-label`);
+                labels.forEach((lbl, optIdx) => {
+                    lbl.classList.add('disabled');
+                    lbl.classList.remove('selected');
+                    if (optIdx === q.answer) {
+                        lbl.classList.add('opt-correct');
+                    } else if (optIdx === selected && !isCorrect) {
+                        lbl.classList.add('opt-wrong');
+                    }
+                });
+
+                // Tandai kartu soal dan tombol navigasi samping (Benar / Salah)
+                navBtn.classList.remove('answered');
+                if (isCorrect) {
+                    correctCount++;
+                    card.classList.add('card-correct');
+                    navBtn.classList.add('correct');
+                } else {
+                    wrongCount++;
+                    card.classList.add('card-wrong');
+                    navBtn.classList.add('wrong');
+                }
+
+                // Tampilkan pembahasan pada semua soal
+                explanationBox.style.display = 'block';
+            });
+
+            // Hitung Nilai (Skala 100)
+            const finalScore = Math.round((correctCount / total) * 100);
+
+            // Tampilkan Banner Nilai
+            const scoreBanner = document.getElementById('scoreBanner');
+            document.getElementById('finalScore').textContent = finalScore;
+            document.getElementById('scoreDetails').innerHTML = `
+                ✅ Benar: <span style="color:#059669">${correctCount}</span> &nbsp;|&nbsp; 
+                ❌ Salah: <span style="color:#E11D48">${wrongCount}</span> (dari ${total} Soal)
+            `;
+            scoreBanner.style.display = 'block';
+
+            // Update teks statistik di panel samping
+            document.getElementById('progressText').innerHTML = `
+                Nilai: <strong>${finalScore}</strong> | Benar: <strong>${correctCount}</strong> | Salah: <strong>${wrongCount}</strong>
+            `;
+
+            // Sembunyikan tombol submit agar tidak diklik ulang
+            document.getElementById('submitBtn').style.display = 'none';
+
+            // Scroll otomatis ke atas untuk melihat nilai
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Fungsi Acak Soal & Mulai Ulang
+        function resetAndShuffleQuiz() {
+            if (!isSubmitted && Object.keys(userAnswers).length > 0) {
+                const yakin = confirm("Soal akan diacak ulang dan jawabanmu akan direset. Lanjutkan?");
+                if (!yakin) return;
+            }
+
+            isSubmitted = false;
+            userAnswers = {};
+            currentQuestions = prepareShuffledQuestions();
+
+            document.getElementById('scoreBanner').style.display = 'none';
+            document.getElementById('submitBtn').style.display = 'block';
+
+            renderQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Jalankan pertama kali saat halaman dibuka
+        window.onload = function() {
+            currentQuestions = prepareShuffledQuestions();
+            renderQuiz();
+        };
+    </script>
+</body>
+</html>

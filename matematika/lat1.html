@@ -1,0 +1,1489 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuis Matematika Ceria - Kelas 1 SD Semester 1 (Kurikulum Merdeka)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Nunito & Fredoka untuk tampilan ramah anak SD -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                    },
+                    colors: {
+                        kidBlue: '#38BDF8',
+                        kidYellow: '#FACC15',
+                        kidGreen: '#4ADE80',
+                        kidPink: '#F472B6',
+                        kidPurple: '#A78BFA',
+                        kidOrange: '#FB923C',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom styles untuk elemen ramah anak & smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            background-color: #F0F9FF;
+            background-image: 
+                radial-gradient(#BAE6FD 2px, transparent 2px),
+                radial-gradient(#FDE68A 2px, #F0F9FF 2px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+        }
+        
+        /* Tombol 3D Ceria */
+        .btn-3d {
+            transition: all 0.15s ease;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.15);
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+        }
+
+        /* Kartu Soal */
+        .question-card {
+            scroll-margin-top: 24px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        /* Custom Scrollbar untuk Panel Samping */
+        .nav-grid-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .nav-grid-scroll::-webkit-scrollbar-track {
+            background: #F1F5F9;
+            border-radius: 10px;
+        }
+        .nav-grid-scroll::-webkit-scrollbar-thumb {
+            background: #94A3B8;
+            border-radius: 10px;
+        }
+
+        /* Animasi Bintang/Konfeti sederhana */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-yellow-200">
+
+    <!-- HEADER CERIA -->
+    <header class="bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 text-white shadow-lg border-b-4 border-yellow-400">
+        <div class="max-w-7xl mx-auto px-4 py-5 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 text-center md:text-left">
+                <div class="bg-white p-3 rounded-2xl shadow-md animate-float hidden sm:block">
+                    <!-- Ikon Maskot Matematika SVG -->
+                    <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none">
+                        <circle cx="32" cy="32" r="28" fill="#FACC15"/>
+                        <circle cx="22" cy="26" r="4" fill="#1E293B"/>
+                        <circle cx="42" cy="26" r="4" fill="#1E293B"/>
+                        <circle cx="23.5" cy="24.5" r="1.5" fill="white"/>
+                        <circle cx="43.5" cy="24.5" r="1.5" fill="white"/>
+                        <path d="M22 38C25 44 39 44 42 38" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
+                        <ellipse cx="16" cy="33" rx="4" ry="2.5" fill="#F472B6" opacity="0.7"/>
+                        <ellipse cx="48" cy="33" rx="4" ry="2.5" fill="#F472B6" opacity="0.7"/>
+                        <path d="M12 14L20 8M52 14L44 8" stroke="#FB923C" stroke-width="4" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="inline-block bg-yellow-400 text-slate-900 font-extrabold text-xs px-3 py-1 rounded-full uppercase tracking-wider mb-1 shadow-sm">
+                        Kurikulum Merdeka • Semester 1
+                    </span>
+                    <h1 class="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-wide drop-shadow">
+                        Petualangan Matematika Kelas 1 SD
+                    </h1>
+                    <p class="text-sky-100 text-sm sm:text-base font-semibold mt-0.5">
+                        50 Soal Latihan Interaktif • Bergambar & Pembahasan Lengkap
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2">
+                <button onclick="downloadHTMLFile()" class="btn-3d bg-white/20 hover:bg-white/30 text-white border-2 border-white/50 font-bold py-2 px-4 rounded-xl text-sm flex items-center gap-2 cursor-pointer" title="Simpan kuis ini ke komputer/HP">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    Simpan .HTML
+                </button>
+                <button onclick="confirmResetQuiz()" class="btn-3d bg-yellow-400 hover:bg-yellow-300 text-slate-900 font-extrabold py-2 px-4 rounded-xl text-sm flex items-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                    Acak Soal Baru
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- KARTU HASIL NILAI (MUNCUL SAAT SELESAI) -->
+    <section id="result-banner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
+        <div class="bg-white rounded-3xl shadow-xl border-4 border-yellow-400 p-6 sm:p-8 relative overflow-hidden">
+            <div class="absolute -right-8 -top-8 w-40 h-40 bg-yellow-200 rounded-full opacity-40 pointer-events-none"></div>
+            <div class="absolute -left-8 -bottom-8 w-32 h-32 bg-sky-200 rounded-full opacity-40 pointer-events-none"></div>
+            
+            <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-6">
+                <div class="text-center lg:text-left">
+                    <div id="star-rating" class="flex justify-center lg:justify-start gap-1 text-3xl sm:text-4xl mb-2">
+                        ⭐⭐⭐⭐⭐
+                    </div>
+                    <h2 id="result-title" class="font-display text-2xl sm:text-4xl font-bold text-slate-800">
+                        Hebat Sekali! Kamu Menyelesaikan Kuis!
+                    </h2>
+                    <p id="result-message" class="text-slate-600 text-base sm:text-lg font-semibold mt-1 max-w-2xl">
+                        Ayo periksa kembali jawabanmu dan baca pembahasan di bawah setiap soal agar semakin pintar!
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-4">
+                    <!-- Kotak Skor Besar -->
+                    <div class="bg-gradient-to-br from-sky-500 to-blue-600 text-white rounded-2xl px-7 py-4 text-center shadow-lg border-2 border-sky-300">
+                        <span class="block text-xs uppercase font-extrabold tracking-wider text-sky-100">Nilai Akhir</span>
+                        <span id="score-value" class="font-display text-5xl sm:text-6xl font-bold">100</span>
+                    </div>
+
+                    <!-- Detail Benar & Salah -->
+                    <div class="flex flex-col gap-2">
+                        <div class="bg-emerald-100 border-2 border-emerald-400 text-emerald-800 px-4 py-2 rounded-xl font-extrabold flex items-center justify-between gap-4">
+                            <span>✅ Jawaban Benar:</span>
+                            <span id="correct-count" class="text-xl">0</span>
+                        </div>
+                        <div class="bg-rose-100 border-2 border-rose-400 text-rose-800 px-4 py-2 rounded-xl font-extrabold flex items-center justify-between gap-4">
+                            <span>❌ Jawaban Salah:</span>
+                            <span id="wrong-count" class="text-xl">0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-6 pt-5 border-t-2 border-dashed border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <p class="text-sm font-bold text-indigo-600 flex items-center gap-2">
+                    💡 Pembahasan lengkap sudah muncul di bawah setiap soal!
+                </p>
+                <button onclick="resetQuizNow()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3 px-6 rounded-2xl text-base flex items-center gap-2 cursor-pointer">
+                    🔄 Ulangi Kuis (Acak Soal Baru)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTEN UTAMA: KOLOM SOAL (KIRI) & PANEL STICKY (KANAN) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <!-- Info Kisi-Kisi Singkat -->
+        <div class="bg-white/90 backdrop-blur rounded-2xl p-4 mb-6 shadow-sm border-2 border-sky-200 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2 text-sm font-bold text-slate-700">
+                <span class="bg-sky-100 text-sky-700 px-2.5 py-1 rounded-lg">📚 Materi:</span>
+                <span>Bilangan 1-20 • Mengurai Bilangan • Urutan • Penjumlahan • Pengurangan • Bangun Datar & Ruang</span>
+            </div>
+            <div class="text-sm font-extrabold text-blue-600">
+                Terjawab: <span id="top-progress-text">0 / 50</span> Soal
+            </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row items-start gap-6">
+            
+            <!-- DAFTAR 50 SOAL (KOLOM UTAMA) -->
+            <div id="questions-container" class="w-full lg:w-[68%] xl:w-[72%] space-y-6">
+                <!-- Soal-soal akan dirender oleh JavaScript di sini -->
+            </div>
+
+            <!-- PANEL NAVIGASI SAMPING (STICKY - TIDAK BERGESER SAAT SCROLL) -->
+            <aside class="w-full lg:w-[32%] xl:w-[28%] lg:sticky lg:top-5 z-20">
+                <div class="bg-white rounded-3xl shadow-xl border-4 border-sky-300 p-5">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-display text-xl font-bold text-slate-800 flex items-center gap-2">
+                            🧭 Nomor Soal
+                        </h3>
+                        <span id="sidebar-counter" class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">
+                            0 / 50 Selesai
+                        </span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-slate-200 rounded-full h-3 mb-4 overflow-hidden">
+                        <div id="progress-bar" class="bg-gradient-to-r from-sky-400 to-emerald-400 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+
+                    <!-- Legenda Status Warna -->
+                    <div id="legend-working" class="grid grid-cols-2 gap-2 text-xs font-bold text-slate-600 mb-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-slate-100 border-2 border-slate-300 inline-block"></span>
+                            <span>Belum Dijawab</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-sky-500 border-2 border-sky-600 inline-block"></span>
+                            <span>Sudah Dijawab</span>
+                        </div>
+                    </div>
+
+                    <div id="legend-graded" class="hidden grid grid-cols-2 gap-2 text-xs font-bold text-slate-600 mb-3 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-emerald-500 border-2 border-emerald-600 inline-block"></span>
+                            <span>Jawaban Benar</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-4 h-4 rounded bg-rose-500 border-2 border-rose-600 inline-block"></span>
+                            <span>Jawaban Salah</span>
+                        </div>
+                    </div>
+
+                    <!-- Grid Kotak Nomor 1 - 50 -->
+                    <div id="nav-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto nav-grid-scroll p-1">
+                        <!-- Tombol nomor 1-50 dirender JS -->
+                    </div>
+
+                    <!-- Tombol Selesai / Ulangi di Panel Samping -->
+                    <div class="mt-5 pt-4 border-t-2 border-slate-100">
+                        <button id="submit-btn" onclick="handleFinishClick()" class="btn-3d w-full bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-600 hover:to-green-700 text-white font-display font-bold text-lg py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🎉 Selesai & Lihat Nilai</span>
+                        </button>
+
+                        <button id="retry-sidebar-btn" onclick="resetQuizNow()" class="hidden btn-3d w-full bg-gradient-to-r from-amber-400 to-orange-500 hover:from-amber-500 hover:to-orange-600 text-white font-display font-bold text-lg py-3.5 px-4 rounded-2xl shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                            <span>🔄 Acak & Ulangi Kuis</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!-- TOMBOL SELESAI DI BAGIAN BAWAH HALAMAN (UNTUK KEMUDAHAN MOBILE/TABLET) -->
+    <div class="max-w-4xl mx-auto px-4 pb-12 text-center">
+        <div class="bg-white rounded-3xl p-6 shadow-md border-2 border-sky-200">
+            <p class="text-slate-600 font-bold mb-3">Sudah memeriksa semua jawabanmu dari nomor 1 sampai 50?</p>
+            <button id="bottom-submit-btn" onclick="handleFinishClick()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold text-xl py-4 px-8 rounded-2xl inline-flex items-center gap-2 cursor-pointer">
+                🏆 Kumpulkan Jawaban & Lihat Nilai
+            </button>
+            <button id="bottom-retry-btn" onclick="resetQuizNow()" class="hidden btn-3d bg-blue-500 hover:bg-blue-600 text-white font-display font-bold text-xl py-4 px-8 rounded-2xl inline-flex items-center gap-2 cursor-pointer">
+                🔄 Main Lagi (Soal Diacak)
+            </button>
+        </div>
+    </div>
+
+    <!-- CUSTOM MODAL DIALOG (PENGGANTI ALERT/CONFIRM) -->
+    <div id="custom-modal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl border-4 border-yellow-400 text-center transform transition-all">
+            <div id="modal-icon" class="text-5xl mb-3">🤔</div>
+            <h3 id="modal-title" class="font-display text-2xl font-bold text-slate-800 mb-2">Konfirmasi</h3>
+            <p id="modal-body" class="text-slate-600 font-semibold text-base mb-6">Pesan konfirmasi di sini.</p>
+            <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                <button id="modal-cancel-btn" onclick="closeModal()" class="btn-3d bg-slate-200 hover:bg-slate-300 text-slate-800 font-extrabold py-3 px-5 rounded-xl cursor-pointer">
+                    Kembali Mengerjakan
+                </button>
+                <button id="modal-confirm-btn" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-3 px-5 rounded-xl cursor-pointer">
+                    Ya, Selesaikan!
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT: BANK 50 SOAL, GENERATOR ILUSTRASI SVG, LOGIKA ACAK & PENILAIAN -->
+    <script>
+        // ============================================================================
+        // 1. HELPER GENERATOR ILUSTRASI SVG REALISTIS & RAMAH ANAK SD KELAS 1
+        // ============================================================================
+        const SVG = {
+            // Menggambar sekumpulan benda dalam grid rapi agar mudah dihitung anak kelas 1
+            gridItems: (type, count, perRow = 5) => {
+                const cols = Math.min(count, perRow);
+                const rows = Math.ceil(count / perRow);
+                const cellW = 54;
+                const cellH = 54;
+                const width = Math.max(cols * cellW + 20, 140);
+                const height = rows * cellH + 20;
+                let itemsSvg = '';
+
+                for (let i = 0; i < count; i++) {
+                    const r = Math.floor(i / perRow);
+                    const c = i % perRow;
+                    const x = 10 + c * cellW + cellW / 2;
+                    const y = 10 + r * cellH + cellH / 2;
+                    itemsSvg += SVG.singleItem(type, x, y);
+                }
+
+                return `<svg viewBox="0 0 ${width} ${height}" class="max-h-44 w-auto mx-auto drop-shadow-sm bg-white/80 rounded-2xl p-2 border-2 border-sky-100">${itemsSvg}</svg>`;
+            },
+
+            // Menggambar dua kelompok benda untuk perbandingan atau penjumlahan
+            twoGroups: (type1, count1, label1, type2, count2, label2, operator = '') => {
+                const renderGroup = (type, count, label, offsetX, boxColor) => {
+                    const perRow = count > 6 ? 5 : 4;
+                    const rows = Math.ceil(count / perRow);
+                    const cols = Math.min(count, perRow);
+                    const boxW = Math.max(cols * 38 + 20, 110);
+                    const boxH = Math.max(rows * 38 + 34, 90);
+                    let g = `<g transform="translate(${offsetX}, 10)">`;
+                    g += `<rect x="0" y="0" width="${boxW}" height="${boxH}" rx="14" fill="${boxColor}" stroke="#94A3B8" stroke-width="2" stroke-dasharray="4 3"/>`;
+                    for (let i = 0; i < count; i++) {
+                        const r = Math.floor(i / perRow);
+                        const c = i % perRow;
+                        const ix = 12 + c * 36 + 16;
+                        const iy = 12 + r * 36 + 16;
+                        g += `<g transform="translate(${ix},${iy}) scale(0.68)">${SVG.singleItem(type, 0, 0)}</g>`;
+                    }
+                    g += `<text x="${boxW/2}" y="${boxH - 8}" text-anchor="middle" font-family="Nunito, sans-serif" font-weight="800" font-size="13" fill="#334155">${label}</text>`;
+                    g += `</g>`;
+                    return { svg: g, w: boxW, h: boxH };
+                };
+
+                const g1 = renderGroup(type1, count1, label1, 10, '#F0F9FF');
+                const opX = 10 + g1.w + 22;
+                const g2 = renderGroup(type2, count2, label2, opX + 22, '#FEFCE8');
+                const totalW = opX + 22 + g2.w + 10;
+                const totalH = Math.max(g1.h, g2.h) + 20;
+
+                const opSvg = operator ? `<text x="${opX}" y="${totalH/2 + 6}" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="28" fill="#2563EB">${operator}</text>` : '';
+
+                return `<svg viewBox="0 0 ${totalW} ${totalH}" class="max-h-44 w-auto mx-auto bg-white rounded-2xl border-2 border-sky-100 p-1">${g1.svg}${opSvg}${g2.svg}</svg>`;
+            },
+
+            // Ilustrasi Pengurangan (sejumlah benda dengan beberapa dicoret silang merah)
+            subtractionItems: (type, total, crossed) => {
+                const perRow = total > 8 ? 6 : 5;
+                const cols = Math.min(total, perRow);
+                const rows = Math.ceil(total / perRow);
+                const cellW = 52;
+                const cellH = 52;
+                const width = Math.max(cols * cellW + 20, 160);
+                const height = rows * cellH + 20;
+                let itemsSvg = '';
+
+                for (let i = 0; i < total; i++) {
+                    const r = Math.floor(i / perRow);
+                    const c = i % perRow;
+                    const x = 10 + c * cellW + cellW / 2;
+                    const y = 10 + r * cellH + cellH / 2;
+                    const isCrossed = i >= (total - crossed);
+                    itemsSvg += `<g opacity="${isCrossed ? '0.55' : '1'}">${SVG.singleItem(type, x, y)}</g>`;
+                    if (isCrossed) {
+                        itemsSvg += `<line x1="${x-16}" y1="${y-16}" x2="${x+16}" y2="${y+16}" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>`;
+                        itemsSvg += `<line x1="${x+16}" y1="${y-16}" x2="${x-16}" y2="${y+16}" stroke="#EF4444" stroke-width="4" stroke-linecap="round"/>`;
+                    }
+                }
+                return `<svg viewBox="0 0 ${width} ${height}" class="max-h-44 w-auto mx-auto bg-white rounded-2xl p-2 border-2 border-rose-100">${itemsSvg}</svg>`;
+            },
+
+            // Ikon Objek Realistis (Apel, Jeruk, Pensil, Bintang, Ikan, Balon, Kelereng, Kupu-kupu, Permen, Buku)
+            singleItem: (type, cx, cy) => {
+                switch (type) {
+                    case 'apple':
+                        return `<g transform="translate(${cx},${cy})">
+                            <path d="M0 -14 C-10 -18 -19 -10 -17 4 C-15 16 -5 20 0 17 C5 20 15 16 17 4 C19 -10 10 -18 0 -14 Z" fill="#EF4444" stroke="#991B1B" stroke-width="1.5"/>
+                            <path d="M0 -14 Q2 -21 6 -22" stroke="#78350F" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            <path d="M2 -18 Q11 -22 12 -14 Q5 -12 2 -18 Z" fill="#22C55E" stroke="#15803D" stroke-width="1"/>
+                            <ellipse cx="-7" cy="-5" rx="2.5" ry="5" transform="rotate(-20 -7 -5)" fill="#FCA5A5" opacity="0.8"/>
+                        </g>`;
+                    case 'orange':
+                        return `<g transform="translate(${cx},${cy})">
+                            <circle cx="0" cy="2" r="16" fill="#F97316" stroke="#C2410C" stroke-width="1.5"/>
+                            <circle cx="-5" cy="-3" r="1.2" fill="#FED7AA"/>
+                            <circle cx="6" cy="5" r="1.2" fill="#FED7AA"/>
+                            <circle cx="-3" cy="8" r="1.2" fill="#FED7AA"/>
+                            <path d="M0 -14 L0 -19" stroke="#15803D" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M0 -16 Q9 -21 11 -14 Q4 -12 0 -16 Z" fill="#4ADE80" stroke="#15803D" stroke-width="1"/>
+                        </g>`;
+                    case 'pencil':
+                        return `<g transform="translate(${cx},${cy}) rotate(-35)">
+                            <rect x="-20" y="-5" width="30" height="10" rx="1" fill="#FACC15" stroke="#CA8A04" stroke-width="1.5"/>
+                            <rect x="-25" y="-5" width="6" height="10" rx="2" fill="#F472B6" stroke="#BE185D" stroke-width="1.5"/>
+                            <polygon points="10,-5 22,0 10,5" fill="#FDE68A" stroke="#CA8A04" stroke-width="1.5"/>
+                            <polygon points="18,-1.7 22,0 18,1.7" fill="#1E293B"/>
+                        </g>`;
+                    case 'star':
+                        return `<g transform="translate(${cx},${cy})">
+                            <polygon points="0,-19 5.5,-6 19,-6 8,3 12,17 0,9 -12,17 -8,3 -19,-6 -5.5,-6" fill="#FACC15" stroke="#D97706" stroke-width="1.5" stroke-linejoin="round"/>
+                        </g>`;
+                    case 'balloon':
+                        return `<g transform="translate(${cx},${cy})">
+                            <path d="M0 14 Q-2 20 2 24" stroke="#64748B" stroke-width="1.5" fill="none"/>
+                            <ellipse cx="0" cy="-3" rx="13" ry="16" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5"/>
+                            <polygon points="-3,13 3,13 0,16" fill="#0284C7"/>
+                            <ellipse cx="-5" cy="-8" rx="2.5" ry="5" transform="rotate(-20 -5 -8)" fill="white" opacity="0.7"/>
+                        </g>`;
+                    case 'fish':
+                        return `<g transform="translate(${cx},${cy})">
+                            <polygon points="10,0 21,-9 21,9" fill="#FB923C" stroke="#C2410C" stroke-width="1.5"/>
+                            <ellipse cx="-2" cy="0" rx="15" ry="10" fill="#38BDF8" stroke="#0369A1" stroke-width="1.5"/>
+                            <circle cx="-9" cy="-2" r="2.2" fill="#0F172A"/>
+                            <circle cx="-9.5" cy="-2.5" r="0.8" fill="white"/>
+                            <path d="M-2 -5 Q2 0 -2 5" stroke="#0369A1" stroke-width="1.5" fill="none"/>
+                        </g>`;
+                    case 'marble':
+                        return `<g transform="translate(${cx},${cy})">
+                            <circle cx="0" cy="0" r="15" fill="#A78BFA" stroke="#6D28D9" stroke-width="1.5"/>
+                            <path d="M-8 -6 Q0 4 9 -5" stroke="#DDD6FE" stroke-width="3" stroke-linecap="round" fill="none"/>
+                            <circle cx="-5" cy="-6" r="2.5" fill="white" opacity="0.85"/>
+                        </g>`;
+                    case 'candy':
+                        return `<g transform="translate(${cx},${cy}) rotate(-20)">
+                            <polygon points="-21,-7 -11,0 -21,7" fill="#F472B6" stroke="#BE185D" stroke-width="1.5"/>
+                            <polygon points="21,-7 11,0 21,7" fill="#F472B6" stroke="#BE185D" stroke-width="1.5"/>
+                            <circle cx="0" cy="0" r="11" fill="#EC4899" stroke="#BE185D" stroke-width="1.5"/>
+                            <path d="M-5 -5 Q0 0 5 5" stroke="#FBCFE8" stroke-width="2.5" stroke-linecap="round"/>
+                        </g>`;
+                    case 'cube':
+                        return `<g transform="translate(${cx},${cy})">
+                            <rect x="-12" y="-12" width="24" height="24" rx="4" fill="#4ADE80" stroke="#15803D" stroke-width="2"/>
+                            <circle cx="0" cy="0" r="3" fill="white"/>
+                        </g>`;
+                    default:
+                        return `<circle cx="${cx}" cy="${cy}" r="14" fill="#60A5FA"/>`;
+                }
+            },
+
+            // Ilustrasi Nilai Tempat Puluhan & Satuan (Ikat Pensil 10 + Satuan)
+            tensAndOnes: (tens, ones) => {
+                let svg = '';
+                let x = 25;
+                // Gambar ikatan puluhan
+                for (let t = 0; t < tens; t++) {
+                    svg += `<g transform="translate(${x}, 20)">
+                        <rect x="0" y="10" width="44" height="75" rx="6" fill="#FDE047" stroke="#CA8A04" stroke-width="2"/>
+                        <line x1="9" y1="10" x2="9" y2="85" stroke="#CA8A04" stroke-width="1.5"/>
+                        <line x1="18" y1="10" x2="18" y2="85" stroke="#CA8A04" stroke-width="1.5"/>
+                        <line x1="27" y1="10" x2="27" y2="85" stroke="#CA8A04" stroke-width="1.5"/>
+                        <line x1="36" y1="10" x2="36" y2="85" stroke="#CA8A04" stroke-width="1.5"/>
+                        <rect x="-2" y="42" width="48" height="10" rx="3" fill="#EF4444"/>
+                        <text x="22" y="103" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#854D0E">10 (1 Puluhan)</text>
+                    </g>`;
+                    x += 85;
+                }
+                // Gambar satuan
+                if (ones > 0) {
+                    svg += `<g transform="translate(${x + 10}, 20)">`;
+                    for (let o = 0; o < ones; o++) {
+                        const ox = (o % 5) * 16;
+                        const oy = o >= 5 ? 45 : 10;
+                        svg += `<rect x="${ox}" y="${oy}" width="10" height="34" rx="3" fill="#38BDF8" stroke="#0284C7" stroke-width="1.5"/>`;
+                    }
+                    svg += `<text x="35" y="103" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="13" fill="#0369A1">${ones} Satuan</text>`;
+                    svg += `</g>`;
+                }
+                const totalW = Math.max(x + (ones > 0 ? 110 : 20), 220);
+                return `<svg viewBox="0 0 ${totalW} 135" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-amber-200 p-2">${svg}</svg>`;
+            },
+
+            // Ilustrasi Menguraikan & Menyusun Bilangan (Number Bond / Pohon Bilangan)
+            numberBond: (topVal, leftVal, rightVal) => {
+                const topText = topVal === '?' ? '?' : topVal;
+                const leftText = leftVal === '?' ? '?' : leftVal;
+                const rightText = rightVal === '?' ? '?' : rightVal;
+                const topBg = topVal === '?' ? '#FEF08A' : '#38BDF8';
+                const leftBg = leftVal === '?' ? '#FEF08A' : '#4ADE80';
+                const rightBg = rightVal === '?' ? '#FEF08A' : '#FB923C';
+
+                return `<svg viewBox="0 0 240 160" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-indigo-100 p-2">
+                    <line x1="120" y1="42" x2="65" y2="115" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+                    <line x1="120" y1="42" x2="175" y2="115" stroke="#64748B" stroke-width="4" stroke-linecap="round"/>
+                    
+                    <circle cx="120" cy="40" r="26" fill="${topBg}" stroke="#1E293B" stroke-width="3"/>
+                    <text x="120" y="48" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="24" fill="#0F172A">${topText}</text>
+                    
+                    <circle cx="65" cy="118" r="24" fill="${leftBg}" stroke="#1E293B" stroke-width="3"/>
+                    <text x="65" y="126" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#0F172A">${leftText}</text>
+                    
+                    <circle cx="175" cy="118" r="24" fill="${rightBg}" stroke="#1E293B" stroke-width="3"/>
+                    <text x="175" y="126" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="22" fill="#0F172A">${rightText}</text>
+                </svg>`;
+            },
+
+            // Ilustrasi Urutan Antrean / Lomba Lari
+            ordinalQueue: (items, highlightIndex = -1) => {
+                // items: array of {emoji, name}
+                const w = items.length * 76 + 40;
+                let svg = `<rect x="10" y="95" width="${w-20}" height="10" rx="5" fill="#CBD5E1"/>`;
+                // Garis Finish / Depan di sebelah kiri
+                svg += `<rect x="18" y="15" width="6" height="80" fill="#EF4444"/>`;
+                svg += `<polygon points="24,15 58,25 24,35" fill="#EF4444"/>`;
+                svg += `<text x="42" y="12" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="11" fill="#DC2626">DEPAN</text>`;
+
+                items.forEach((item, idx) => {
+                    const x = 68 + idx * 72;
+                    const isHi = idx === highlightIndex;
+                    if (isHi) {
+                        svg += `<rect x="${x-28}" y="22" width="56" height="72" rx="12" fill="#FEF08A" stroke="#EAB308" stroke-width="2.5"/>`;
+                    }
+                    svg += `<text x="${x}" y="66" text-anchor="middle" font-size="36">${item.emoji}</text>`;
+                    svg += `<text x="${x}" y="86" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="12" fill="#1E293B">${item.name}</text>`;
+                    svg += `<circle cx="${x}" cy="116" r="11" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.5"/>`;
+                    svg += `<text x="${x}" y="120" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="11" fill="#0369A1">${idx+1}</text>`;
+                });
+
+                return `<svg viewBox="0 0 ${w} 135" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-sky-100 p-1">${svg}</svg>`;
+            },
+
+            // Ilustrasi Bangun Datar & Bangun Ruang Realistis
+            shape: (shapeName) => {
+                switch (shapeName) {
+                    case 'triangle':
+                        return `<svg viewBox="0 0 180 150" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-amber-100 p-2">
+                            <polygon points="90,20 25,130 155,130" fill="#FACC15" stroke="#CA8A04" stroke-width="4" stroke-linejoin="round"/>
+                            <circle cx="90" cy="20" r="5" fill="#EF4444"/>
+                            <circle cx="25" cy="130" r="5" fill="#EF4444"/>
+                            <circle cx="155" cy="130" r="5" fill="#EF4444"/>
+                        </svg>`;
+                    case 'square':
+                        return `<svg viewBox="0 0 180 150" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-sky-100 p-2">
+                            <rect x="40" y="25" width="100" height="100" rx="4" fill="#38BDF8" stroke="#0284C7" stroke-width="4"/>
+                        </svg>`;
+                    case 'rectangle':
+                        return `<svg viewBox="0 0 220 150" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-emerald-100 p-2">
+                            <rect x="25" y="35" width="170" height="80" rx="4" fill="#4ADE80" stroke="#15803D" stroke-width="4"/>
+                        </svg>`;
+                    case 'circle':
+                        return `<svg viewBox="0 0 180 150" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-pink-100 p-2">
+                            <circle cx="90" cy="75" r="52" fill="#F472B6" stroke="#BE185D" stroke-width="4"/>
+                        </svg>`;
+                    case 'ball': // Bola Sepak
+                        return `<svg viewBox="0 0 180 150" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-slate-200 p-2">
+                            <circle cx="90" cy="75" r="52" fill="#F8FAFC" stroke="#1E293B" stroke-width="3.5"/>
+                            <polygon points="90,52 110,67 102,90 78,90 70,67" fill="#1E293B"/>
+                            <line x1="90" y1="52" x2="90" y2="23" stroke="#1E293B" stroke-width="3"/>
+                            <line x1="110" y1="67" x2="138" y2="56" stroke="#1E293B" stroke-width="3"/>
+                            <line x1="102" y1="90" x2="122" y2="116" stroke="#1E293B" stroke-width="3"/>
+                            <line x1="78" y1="90" x2="58" y2="116" stroke="#1E293B" stroke-width="3"/>
+                            <line x1="70" y1="67" x2="42" y2="56" stroke="#1E293B" stroke-width="3"/>
+                        </svg>`;
+                    case 'rubik': // Kubus (Dadu / Rubik)
+                        return `<svg viewBox="0 0 180 150" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-indigo-100 p-2">
+                            <polygon points="90,20 145,48 90,76 35,48" fill="#FACC15" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                            <polygon points="35,48 90,76 90,132 35,104" fill="#38BDF8" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                            <polygon points="145,48 90,76 90,132 145,104" fill="#F87171" stroke="#1E293B" stroke-width="3" stroke-linejoin="round"/>
+                            <circle cx="90" cy="48" r="5" fill="#1E293B"/>
+                            <circle cx="55" cy="75" r="4" fill="white"/>
+                            <circle cx="72" cy="105" r="4" fill="white"/>
+                            <circle cx="110" cy="85" r="4" fill="white"/>
+                            <circle cx="128" cy="75" r="4" fill="white"/>
+                            <circle cx="118" cy="105" r="4" fill="white"/>
+                        </svg>`;
+                    case 'can': // Tabung (Kaleng Susu)
+                        return `<svg viewBox="0 0 180 155" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-sky-100 p-2">
+                            <path d="M50,38 L50,118 A40,14 0 0,0 130,118 L130,38 Z" fill="#60A5FA" stroke="#1E3A8A" stroke-width="3"/>
+                            <ellipse cx="90" cy="38" rx="40" ry="14" fill="#DBEAFE" stroke="#1E3A8A" stroke-width="3"/>
+                            <ellipse cx="90" cy="38" rx="30" ry="9" fill="#93C5FD" stroke="#1E3A8A" stroke-width="1.5"/>
+                            <rect x="52" y="62" width="76" height="32" fill="#FEF08A"/>
+                            <text x="90" y="83" text-anchor="middle" font-family="Fredoka" font-weight="700" font-size="14" fill="#1E3A8A">SUSU</text>
+                        </svg>`;
+                    case 'shoebox': // Balok (Kotak Sepatu / Penghapus)
+                        return `<svg viewBox="0 0 220 150" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-orange-100 p-2">
+                            <polygon points="30,55 85,25 190,25 135,55" fill="#FDBA74" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+                            <rect x="30" y="55" width="105" height="65" fill="#FB923C" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+                            <polygon points="135,55 190,25 190,90 135,120" fill="#EA580C" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+                            <text x="82" y="93" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="13" fill="white">KOTAK KADO</text>
+                        </svg>`;
+                    case 'clock': // Jam Dinding Bulat
+                        return `<svg viewBox="0 0 180 155" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-yellow-200 p-2">
+                            <circle cx="90" cy="77" r="58" fill="#FACC15" stroke="#B45309" stroke-width="4"/>
+                            <circle cx="90" cy="77" r="48" fill="white" stroke="#D97706" stroke-width="2"/>
+                            <text x="90" y="42" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#1E293B">12</text>
+                            <text x="128" y="81" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#1E293B">3</text>
+                            <text x="90" y="119" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#1E293B">6</text>
+                            <text x="52" y="81" text-anchor="middle" font-family="Nunito" font-weight="900" font-size="12" fill="#1E293B">9</text>
+                            <line x1="90" y1="77" x2="90" y2="48" stroke="#1E293B" stroke-width="3.5" stroke-linecap="round"/>
+                            <line x1="90" y1="77" x2="112" y2="77" stroke="#EF4444" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="90" cy="77" r="4" fill="#1E293B"/>
+                        </svg>`;
+                    case 'pizza': // Potongan Pizza Segitiga
+                        return `<svg viewBox="0 0 180 155" class="max-h-40 w-auto mx-auto bg-white rounded-2xl border-2 border-red-100 p-2">
+                            <polygon points="90,22 32,126 148,126" fill="#FDE047" stroke="#D97706" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M29,122 Q90,136 151,122" stroke="#D97706" stroke-width="11" stroke-linecap="round" fill="none"/>
+                            <circle cx="90" cy="65" r="8" fill="#EF4444"/>
+                            <circle cx="72" cy="98" r="8" fill="#EF4444"/>
+                            <circle cx="108" cy="100" r="8" fill="#EF4444"/>
+                            <circle cx="90" cy="112" r="5" fill="#22C55E"/>
+                        </svg>`;
+                }
+            }
+        };
+
+        // ============================================================================
+        // 2. BANK 50 SOAL MATEMATIKA SD KELAS 1 SEMESTER 1 (KURIKULUM MERDEKA)
+        //    Terdistribusi merata di 7 topik sesuai kisi-kisi
+        // ============================================================================
+        const QUESTION_BANK = [
+            // --- TOPIK 1: BILANGAN SAMPAI 10 (Soal 1 - 8) ---
+            {
+                id: 1,
+                topic: "Bilangan sampai 10",
+                text: "Perhatikan gambar apel merah di bawah ini! Berapa banyak apel seluruhnya?",
+                svg: SVG.gridItems('apple', 7, 4),
+                options: ["7 buah", "6 buah", "8 buah"],
+                answer: "7 buah",
+                explanation: "Ayo kita hitung apelnya satu per satu: 1, 2, 3, 4, 5, 6, 7. Jadi, ada 7 buah apel."
+            },
+            {
+                id: 2,
+                topic: "Bilangan sampai 10",
+                text: "Lambang bilangan dari nama bilangan 'sembilan' adalah ....",
+                svg: null,
+                options: ["9", "6", "8"],
+                answer: "9",
+                explanation: "Nama bilangan 'sembilan' ditulis dengan angka 9."
+            },
+            {
+                id: 3,
+                topic: "Bilangan sampai 10",
+                text: "Hitunglah banyak bintang kuning pada kotak di bawah ini!",
+                svg: SVG.gridItems('star', 10, 5),
+                options: ["10 bintang", "9 bintang", "8 bintang"],
+                answer: "10 bintang",
+                explanation: "Baris atas ada 5 bintang dan baris bawah ada 5 bintang. Jumlah seluruhnya adalah 10 bintang."
+            },
+            {
+                id: 4,
+                topic: "Bilangan sampai 10",
+                text: "Bandingkan banyak jeruk dan apel di bawah ini! Kalimat yang benar adalah ....",
+                svg: SVG.twoGroups('orange', 6, '6 Jeruk', 'apple', 4, '4 Apel'),
+                options: [
+                    "Jeruk lebih banyak dari apel",
+                    "Jeruk lebih sedikit dari apel",
+                    "Jeruk sama banyak dengan apel"
+                ],
+                answer: "Jeruk lebih banyak dari apel",
+                explanation: "Ada 6 jeruk dan 4 apel. Karena 6 lebih besar dari 4, maka jeruk lebih banyak dari apel."
+            },
+            {
+                id: 5,
+                topic: "Bilangan sampai 10",
+                text: "Urutan bilangan dari yang paling kecil ke yang paling besar adalah ....",
+                svg: null,
+                options: ["3, 4, 5, 6", "6, 5, 4, 3", "4, 3, 6, 5"],
+                answer: "3, 4, 5, 6",
+                explanation: "Jika kita berhitung maju mulai dari 3, urutannya adalah 3, 4, 5, 6."
+            },
+            {
+                id: 6,
+                topic: "Bilangan sampai 10",
+                text: "Ibu membeli 8 ekor ikan hias. Gambar manakah yang menunjukkan jumlah 8 ikan?",
+                svg: SVG.gridItems('fish', 8, 4),
+                options: ["8 ekor ikan", "7 ekor ikan", "9 ekor ikan"],
+                answer: "8 ekor ikan",
+                explanation: "Mari hitung ikan pada gambar: baris atas 4 ikan dan baris bawah 4 ikan. Semuanya ada 8 ekor ikan."
+            },
+            {
+                id: 7,
+                topic: "Bilangan sampai 10",
+                text: "Bilangan yang berada tepat di antara 5 dan 7 adalah ....",
+                svg: null,
+                options: ["6", "4", "8"],
+                answer: "6",
+                explanation: "Urutan bilangan adalah 5, 6, 7. Jadi bilangan di tengah-tengah 5 dan 7 adalah 6."
+            },
+            {
+                id: 8,
+                topic: "Bilangan sampai 10",
+                text: "Bandingkan banyak pensil dan balon di bawah ini!",
+                svg: SVG.twoGroups('pencil', 5, '5 Pensil', 'balloon', 8, '8 Balon'),
+                options: [
+                    "Pensil lebih sedikit dari balon",
+                    "Pensil lebih banyak dari balon",
+                    "Pensil sama banyak dengan balon"
+                ],
+                answer: "Pensil lebih sedikit dari balon",
+                explanation: "Pensil berjumlah 5 sedangkan balon berjumlah 8. Bilangan 5 lebih kecil dari 8, sehingga pensil lebih sedikit dari balon."
+            },
+
+            // --- TOPIK 2: BILANGAN YANG LEBIH DARI 10 (Soal 9 - 16) ---
+            {
+                id: 9,
+                topic: "Bilangan lebih dari 10",
+                text: "Hitunglah banyak kelereng ungu di bawah ini dengan teliti!",
+                svg: SVG.gridItems('marble', 14, 7),
+                options: ["14 kelereng", "12 kelereng", "16 kelereng"],
+                answer: "14 kelereng",
+                explanation: "Baris pertama berisi 7 kelereng dan baris kedua berisi 7 kelereng. Jumlahnya adalah 14 kelereng."
+            },
+            {
+                id: 10,
+                topic: "Bilangan lebih dari 10",
+                text: "Perhatikan ikatan pensil di bawah ini! 1 puluhan dan 5 satuan sama dengan ....",
+                svg: SVG.tensAndOnes(1, 5),
+                options: ["15", "51", "10"],
+                answer: "15",
+                explanation: "1 ikat puluhan bernilai 10, ditambah 5 satuan menjadi 10 + 5 = 15."
+            },
+            {
+                id: 11,
+                topic: "Bilangan lebih dari 10",
+                text: "Nama bilangan dari 18 adalah ....",
+                svg: null,
+                options: ["Delapan belas", "Delapan puluh", "Tujuh belas"],
+                answer: "Delapan belas",
+                explanation: "Bilangan 18 terdiri dari angka 1 (puluhan) dan 8 (satuan), dibaca 'delapan belas'."
+            },
+            {
+                id: 12,
+                topic: "Bilangan lebih dari 10",
+                text: "Pada bilangan 17, angka yang menempati nilai tempat satuan adalah ....",
+                svg: null,
+                options: ["7", "1", "10"],
+                answer: "7",
+                explanation: "Pada bilangan 17, angka 1 adalah puluhan (10) dan angka 7 adalah satuan (7)."
+            },
+            {
+                id: 13,
+                topic: "Bilangan lebih dari 10",
+                text: "Hitunglah banyak permen manis pada gambar di bawah ini!",
+                svg: SVG.gridItems('candy', 16, 8),
+                options: ["16 permen", "15 permen", "18 permen"],
+                answer: "16 permen",
+                explanation: "Ada 2 baris permen, masing-masing baris berisi 8 permen. 8 + 8 = 16 permen."
+            },
+            {
+                id: 14,
+                topic: "Bilangan lebih dari 10",
+                text: "Bilangan mana yang lebih besar dari 16?",
+                svg: null,
+                options: ["19", "14", "12"],
+                answer: "19",
+                explanation: "Bilangan setelah 16 adalah 17, 18, 19, 20. Jadi 19 lebih besar dari 16."
+            },
+            {
+                id: 15,
+                topic: "Bilangan lebih dari 10",
+                text: "Urutkan bilangan berikut dari yang paling besar: 13, 19, 15, 11",
+                svg: null,
+                options: ["19, 15, 13, 11", "11, 13, 15, 19", "19, 13, 15, 11"],
+                answer: "19, 15, 13, 11",
+                explanation: "Bilangan yang paling besar adalah 19, lalu 15, kemudian 13, dan paling kecil 11."
+            },
+            {
+                id: 16,
+                topic: "Bilangan lebih dari 10",
+                text: "2 ikat puluhan pada gambar di bawah ini menunjukkan bilangan ....",
+                svg: SVG.tensAndOnes(2, 0),
+                options: ["20", "12", "2"],
+                answer: "20",
+                explanation: "Setiap ikat berisi 10 pensil. Jika ada 2 ikat puluhan, maka 10 + 10 = 20."
+            },
+
+            // --- TOPIK 3: MENGURAIKAN DAN MENYUSUN BILANGAN (Soal 17 - 23) ---
+            {
+                id: 17,
+                topic: "Menguraikan & Menyusun Bilangan",
+                text: "Perhatikan pohon bilangan di bawah ini! Bilangan 8 dapat diuraikan menjadi 5 dan ....",
+                svg: SVG.numberBond(8, 5, '?'),
+                options: ["3", "4", "2"],
+                answer: "3",
+                explanation: "8 terdiri dari 5 dan 3 (karena 5 + 3 = 8)."
+            },
+            {
+                id: 18,
+                topic: "Menguraikan & Menyusun Bilangan",
+                text: "Bilangan 6 dan 4 jika disusun bersama akan membentuk bilangan ....",
+                svg: SVG.numberBond('?', 6, 4),
+                options: ["10", "9", "8"],
+                answer: "10",
+                explanation: "Jika 6 digabung dengan 4, hasilnya adalah 10 (6 + 4 = 10)."
+            },
+            {
+                id: 19,
+                topic: "Menguraikan & Menyusun Bilangan",
+                text: "Siti memiliki 9 kelereng. Sebanyak 4 kelereng di tangan kanan, sisanya di tangan kiri. Berapa kelereng di tangan kiri Siti?",
+                svg: SVG.numberBond(9, 4, '?'),
+                options: ["5 kelereng", "4 kelereng", "6 kelereng"],
+                answer: "5 kelereng",
+                explanation: "Bilangan 9 diuraikan menjadi 4 dan 5. Jadi di tangan kiri ada 5 kelereng."
+            },
+            {
+                id: 20,
+                topic: "Menguraikan & Menyusun Bilangan",
+                text: "Manakah pasangan bilangan yang jumlahnya menjadi 7?",
+                svg: null,
+                options: ["4 dan 3", "5 dan 3", "2 dan 4"],
+                answer: "4 dan 3",
+                explanation: "4 dan 3 jika digabung menjadi 7 (4 + 3 = 7)."
+            },
+            {
+                id: 21,
+                topic: "Menguraikan & Menyusun Bilangan",
+                text: "Lengkapilah pohon bilangan berikut! Bilangan yang tepat untuk mengisi tanda tanya adalah ....",
+                svg: SVG.numberBond(10, '?', 7),
+                options: ["3", "2", "4"],
+                answer: "3",
+                explanation: "10 terdiri dari 3 dan 7 (karena 3 + 7 = 10)."
+            },
+            {
+                id: 22,
+                topic: "Menguraikan & Menyusun Bilangan",
+                text: "Bilangan 12 dapat diuraikan menjadi 10 dan ....",
+                svg: SVG.numberBond(12, 10, '?'),
+                options: ["2", "1", "3"],
+                answer: "2",
+                explanation: "12 terdiri dari 10 (puluhan) dan 2 (satuan)."
+            },
+            {
+                id: 23,
+                topic: "Menguraikan & Menyusun Bilangan",
+                text: "Budi menyusun 10 dan 6 menjadi satu bilangan. Bilangan yang terbentuk adalah ....",
+                svg: SVG.numberBond('?', 10, 6),
+                options: ["16", "15", "61"],
+                answer: "16",
+                explanation: "10 digabung dengan 6 membentuk bilangan 16."
+            },
+
+            // --- TOPIK 4: BILANGAN UNTUK MENUNJUKKAN URUTAN (Soal 24 - 30) ---
+            {
+                id: 24,
+                topic: "Bilangan untuk Urutan",
+                text: "Perhatikan lomba lari hewan di bawah ini! Hewan manakah yang berada di urutan ke-1 (paling depan)?",
+                svg: SVG.ordinalQueue([
+                    {emoji: '🐇', name: 'Kelinci'},
+                    {emoji: '🐢', name: 'Kura'},
+                    {emoji: '🐈', name: 'Kucing'},
+                    {emoji: '🐕', name: 'Anjing'}
+                ], 0),
+                options: ["Kelinci", "Kura-kura", "Anjing"],
+                answer: "Kelinci",
+                explanation: "Kelinci berada paling dekat dengan garis DEPAN, sehingga Kelinci berada di urutan ke-1."
+            },
+            {
+                id: 25,
+                topic: "Bilangan untuk Urutan",
+                text: "Lihat antrean hewan di bawah ini! Berada di urutan ke berapakah Kucing dari depan?",
+                svg: SVG.ordinalQueue([
+                    {emoji: '🐇', name: 'Kelinci'},
+                    {emoji: '🐢', name: 'Kura'},
+                    {emoji: '🐈', name: 'Kucing'},
+                    {emoji: '🐕', name: 'Anjing'}
+                ], 2),
+                options: ["Ke-3", "Ke-2", "Ke-4"],
+                answer: "Ke-3",
+                explanation: "Kita hitung dari depan: Kelinci ke-1, Kura ke-2, dan Kucing berada di urutan ke-3."
+            },
+            {
+                id: 26,
+                topic: "Bilangan untuk Urutan",
+                text: "Perhatikan antrean anak berikut! Siapakah yang berada di urutan ke-2 dari depan?",
+                svg: SVG.ordinalQueue([
+                    {emoji: '👦', name: 'Ali'},
+                    {emoji: '👧', name: 'Siti'},
+                    {emoji: '🧒', name: 'Budi'},
+                    {emoji: '👧🏽', name: 'Lani'}
+                ], 1),
+                options: ["Siti", "Ali", "Budi"],
+                answer: "Siti",
+                explanation: "Urutan dari depan: ke-1 Ali, ke-2 Siti, ke-3 Budi, ke-4 Lani. Jadi urutan ke-2 adalah Siti."
+            },
+            {
+                id: 27,
+                topic: "Bilangan untuk Urutan",
+                text: "Pada antrean di bawah ini, siapakah yang berdiri tepat di belakang Budi?",
+                svg: SVG.ordinalQueue([
+                    {emoji: '👦', name: 'Ali'},
+                    {emoji: '👧', name: 'Siti'},
+                    {emoji: '🧒', name: 'Budi'},
+                    {emoji: '👧🏽', name: 'Lani'}
+                ], 3),
+                options: ["Lani", "Siti", "Ali"],
+                answer: "Lani",
+                explanation: "Di depan Budi ada Siti, sedangkan di belakang Budi (urutan ke-4) adalah Lani."
+            },
+            {
+                id: 28,
+                topic: "Bilangan untuk Urutan",
+                text: "Hari ini adalah hari Senin. Besok adalah hari ke-2 dalam seminggu, yaitu hari ....",
+                svg: null,
+                options: ["Selasa", "Rabu", "Minggu"],
+                answer: "Selasa",
+                explanation: "Urutan hari: ke-1 Senin, ke-2 Selasa, ke-3 Rabu. Jadi besok adalah hari Selasa."
+            },
+            {
+                id: 29,
+                topic: "Bilangan untuk Urutan",
+                text: "Dalam perlombaan mewarnai, Edo mendapat juara ke-1, Dayu juara ke-2, dan Beni juara ke-3. Siapa yang mendapat juara paling tinggi?",
+                svg: null,
+                options: ["Edo", "Dayu", "Beni"],
+                answer: "Edo",
+                explanation: "Juara ke-1 adalah pemenang pertama atau juara paling tinggi, yaitu Edo."
+            },
+            {
+                id: 30,
+                topic: "Bilangan untuk Urutan",
+                text: "Lihat barisan kendaraan di bawah ini! Mobil polisi berada di urutan ke-4 dari depan. Gambar manakah itu?",
+                svg: SVG.ordinalQueue([
+                    {emoji: '🚲', name: 'Sepeda'},
+                    {emoji: '🛵', name: 'Motor'},
+                    {emoji: '🚗', name: 'Mobil'},
+                    {emoji: '🚓', name: 'Polisi'}
+                ], 3),
+                options: ["Urutan ke-4 (paling belakang)", "Urutan ke-1 (paling depan)", "Urutan ke-2"],
+                answer: "Urutan ke-4 (paling belakang)",
+                explanation: "Hitung dari depan: ke-1 Sepeda, ke-2 Motor, ke-3 Mobil, ke-4 Mobil Polisi."
+            },
+
+            // --- TOPIK 5: PENJUMLAHAN (Soal 31 - 37) ---
+            {
+                id: 31,
+                topic: "Penjumlahan",
+                text: "Hitunglah hasil penjumlahan apel dan jeruk di bawah ini: 4 + 3 = ....",
+                svg: SVG.twoGroups('apple', 4, '4 Apel', 'orange', 3, '3 Jeruk', '+'),
+                options: ["7", "6", "8"],
+                answer: "7",
+                explanation: "4 apel ditambah 3 jeruk sama dengan 7 buah (4 + 3 = 7)."
+            },
+            {
+                id: 32,
+                topic: "Penjumlahan",
+                text: "Ani mempunyai 5 pensil warna. Ibu membelikan lagi 4 pensil warna. Berapa jumlah pensil Ani sekarang?",
+                svg: SVG.twoGroups('pencil', 5, '5 Pensil', 'pencil', 4, '4 Pensil', '+'),
+                options: ["9 pensil", "8 pensil", "10 pensil"],
+                answer: "9 pensil",
+                explanation: "5 pensil ditambah 4 pensil hasilnya adalah 9 pensil (5 + 4 = 9)."
+            },
+            {
+                id: 33,
+                topic: "Penjumlahan",
+                text: "Hasil dari 6 + 6 adalah ....",
+                svg: null,
+                options: ["12", "11", "13"],
+                answer: "12",
+                explanation: "Penjumlahan bilangan kembar: 6 + 6 = 12."
+            },
+            {
+                id: 34,
+                topic: "Penjumlahan",
+                text: "Di kolam ada 8 ekor ikan. Lalu dimasukkan lagi 5 ekor ikan. Berapa banyak ikan di kolam sekarang?",
+                svg: SVG.twoGroups('fish', 8, '8 Ikan', 'fish', 5, '5 Ikan', '+'),
+                options: ["13 ekor", "12 ekor", "14 ekor"],
+                answer: "13 ekor",
+                explanation: "8 + 5 = 13. Kita bisa menyimpan 8 di mulut lalu lanjut hitung 5 jari: 9, 10, 11, 12, 13."
+            },
+            {
+                id: 35,
+                topic: "Penjumlahan",
+                text: "Berapakah hasil dari 10 + 7?",
+                svg: null,
+                options: ["17", "16", "18"],
+                answer: "17",
+                explanation: "10 ditambah 7 sama dengan 17."
+            },
+            {
+                id: 36,
+                topic: "Penjumlahan",
+                text: "Udin memiliki 9 kelereng. Kakak memberi Udin 6 kelereng lagi. Jumlah kelereng Udin adalah ....",
+                svg: null,
+                options: ["15 kelereng", "14 kelereng", "16 kelereng"],
+                answer: "15 kelereng",
+                explanation: "9 + 6 = 15 kelereng."
+            },
+            {
+                id: 37,
+                topic: "Penjumlahan",
+                text: "Penjumlahan di bawah ini yang hasilnya 10 adalah ....",
+                svg: null,
+                options: ["7 + 3", "6 + 3", "8 + 1"],
+                answer: "7 + 3",
+                explanation: "7 + 3 = 10, sedangkan 6 + 3 = 9 dan 8 + 1 = 9."
+            },
+
+            // --- TOPIK 6: PENGURANGAN (Soal 38 - 44) ---
+            {
+                id: 38,
+                topic: "Pengurangan",
+                text: "Ada 8 balon. Sebanyak 3 balon meletus (dicoret). Berapa balon yang masih utuh?",
+                svg: SVG.subtractionItems('balloon', 8, 3),
+                options: ["5 balon", "6 balon", "4 balon"],
+                answer: "5 balon",
+                explanation: "8 balon dikurangi 3 balon yang meletus sisanya adalah 5 balon (8 - 3 = 5)."
+            },
+            {
+                id: 39,
+                topic: "Pengurangan",
+                text: "Ibu menaruh 9 buah apel di piring. Adik memakan 4 buah apel. Berapa sisa apel di piring?",
+                svg: SVG.subtractionItems('apple', 9, 4),
+                options: ["5 apel", "4 apel", "6 apel"],
+                answer: "5 apel",
+                explanation: "9 apel dikurangi 4 apel yang dimakan sisanya 5 apel (9 - 4 = 5)."
+            },
+            {
+                id: 40,
+                topic: "Pengurangan",
+                text: "Hasil dari 10 - 6 adalah ....",
+                svg: null,
+                options: ["4", "5", "3"],
+                answer: "4",
+                explanation: "10 dikurangi 6 sama dengan 4."
+            },
+            {
+                id: 41,
+                topic: "Pengurangan",
+                text: "Lani mempunyai 12 permen. Lani memberikan 5 permen kepada temannya. Sisa permen Lani adalah ....",
+                svg: SVG.subtractionItems('candy', 12, 5),
+                options: ["7 permen", "6 permen", "8 permen"],
+                answer: "7 permen",
+                explanation: "12 dikurangi 5 sama dengan 7 permen (12 - 5 = 7)."
+            },
+            {
+                id: 42,
+                topic: "Pengurangan",
+                text: "Berapakah hasil pengurangan 15 - 5?",
+                svg: null,
+                options: ["10", "5", "11"],
+                answer: "10",
+                explanation: "15 terdiri dari 10 dan 5. Jika dikurangi 5, maka sisanya adalah 10."
+            },
+            {
+                id: 43,
+                topic: "Pengurangan",
+                text: "Di keranjang ada 14 jeruk. Sebanyak 4 jeruk busuk dan dibuang. Berapa jeruk yang masih bagus?",
+                svg: SVG.subtractionItems('orange', 14, 4),
+                options: ["10 jeruk", "9 jeruk", "11 jeruk"],
+                answer: "10 jeruk",
+                explanation: "14 dikurangi 4 sama dengan 10 jeruk."
+            },
+            {
+                id: 44,
+                topic: "Pengurangan",
+                text: "Hasil dari 18 - 6 adalah ....",
+                svg: null,
+                options: ["12", "11", "13"],
+                answer: "12",
+                explanation: "8 satuan dikurangi 6 satuan sama dengan 2 satuan, ditambah 1 puluhan menjadi 12."
+            },
+
+            // --- TOPIK 7: BENTUK-BENTUK BANGUN (Soal 45 - 50) ---
+            {
+                id: 45,
+                topic: "Bentuk-Bentuk Bangun",
+                text: "Perhatikan gambar bangun datar berwarna kuning di bawah ini! Nama bangun tersebut adalah ....",
+                svg: SVG.shape('triangle'),
+                options: ["Segitiga", "Segiempat", "Lingkaran"],
+                answer: "Segitiga",
+                explanation: "Bangun tersebut memiliki 3 sisi dan 3 titik sudut, sehingga disebut Segitiga."
+            },
+            {
+                id: 46,
+                topic: "Bentuk-Bentuk Bangun",
+                text: "Jam dinding di rumah Budi berbentuk seperti gambar di bawah ini. Bentuk permukaan jam dinding adalah ....",
+                svg: SVG.shape('clock'),
+                options: ["Lingkaran", "Segitiga", "Segiempat"],
+                answer: "Lingkaran",
+                explanation: "Permukaan jam dinding berbentuk bundar dan melengkung penuh yang disebut Lingkaran."
+            },
+            {
+                id: 47,
+                topic: "Bentuk-Bentuk Bangun",
+                text: "Benda di bawah ini adalah kaleng susu. Bentuk bangun ruang kaleng susu tersebut adalah ....",
+                svg: SVG.shape('can'),
+                options: ["Tabung", "Bola", "Kubus"],
+                answer: "Tabung",
+                explanation: "Kaleng susu memiliki alas dan tutup berbentuk lingkaran serta sisi lengkung, yang disebut Tabung."
+            },
+            {
+                id: 48,
+                topic: "Bentuk-Bentuk Bangun",
+                text: "Dadu atau mainan rubik di bawah ini memiliki 6 sisi persegi yang sama besar. Bentuk bangun ruangnya adalah ....",
+                svg: SVG.shape('rubik'),
+                options: ["Kubus", "Bola", "Tabung"],
+                answer: "Kubus",
+                explanation: "Bangun ruang yang semua sisinya berbentuk persegi sama besar disebut Kubus."
+            },
+            {
+                id: 49,
+                topic: "Bentuk-Bentuk Bangun",
+                text: "Perhatikan potongan pizza di bawah ini! Permukaan potongan pizza tersebut berbentuk ....",
+                svg: SVG.shape('pizza'),
+                options: ["Segitiga", "Lingkaran", "Segiempat"],
+                answer: "Segitiga",
+                explanation: "Potongan pizza memiliki 3 sisi dan 3 sudut sehingga berbentuk Segitiga."
+            },
+            {
+                id: 50,
+                topic: "Bentuk-Bentuk Bangun",
+                text: "Kotak kado atau kotak sepatu pada gambar di bawah ini berbentuk bangun ruang ....",
+                svg: SVG.shape('shoebox'),
+                options: ["Balok", "Bola", "Tabung"],
+                answer: "Balok",
+                explanation: "Kotak kado/kotak sepatu memiliki sisi panjang dan lebar yang berbentuk persegi panjang, disebut Balok."
+            }
+        ];
+
+        // ============================================================================
+        // 3. STATE APLIKASI & LOGIKA PENGACAKAN (SHUFFLE)
+        // ============================================================================
+        let currentQuestions = []; // Array soal yang sudah diacak
+        let userAnswers = {};      // Menyimpan jawaban user: { indexSoal: "teksJawaban" }
+        let isSubmitted = false;   // Status apakah kuis sudah dikumpulkan
+
+        // Algoritma Fisher-Yates Shuffle untuk mengacak array secara adil
+        function shuffleArray(array) {
+            const arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        // Inisialisasi / Reset Kuis dengan Soal & Pilihan Jawaban Diacak
+        function initQuiz() {
+            isSubmitted = false;
+            userAnswers = {};
+
+            // Acak urutan ke-50 soal, dan acak juga urutan opsi A, B, C pada setiap soal
+            const shuffledBank = shuffleArray(QUESTION_BANK);
+            currentQuestions = shuffledBank.map((q, idx) => ({
+                ...q,
+                displayNumber: idx + 1,
+                shuffledOptions: shuffleArray(q.options)
+            }));
+
+            // Reset Tampilan UI Banner & Tombol
+            document.getElementById('result-banner').classList.add('hidden');
+            document.getElementById('legend-working').classList.remove('hidden');
+            document.getElementById('legend-graded').classList.add('hidden');
+            
+            document.getElementById('submit-btn').classList.remove('hidden');
+            document.getElementById('retry-sidebar-btn').classList.add('hidden');
+            document.getElementById('bottom-submit-btn').classList.remove('hidden');
+            document.getElementById('bottom-retry-btn').classList.add('hidden');
+
+            renderQuestions();
+            renderSidebarNav();
+            updateProgressUI();
+        }
+
+        // ============================================================================
+        // 4. RENDER DAFTAR SOAL & PANEL NAVIGASI SAMPING
+        // ============================================================================
+        function renderQuestions() {
+            const container = document.getElementById('questions-container');
+            const optionLetters = ['A', 'B', 'C'];
+
+            container.innerHTML = currentQuestions.map((q, qIndex) => {
+                const selectedOpt = userAnswers[qIndex];
+                const isCorrect = selectedOpt === q.answer;
+
+                // Badge status setelah dikumpulkan
+                let statusBadge = '';
+                let cardBorderClass = 'border-sky-200';
+                if (isSubmitted) {
+                    if (isCorrect) {
+                        statusBadge = `<span class="bg-emerald-100 text-emerald-800 border border-emerald-400 text-xs font-extrabold px-3 py-1 rounded-full">✅ Benar</span>`;
+                        cardBorderClass = 'border-emerald-400';
+                    } else {
+                        statusBadge = `<span class="bg-rose-100 text-rose-800 border border-rose-400 text-xs font-extrabold px-3 py-1 rounded-full">❌ ${selectedOpt ? 'Salah' : 'Tidak Dijawab'}</span>`;
+                        cardBorderClass = 'border-rose-400';
+                    }
+                }
+
+                // Render Pilihan Jawaban A, B, C
+                const optionsHtml = q.shuffledOptions.map((optText, oIdx) => {
+                    const letter = optionLetters[oIdx];
+                    const isSelected = selectedOpt === optText;
+                    const isActualAnswer = optText === q.answer;
+
+                    let btnStyle = 'bg-slate-50 hover:bg-sky-50 border-slate-200 text-slate-800';
+                    let badgeStyle = 'bg-white border-slate-300 text-slate-700';
+                    let extraTag = '';
+
+                    if (!isSubmitted) {
+                        if (isSelected) {
+                            btnStyle = 'bg-sky-100 border-sky-500 text-sky-950 ring-2 ring-sky-300';
+                            badgeStyle = 'bg-sky-500 border-sky-600 text-white';
+                        }
+                    } else {
+                        // Mode Setelah Dikumpulkan (Review & Pembahasan)
+                        if (isActualAnswer) {
+                            btnStyle = 'bg-emerald-100 border-emerald-500 text-emerald-950 ring-2 ring-emerald-300';
+                            badgeStyle = 'bg-emerald-600 border-emerald-700 text-white';
+                            extraTag = `<span class="ml-auto text-xs sm:text-sm font-extrabold text-emerald-700 bg-white px-2.5 py-0.5 rounded-lg border border-emerald-300">✓ Kunci Jawaban</span>`;
+                        } else if (isSelected && !isActualAnswer) {
+                            btnStyle = 'bg-rose-100 border-rose-500 text-rose-950';
+                            badgeStyle = 'bg-rose-600 border-rose-700 text-white';
+                            extraTag = `<span class="ml-auto text-xs sm:text-sm font-extrabold text-rose-700 bg-white px-2.5 py-0.5 rounded-lg border border-rose-300">✗ Jawabanmu</span>`;
+                        } else {
+                            btnStyle = 'bg-slate-50 border-slate-200 text-slate-500 opacity-75';
+                        }
+                    }
+
+                    return `
+                        <button type="button"
+                            onclick="selectOption(${qIndex}, ${oIdx})"
+                            ${isSubmitted ? 'disabled' : ''}
+                            class="w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-center gap-3.5 ${btnStyle} ${isSubmitted ? 'cursor-default' : 'cursor-pointer active:scale-[0.99]'}">
+                            <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 flex-shrink-0 flex items-center justify-center font-display font-bold text-lg ${badgeStyle}">
+                                ${letter}
+                            </span>
+                            <span class="font-bold text-base sm:text-lg leading-snug">${optText}</span>
+                            ${extraTag}
+                        </button>
+                    `;
+                }).join('');
+
+                // Kotak Pembahasan (Muncul saat isSubmitted === true)
+                const explanationHtml = isSubmitted ? `
+                    <div class="mt-5 bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 sm:p-5">
+                        <div class="flex items-start gap-3">
+                            <span class="text-2xl">💡</span>
+                            <div>
+                                <h4 class="font-display font-bold text-amber-900 text-base sm:text-lg">Pembahasan Soal No. ${q.displayNumber}:</h4>
+                                <p class="text-slate-700 font-semibold text-sm sm:text-base mt-1 leading-relaxed">
+                                    ${q.explanation}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                ` : '';
+
+                return `
+                    <article id="question-${qIndex}" class="question-card bg-white rounded-3xl shadow-md border-3 ${cardBorderClass} p-5 sm:p-7">
+                        <!-- Header Nomor & Topik -->
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                            <div class="flex items-center gap-2.5">
+                                <span class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-display font-bold text-lg sm:text-xl w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center shadow-sm">
+                                    ${q.displayNumber}
+                                </span>
+                                <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-extrabold px-3 py-1 rounded-full">
+                                    ${q.topic}
+                                </span>
+                            </div>
+                            ${statusBadge}
+                        </div>
+
+                        <!-- Teks Pertanyaan -->
+                        <p class="text-slate-800 font-extrabold text-lg sm:text-xl leading-relaxed mb-4">
+                            ${q.text}
+                        </p>
+
+                        <!-- Ilustrasi SVG (Jika ada) -->
+                        ${q.svg ? `<div class="my-4 flex justify-center">${q.svg}</div>` : ''}
+
+                        <!-- Pilihan Jawaban -->
+                        <div class="space-y-3 mt-4">
+                            ${optionsHtml}
+                        </div>
+
+                        <!-- Pembahasan (Setelah Selesai) -->
+                        ${explanationHtml}
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // Render Panel Navigasi Nomor 1-50 di Sisi Samping
+        function renderSidebarNav() {
+            const navGrid = document.getElementById('nav-grid');
+            navGrid.innerHTML = currentQuestions.map((q, idx) => {
+                const answered = userAnswers[idx] !== undefined;
+                const isCorrect = userAnswers[idx] === q.answer;
+
+                let btnClass = 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300';
+                if (!isSubmitted) {
+                    if (answered) {
+                        btnClass = 'bg-sky-500 hover:bg-sky-600 text-white border-sky-600 shadow-sm';
+                    }
+                } else {
+                    if (isCorrect) {
+                        btnClass = 'bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-600 shadow-sm';
+                    } else {
+                        btnClass = 'bg-rose-500 hover:bg-rose-600 text-white border-rose-600 shadow-sm';
+                    }
+                }
+
+                return `
+                    <button type="button"
+                        onclick="scrollToQuestion(${idx})"
+                        title="Ke Soal Nomor ${q.displayNumber}"
+                        class="h-10 rounded-xl border-2 font-display font-bold text-sm flex items-center justify-center transition-all cursor-pointer active:scale-95 ${btnClass}">
+                        ${q.displayNumber}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        // ============================================================================
+        // 5. INTERAKSI USER: PILIH JAWABAN, NAVIGASI, PENILAIAN & MODAL
+        // ============================================================================
+        function selectOption(qIndex, optionIndex) {
+            if (isSubmitted) return;
+            const chosenText = currentQuestions[qIndex].shuffledOptions[optionIndex];
+            userAnswers[qIndex] = chosenText;
+
+            // Update tampilan kartu soal tersebut & panel samping
+            renderQuestions();
+            renderSidebarNav();
+            updateProgressUI();
+        }
+
+        function scrollToQuestion(qIndex) {
+            const el = document.getElementById(`question-${qIndex}`);
+            if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        }
+
+        function updateProgressUI() {
+            const total = currentQuestions.length;
+            const answeredCount = Object.keys(userAnswers).length;
+            const percent = Math.round((answeredCount / total) * 100);
+
+            document.getElementById('top-progress-text').textContent = `${answeredCount} / ${total}`;
+            document.getElementById('sidebar-counter').textContent = `${answeredCount} / ${total} Selesai`;
+            document.getElementById('progress-bar').style.width = `${percent}%`;
+        }
+
+        // Klik tombol "Selesai & Lihat Nilai"
+        function handleFinishClick() {
+            const total = currentQuestions.length;
+            const answeredCount = Object.keys(userAnswers).length;
+            const unanswered = total - answeredCount;
+
+            if (unanswered > 0) {
+                showModal(
+                    '🧐',
+                    'Masih Ada Soal Belum Dijawab!',
+                    `Kamu baru menjawab ${answeredCount} dari ${total} soal. Masih ada ${unanswered} soal yang kosong. Apakah kamu yakin ingin langsung melihat nilai?`,
+                    'Ya, Lihat Nilai Sekarang',
+                    () => gradeQuiz()
+                );
+            } else {
+                showModal(
+                    '🎉',
+                    'Kumpulkan Semua Jawaban?',
+                    'Hebat! Semua 50 soal sudah kamu jawab. Ayo kita lihat nilaimu dan baca pembahasannya!',
+                    'Lihat Nilai Saya',
+                    () => gradeQuiz()
+                );
+            }
+        }
+
+        // Proses Penilaian & Memunculkan Pembahasan Semua Soal
+        function gradeQuiz() {
+            closeModal();
+            isSubmitted = true;
+
+            let correct = 0;
+            currentQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.answer) {
+                    correct++;
+                }
+            });
+
+            const total = currentQuestions.length;
+            const wrong = total - correct;
+            // Skala 0 - 100 (50 soal x 2 poin = 100)
+            const score = Math.round((correct / total) * 100);
+
+            // Update Kartu Nilai
+            document.getElementById('score-value').textContent = score;
+            document.getElementById('correct-count').textContent = `${correct} Soal`;
+            document.getElementById('wrong-count').textContent = `${wrong} Soal`;
+
+            // Pesan Penyemangat & Bintang sesuai nilai anak SD
+            const titleEl = document.getElementById('result-title');
+            const msgEl = document.getElementById('result-message');
+            const starsEl = document.getElementById('star-rating');
+
+            if (score >= 90) {
+                starsEl.textContent = '⭐⭐⭐⭐⭐';
+                titleEl.textContent = 'Luar Biasa! Bintang Matematika!';
+                msgEl.textContent = 'Nilaimu sangat tinggi! Kamu sudah sangat menguasai materi Matematika Kelas 1 Semester 1.';
+            } else if (score >= 75) {
+                starsEl.textContent = '⭐⭐⭐⭐';
+                titleEl.textContent = 'Bagus Sekali! Terus Pertahankan!';
+                msgEl.textContent = 'Kamu sudah pintar berhitung! Yuk periksa beberapa soal yang masih salah di bawah ini.';
+            } else if (score >= 60) {
+                starsEl.textContent = '⭐⭐⭐';
+                titleEl.textContent = 'Cukup Bagus! Ayo Belajar Lagi!';
+                msgEl.textContent = 'Jangan menyerah ya! Baca pembahasan di bawah setiap soal supaya makin paham, lalu coba ulangi lagi.';
+            } else {
+                starsEl.textContent = '⭐⭐';
+                titleEl.textContent = 'Semangat Berlatih Ya!';
+                msgEl.textContent = 'Belajar matematika memang butuh latihan. Yuk baca pembahasan bergambar di bawah ini bersama Ayah atau Ibu!';
+            }
+
+            // Tampilkan Banner Nilai & Ubah Status Panel Samping
+            document.getElementById('result-banner').classList.remove('hidden');
+            document.getElementById('legend-working').classList.add('hidden');
+            document.getElementById('legend-graded').classList.remove('hidden');
+
+            document.getElementById('submit-btn').classList.add('hidden');
+            document.getElementById('retry-sidebar-btn').classList.remove('hidden');
+            document.getElementById('bottom-submit-btn').classList.add('hidden');
+            document.getElementById('bottom-retry-btn').classList.remove('hidden');
+
+            // Render ulang semua soal (sekarang menampilkan kunci jawaban + pembahasan) & panel samping (hijau/merah)
+            renderQuestions();
+            renderSidebarNav();
+
+            // Scroll halus ke paling atas untuk melihat nilai
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function confirmResetQuiz() {
+            showModal(
+                '🔄',
+                'Acak Soal Baru?',
+                'Urutan ke-50 soal dan pilihan jawabannya akan diacak ulang, dan jawabanmu saat ini akan dihapus. Lanjutkan?',
+                'Ya, Acak Soal',
+                () => resetQuizNow()
+            );
+        }
+
+        function resetQuizNow() {
+            closeModal();
+            initQuiz();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Kontrol Custom Modal
+        function showModal(icon, title, body, confirmText, onConfirm) {
+            document.getElementById('modal-icon').textContent = icon;
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-body').textContent = body;
+            const confirmBtn = document.getElementById('modal-confirm-btn');
+            confirmBtn.textContent = confirmText;
+            confirmBtn.onclick = onConfirm;
+
+            const modal = document.getElementById('custom-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('custom-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Fitur Unduh File .HTML Mandiri
+        function downloadHTMLFile() {
+            try {
+                const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'Kuis_Matematika_Kelas_1_SD_Semester_1.html';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (e) {
+                console.error('Gagal mengunduh file:', e);
+            }
+        }
+
+        // Jalankan kuis pertama kali saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', initQuiz);
+    </script>
+</body>
+</html>

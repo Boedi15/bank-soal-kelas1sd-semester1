@@ -1,0 +1,2303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis PAI & Budi Pekerti Kelas 1 SD - Paket B (50 Soal Baru)</title>
+  <style>
+    /* ==========================================================================
+       CSS MANDIRI (STANDALONE TANPA DEPENDENCY EKSTERNAL - BISA OFFLINE 100%)
+       Tema: Pastel Ceria Ramah Anak SD Kelas 1 (Krem, Biru Langit, Hijau Mint)
+       ========================================================================== */
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-pattern: #FDE68A;
+      --sky-primary: #0284C7;
+      --sky-light: #E0F2FE;
+      --sky-border: #7DD3FC;
+      --mint-primary: #059669;
+      --mint-light: #DCFCE7;
+      --mint-border: #6EE7B7;
+      --sun-primary: #F59E0B;
+      --sun-light: #FEF3C7;
+      --rose-primary: #E11D48;
+      --rose-light: #FFE4E6;
+      --rose-border: #FDA4AF;
+      --ink-dark: #1E293B;
+      --ink-muted: #475569;
+      --card-white: #FFFFFF;
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.06);
+      --shadow-card: 0 6px 0 #CBD5E1;
+      --font-kid: 'Fredoka', 'Nunito', 'Comic Sans MS', 'Trebuchet MS', 'Segoe UI', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-kid);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(var(--bg-pattern) 2px, transparent 2px),
+        radial-gradient(#BAE6FD 2px, transparent 2px);
+      background-size: 40px 40px;
+      background-position: 0 0, 20px 20px;
+      color: var(--ink-dark);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    /* HEADER UTAMA */
+    .app-header {
+      background: linear-gradient(135deg, #0EA5E9 0%, #2563EB 55%, #1D4ED8 100%);
+      color: #FFFFFF;
+      padding: 18px 20px;
+      border-bottom: 6px solid #FACC15;
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.25);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 58px;
+      height: 58px;
+      background: #FEF08A;
+      border: 3px solid #FFFFFF;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      box-shadow: 0 4px 0 #D97706;
+      flex-shrink: 0;
+    }
+
+    .badge-paket {
+      display: inline-block;
+      background: #FACC15;
+      color: #1E293B;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+    }
+
+    .brand-title {
+      font-size: clamp(1.2rem, 2.5vw, 1.75rem);
+      font-weight: 800;
+      line-height: 1.2;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.18);
+    }
+
+    .brand-sub {
+      font-size: 0.88rem;
+      color: #E0F2FE;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: var(--font-kid);
+      font-weight: 800;
+      border: none;
+      border-radius: 16px;
+      padding: 10px 18px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.15s ease;
+      user-select: none;
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-sun {
+      background: #FACC15;
+      color: #1E293B;
+      box-shadow: 0 4px 0 #CA8A04;
+    }
+    .btn-sun:hover {
+      background: #FDE047;
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+    }
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    .btn-mint {
+      background: linear-gradient(180deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #065F46;
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+    }
+    .btn-mint:hover {
+      background: linear-gradient(180deg, #34D399 0%, #059669 100%);
+    }
+
+    .btn-sky {
+      background: linear-gradient(180deg, #0EA5E9 0%, #0284C7 100%);
+      color: #FFFFFF;
+      box-shadow: 0 5px 0 #075985;
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 1.05rem;
+    }
+    .btn-sky:hover {
+      background: linear-gradient(180deg, #38BDF8 0%, #0284C7 100%);
+    }
+
+    /* CONTAINER UTAMA */
+    .main-wrapper {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 22px 16px 60px;
+    }
+
+    /* KARTU HASIL / NILAI AKHIR */
+    .result-card {
+      background: linear-gradient(135deg, #FFFFFF 0%, #FEFCE8 100%);
+      border: 4px solid #F59E0B;
+      border-radius: 28px;
+      padding: 24px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 30px rgba(245, 158, 11, 0.18);
+      display: none;
+      animation: popIn 0.35s ease-out;
+    }
+
+    .result-card.show {
+      display: block;
+    }
+
+    .result-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .result-info {
+      flex: 1 1 320px;
+    }
+
+    .result-stars {
+      font-size: 2.1rem;
+      letter-spacing: 4px;
+      margin-bottom: 6px;
+    }
+
+    .result-predikat {
+      display: inline-block;
+      background: #FEF3C7;
+      color: #92400E;
+      border: 2px solid #F59E0B;
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 8px;
+    }
+
+    .result-title {
+      font-size: clamp(1.4rem, 2.5vw, 1.9rem);
+      font-weight: 800;
+      color: #1E293B;
+      margin-bottom: 6px;
+    }
+
+    .result-desc {
+      color: #475569;
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .result-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill-stat {
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+    .pill-correct {
+      background: #DCFCE7;
+      color: #065F46;
+      border: 2px solid #34D399;
+    }
+    .pill-wrong {
+      background: #FFE4E6;
+      color: #9F1239;
+      border: 2px solid #FB7185;
+    }
+
+    .score-trophy-box {
+      background: linear-gradient(145deg, #FACC15, #F97316);
+      padding: 6px;
+      border-radius: 26px;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.25);
+      flex-shrink: 0;
+      margin: 0 auto;
+    }
+
+    .score-inner {
+      background: #FFFFFF;
+      border-radius: 21px;
+      padding: 16px 32px;
+      text-align: center;
+    }
+
+    .score-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #64748B;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .score-number {
+      font-size: 3.6rem;
+      font-weight: 900;
+      color: #0284C7;
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .score-max {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    /* LAYOUT DUA KOLOM: SOAL (KIRI) & PANEL NAVIGASI STICKY (KANAN) */
+    .quiz-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .questions-column {
+      flex: 1 1 68%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .sidebar-sticky {
+      flex: 0 0 340px;
+      position: sticky;
+      top: 12px;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.97);
+      border: 3px solid #BAE6FD;
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: 0 10px 28px rgba(2, 132, 199, 0.12);
+    }
+
+    /* RESPONSIVE UNTUK TABLET & HP (PANEL STICKY DI ATAS) */
+    @media (max-width: 960px) {
+      .quiz-layout {
+        flex-direction: column-reverse;
+      }
+      .questions-column {
+        width: 100%;
+      }
+      .sidebar-sticky {
+        width: 100%;
+        flex: none;
+        top: 6px;
+        padding: 14px;
+        border-radius: 20px;
+      }
+    }
+
+    /* ISI PANEL NAVIGASI STICKY */
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 2px dashed #E2E8F0;
+    }
+
+    .panel-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0F172A;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .panel-counter {
+      background: #E0F2FE;
+      color: #0369A1;
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .legend-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: #F8FAFC;
+      border: 1.5px solid #E2E8F0;
+    }
+
+    .dot-box {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      flex-shrink: 0;
+    }
+    .dot-blue { background: #0284C7; }
+    .dot-white { background: #FFFFFF; border: 2px solid #94A3B8; }
+    .dot-green { background: #10B981; }
+    .dot-red { background: #E11D48; }
+
+    /* FILTER CEPAT SETELAH SELESAI */
+    .filter-bar {
+      display: none;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .filter-bar.show {
+      display: flex;
+    }
+    .filter-btn {
+      flex: 1;
+      font-family: var(--font-kid);
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 6px 8px;
+      border-radius: 10px;
+      border: 2px solid #CBD5E1;
+      background: #F8FAFC;
+      color: #334155;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .filter-btn.active {
+      background: #0284C7;
+      border-color: #0284C7;
+      color: #FFFFFF;
+    }
+    .filter-btn.active-wrong {
+      background: #E11D48;
+      border-color: #E11D48;
+      color: #FFFFFF;
+    }
+
+    /* GRID 50 NOMOR SOAL */
+    .number-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 5px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding: 2px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .number-grid {
+        max-height: 92px;
+        grid-template-columns: repeat(10, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .number-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 84px;
+      }
+    }
+
+    .num-btn {
+      font-family: var(--font-kid);
+      height: 32px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 2px solid #CBD5E1;
+      background: #FFFFFF;
+      color: #334155;
+      cursor: pointer;
+      transition: transform 0.12s, background-color 0.15s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .num-btn:hover {
+      transform: scale(1.08);
+      border-color: #38BDF8;
+    }
+
+    .num-btn.answered {
+      background: #0284C7;
+      border-color: #0369A1;
+      color: #FFFFFF;
+    }
+
+    .num-btn.correct {
+      background: #10B981;
+      border-color: #047857;
+      color: #FFFFFF;
+    }
+
+    .num-btn.wrong {
+      background: #E11D48;
+      border-color: #9F1239;
+      color: #FFFFFF;
+    }
+
+    /* KARTU SOAL */
+    .question-card {
+      background: var(--card-white);
+      border: 3px solid #E2E8F0;
+      border-radius: var(--radius-xl);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-soft);
+      scroll-margin-top: 165px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .question-card.highlight-pulse {
+      box-shadow: 0 0 0 5px #FDE047;
+      border-color: #F59E0B;
+    }
+
+    .question-card.card-correct {
+      border-color: #34D399;
+    }
+
+    .question-card.card-wrong {
+      border-color: #FB7185;
+    }
+
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .q-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .q-number-badge {
+      width: 38px;
+      height: 38px;
+      background: linear-gradient(135deg, #0EA5E9, #2563EB);
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 1.05rem;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 3px 0 #1E40AF;
+      flex-shrink: 0;
+    }
+
+    .bab-tag {
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+    .bab-1 { background: #E0F2FE; color: #0369A1; border: 1.5px solid #7DD3FC; }
+    .bab-2 { background: #FEF3C7; color: #92400E; border: 1.5px solid #FCD34D; }
+    .bab-3 { background: #DCFCE7; color: #065F46; border: 1.5px solid #6EE7B7; }
+    .bab-4 { background: #F3E8FF; color: #6B21A8; border: 1.5px solid #D8B4FE; }
+    .bab-10 { background: #FFE4E6; color: #9F1239; border: 1.5px solid #FDA4AF; }
+
+    .q-status-label {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #94A3B8;
+    }
+    .q-status-label.done { color: #0284C7; }
+    .q-status-label.res-ok {
+      background: #DCFCE7;
+      color: #065F46;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .q-status-label.res-no {
+      background: #FFE4E6;
+      color: #9F1239;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: clamp(1.1rem, 1.8vw, 1.28rem);
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+
+    /* KOTAK ILUSTRASI SVG */
+    .svg-frame {
+      background: #F8FAFC;
+      border: 2px dashed #CBD5E1;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+
+    /* OPSI JAWABAN A, B, C BESAR & RAMAH ANAK */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .opt-button {
+      font-family: var(--font-kid);
+      width: 100%;
+      text-align: left;
+      background: #F8FAFC;
+      border: 3px solid #E2E8F0;
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .opt-button:hover:not(:disabled) {
+      background: #F0F9FF;
+      border-color: #38BDF8;
+      transform: translateY(-2px);
+    }
+
+    .opt-letter {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: #FFFFFF;
+      border: 2.5px solid #CBD5E1;
+      color: #334155;
+      font-weight: 900;
+      font-size: 1.1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.15s ease;
+    }
+
+    .opt-text {
+      font-size: clamp(1.02rem, 1.5vw, 1.15rem);
+      font-weight: 700;
+      color: #1E293B;
+      flex: 1;
+    }
+
+    .opt-mark {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    /* STATUS TERPILIH */
+    .opt-button.selected {
+      background: #E0F2FE;
+      border-color: #0284C7;
+      box-shadow: 0 4px 0 #BAE6FD;
+    }
+    .opt-button.selected .opt-letter {
+      background: #0284C7;
+      border-color: #0369A1;
+      color: #FFFFFF;
+    }
+
+    /* STATUS SETELAH PENILAIAN */
+    .opt-button:disabled {
+      cursor: default;
+    }
+    .opt-button.ans-correct {
+      background: #DCFCE7;
+      border-color: #10B981;
+    }
+    .opt-button.ans-correct .opt-letter {
+      background: #10B981;
+      border-color: #047857;
+      color: #FFFFFF;
+    }
+    .opt-button.ans-wrong {
+      background: #FFE4E6;
+      border-color: #E11D48;
+    }
+    .opt-button.ans-wrong .opt-letter {
+      background: #E11D48;
+      border-color: #9F1239;
+      color: #FFFFFF;
+    }
+    .opt-button.ans-dim {
+      opacity: 0.65;
+    }
+
+    /* KOTAK PEMBAHASAN EDUKATIF */
+    .explanation-box {
+      margin-top: 16px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 2.5px solid;
+      display: none;
+      animation: popIn 0.25s ease-out;
+    }
+    .explanation-box.show {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .explanation-box.exp-ok {
+      background: #ECFDF5;
+      border-color: #6EE7B7;
+    }
+    .explanation-box.exp-no {
+      background: #FFF1F2;
+      border-color: #FDA4AF;
+    }
+    .exp-icon {
+      font-size: 1.65rem;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .exp-heading {
+      font-weight: 800;
+      font-size: 0.98rem;
+      margin-bottom: 4px;
+    }
+    .exp-ok .exp-heading { color: #065F46; }
+    .exp-no .exp-heading { color: #9F1239; }
+    .exp-body {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* MODAL KONFIRMASI RAMAH ANAK */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-dialog {
+      background: #FFFFFF;
+      border: 4px solid #FACC15;
+      border-radius: 28px;
+      max-width: 460px;
+      width: 100%;
+      padding: 26px 24px;
+      text-align: center;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.25s ease-out;
+    }
+    .modal-emoji {
+      font-size: 3.4rem;
+      margin-bottom: 8px;
+    }
+    .modal-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin-bottom: 8px;
+    }
+    .modal-text {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+    .unanswered-list-box {
+      background: #FEF9C3;
+      border: 2px dashed #F59E0B;
+      border-radius: 14px;
+      padding: 10px 12px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #92400E;
+      margin-bottom: 18px;
+      max-height: 90px;
+      overflow-y: auto;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+    .btn-secondary {
+      background: #E2E8F0;
+      color: #1E293B;
+      box-shadow: 0 4px 0 #94A3B8;
+      flex: 1;
+    }
+    .btn-secondary:hover {
+      background: #CBD5E1;
+    }
+    .btn-confirm {
+      background: #10B981;
+      color: #FFFFFF;
+      box-shadow: 0 4px 0 #047857;
+      flex: 1;
+    }
+    .btn-confirm:hover {
+      background: #059669;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .app-footer {
+      text-align: center;
+      padding: 24px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.92); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER APLIKASI -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="brand-icon" aria-hidden="true">🌙</div>
+        <div>
+          <span class="badge-paket">Paket B • 50 Soal Baru • Offline Ready</span>
+          <h1 class="brand-title">Kuis PAI &amp; Budi Pekerti Kelas 1 SD</h1>
+          <p class="brand-sub">Kurikulum Merdeka Semester 1 • Bab 1, Bab 2, Bab 3, Bab 4 &amp; Bab 10</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-glass" onclick="downloadStandaloneHtml()" title="Simpan file HTML ke perangkat agar bisa dibuka offline kapan saja">
+          💾 Simpan File .HTML
+        </button>
+        <button type="button" class="btn btn-sun" onclick="confirmShuffleRestart()">
+          🔀 Ulangi Kuis (Acak Soal Baru)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- KONTEN UTAMA -->
+  <main class="main-wrapper">
+
+    <!-- KARTU NILAI AKHIR (MUNCUL SETELAH SELESAI) -->
+    <section id="result-card" class="result-card" aria-live="polite">
+      <div class="result-flex">
+        <div class="result-info">
+          <div id="res-stars" class="result-stars">⭐⭐⭐⭐⭐</div>
+          <span id="res-predikat" class="result-predikat">Predikat: Mumtaz / Hebat Sekali!</span>
+          <h2 id="res-title" class="result-title">MasyaAllah, Kamu Luar Biasa!</h2>
+          <p id="res-desc" class="result-desc">
+            Semua soal sudah dinilai. Yuk, pelajari pembahasan di bawah setiap soal agar ilmumu makin bertambah!
+          </p>
+          <div class="result-badges">
+            <span class="pill-stat pill-correct">✅ Benar: <span id="res-correct">0</span> Soal</span>
+            <span class="pill-stat pill-wrong">❌ Salah: <span id="res-wrong">0</span> Soal</span>
+            <button type="button" class="btn btn-sun" onclick="restartQuizImmediately()">
+              🔄 Ulangi Kuis (Acak Soal)
+            </button>
+          </div>
+        </div>
+
+        <div class="score-trophy-box">
+          <div class="score-inner">
+            <div class="score-label">NILAI AKHIR KAMU</div>
+            <div id="res-score" class="score-number">100</div>
+            <div class="score-max">Skala 0 – 100 Poin</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYOUT SOAL + PANEL NAVIGASI STICKY -->
+    <div class="quiz-layout">
+
+      <!-- DAFTAR 50 SOAL -->
+      <div id="questions-list" class="questions-column">
+        <!-- Diisi otomatis oleh JavaScript -->
+      </div>
+
+      <!-- PANEL NAVIGASI SOAL STICKY (TIDAK BERGESER SAAT SCROLL) -->
+      <aside class="sidebar-sticky" aria-label="Navigasi Nomor Soal">
+        <div class="panel-header">
+          <h2 class="panel-title">🧭 Panel Nomor Soal</h2>
+          <span id="panel-progress" class="panel-counter">0 / 50 Dijawab</span>
+        </div>
+
+        <!-- Ringkasan Saat Mengerjakan -->
+        <div id="legend-quiz" class="legend-grid">
+          <div class="legend-item">
+            <span class="dot-box dot-blue"></span>
+            <span>Sudah Dijawab: <strong id="stat-answered">0</strong></span>
+          </div>
+          <div class="legend-item">
+            <span class="dot-box dot-white"></span>
+            <span>Belum Dijawab: <strong id="stat-unanswered">50</strong></span>
+          </div>
+        </div>
+
+        <!-- Ringkasan Setelah Selesai -->
+        <div id="legend-result" class="legend-grid hidden">
+          <div class="legend-item" style="background:#ECFDF5; border-color:#6EE7B7; color:#065F46;">
+            <span class="dot-box dot-green"></span>
+            <span>Benar: <strong id="stat-correct">0</strong></span>
+          </div>
+          <div class="legend-item" style="background:#FFF1F2; border-color:#FDA4AF; color:#9F1239;">
+            <span class="dot-box dot-red"></span>
+            <span>Salah: <strong id="stat-wrong">0</strong></span>
+          </div>
+        </div>
+
+        <!-- Filter Cepat Setelah Selesai -->
+        <div id="filter-bar" class="filter-bar">
+          <button type="button" id="btn-filter-all" class="filter-btn active" onclick="filterQuestions('all')">
+            Semua Soal (50)
+          </button>
+          <button type="button" id="btn-filter-wrong" class="filter-btn" onclick="filterQuestions('wrong')">
+            Soal Salah Saja (<span id="filter-wrong-count">0</span>)
+          </button>
+        </div>
+
+        <!-- Kotak Nomor 1 - 50 -->
+        <div id="number-grid" class="number-grid">
+          <!-- Tombol 1..50 dibuat oleh JS -->
+        </div>
+
+        <!-- Tombol Selesai / Ulangi -->
+        <button type="button" id="btn-finish" class="btn btn-mint" onclick="validateAndFinish()">
+          🏁 Selesai &amp; Lihat Nilai
+        </button>
+        <button type="button" id="btn-restart-side" class="btn btn-sky hidden" onclick="restartQuizImmediately()">
+          🔀 Ulangi Kuis (Acak Soal Baru)
+        </button>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- MODAL KONFIRMASI RAMAH ANAK -->
+  <div id="kid-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-dialog">
+      <div id="modal-emoji" class="modal-emoji">🤔</div>
+      <h3 id="modal-title" class="modal-title">Judul Konfirmasi</h3>
+      <p id="modal-text" class="modal-text">Pesan informasi di sini.</p>
+      <div id="modal-unanswered-box" class="unanswered-list-box hidden"></div>
+      <div class="modal-buttons">
+        <button type="button" id="modal-btn-cancel" class="btn btn-secondary" onclick="closeModal()">
+          Lengkapi Dulu
+        </button>
+        <button type="button" id="modal-btn-ok" class="btn btn-confirm">
+          Kumpulkan Sekarang
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="app-footer">
+    ✨ Kuis Interaktif PAI &amp; Budi Pekerti Kelas 1 SD (Paket B) • Selamat Belajar Anak-Anak Sholeh &amp; Sholehah! ✨
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       1. KOLEKSI 20 ILUSTRASI SVG KUSTOM KAYA DETAIL & RAMAH ANAK KELAS 1 SD
+       ========================================================================== */
+    const SVG_ART = {
+      // 1. Anak Berwudu & Memegang Al-Qur'an dengan Sopan (Bab 1)
+      adabQuran: `
+        <svg viewBox="0 0 300 165" aria-label="Anak mencuci tangan berwudu sebelum membaca Al-Qur'an">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="3"/>
+          <!-- Keran Air & Wudu -->
+          <path d="M40 42 H76 V54 H64 V64 H52 V54 H40 Z" fill="#64748B"/>
+          <path d="M58 64 C55 78, 61 88, 58 102" stroke="#0EA5E9" stroke-width="5" stroke-linecap="round" stroke-dasharray="6 5"/>
+          <ellipse cx="58" cy="116" rx="24" ry="8" fill="#BAE6FD" stroke="#0284C7" stroke-width="2"/>
+          <!-- Panah Langkah -->
+          <path d="M102 82 H132 L124 74 M132 82 L124 90" stroke="#0284C7" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Meja & Mushaf Al-Qur'an Suci -->
+          <rect x="155" y="106" width="110" height="12" rx="6" fill="#D97706"/>
+          <path d="M168 92 L210 102 L252 92 L252 54 L210 64 L168 54 Z" fill="#059669" stroke="#047857" stroke-width="2"/>
+          <path d="M172 88 L210 98 L210 62 L172 52 Z" fill="#FFFBEB"/>
+          <path d="M248 88 L210 98 L210 62 L248 52 Z" fill="#FEF3C7"/>
+          <line x1="180" y1="64" x2="202" y2="70" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="180" y1="74" x2="202" y2="80" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="240" y1="64" x2="218" y2="70" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <line x1="240" y1="74" x2="218" y2="80" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="150" y="143" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Suci (Berwudu) Sebelum Memegang Al-Qur'an</text>
+        </svg>`,
+
+      // 2. Papan Tulis Kelas: Huruf Dal (د) (Bab 1)
+      boardDal: `
+        <svg viewBox="0 0 280 160" aria-label="Papan tulis berisi huruf hijaiah Dal">
+          <rect x="12" y="10" width="256" height="140" rx="20" fill="#92400E"/>
+          <rect x="22" y="20" width="236" height="120" rx="14" fill="#065F46" stroke="#FACC15" stroke-width="2.5"/>
+          <!-- Kapur & Penghapus -->
+          <rect x="40" y="132" width="32" height="7" rx="3" fill="#FDE047"/>
+          <rect x="200" y="131" width="38" height="8" rx="3" fill="#FFFFFF"/>
+          <!-- Huruf Dal -->
+          <path d="M126 52 C148 54, 162 68, 160 88 C158 102, 134 106, 114 102" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+          <text x="140" y="125" text-anchor="middle" font-size="13" font-weight="800" fill="#FEF08A">Huruf Hijaiah Tanpa Titik</text>
+        </svg>`,
+
+      // 3. Papan Tulis Kelas: Huruf Nun (ن) bertitik satu di atas (Bab 1)
+      boardNun: `
+        <svg viewBox="0 0 280 160" aria-label="Papan tulis berisi huruf hijaiah Nun">
+          <rect x="12" y="10" width="256" height="140" rx="20" fill="#92400E"/>
+          <rect x="22" y="20" width="236" height="120" rx="14" fill="#1E3A8A" stroke="#93C5FD" stroke-width="2.5"/>
+          <!-- Lengkungan Nun -->
+          <path d="M102 64 C96 106, 184 106, 178 58" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+          <!-- Satu titik di tengah atas -->
+          <circle cx="140" cy="60" r="8" fill="#FACC15"/>
+          <text x="140" y="126" text-anchor="middle" font-size="13" font-weight="800" fill="#DBEAFE">Mangkuk Dalam Bertitik Satu di Atas</text>
+        </svg>`,
+
+      // 4. Papan Tulis Kelas: Huruf Sin (س) bergigi tiga (Bab 1)
+      boardSin: `
+        <svg viewBox="0 0 280 160" aria-label="Papan tulis berisi huruf hijaiah Sin">
+          <rect x="12" y="10" width="256" height="140" rx="20" fill="#92400E"/>
+          <rect x="22" y="20" width="236" height="120" rx="14" fill="#0F766E" stroke="#5EEAD4" stroke-width="2.5"/>
+          <!-- Huruf Sin: tiga gigi + mangkuk -->
+          <path d="M188 62 C188 76, 172 76, 172 62 C172 76, 156 76, 156 62 C156 98, 98 104, 96 68" fill="none" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="140" y="126" text-anchor="middle" font-size="13" font-weight="800" fill="#CCFBF1">Huruf Bergigi Tiga Tanpa Titik</text>
+        </svg>`,
+
+      // 5. Kartu Harakat Kasrah pada huruf Mim (مِ = Mi) (Bab 1)
+      cardKasrahMi: `
+        <svg viewBox="0 0 280 160" aria-label="Kartu huruf Mim berharakat Kasrah dibaca Mi">
+          <rect x="14" y="10" width="252" height="140" rx="22" fill="#FEF3C7" stroke="#F59E0B" stroke-width="3.5"/>
+          <!-- Huruf Mim -->
+          <circle cx="152" cy="62" r="14" fill="none" stroke="#1E293B" stroke-width="7.5"/>
+          <path d="M166 62 H122 V102" fill="none" stroke="#1E293B" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Harakat Kasrah di bawah -->
+          <line x1="126" y1="118" x2="162" y2="108" stroke="#E11D48" stroke-width="7" stroke-linecap="round"/>
+          <text x="140" y="139" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">Huruf Mim + Harakat Kasrah di Bawah</text>
+        </svg>`,
+
+      // 6. Kartu Harakat Dammah pada huruf Ba (بُ = Bu) (Bab 1)
+      cardDammahBu: `
+        <svg viewBox="0 0 280 160" aria-label="Kartu huruf Ba berharakat Dammah dibaca Bu">
+          <rect x="14" y="10" width="252" height="140" rx="22" fill="#F3E8FF" stroke="#C084FC" stroke-width="3.5"/>
+          <!-- Huruf Ba -->
+          <path d="M90 74 C90 100, 190 100, 190 74" fill="none" stroke="#1E293B" stroke-width="8" stroke-linecap="round"/>
+          <circle cx="140" cy="112" r="7" fill="#0284C7"/>
+          <!-- Harakat Dammah di atas -->
+          <circle cx="142" cy="36" r="7" fill="none" stroke="#7E22CE" stroke-width="5"/>
+          <path d="M149 36 C149 50, 136 53, 129 50" fill="none" stroke="#7E22CE" stroke-width="5" stroke-linecap="round"/>
+          <text x="140" y="139" text-anchor="middle" font-size="13" font-weight="800" fill="#6B21A8">Huruf Ba + Harakat Dammah di Atas</text>
+        </svg>`,
+
+      // 7. Pemandangan Laut, Ikan, Awan Hujan & Gunung (Bab 2 - Ciptaan Allah)
+      alamLautHujan: `
+        <svg viewBox="0 0 300 165" aria-label="Awan menurunkan hujan ke gunung dan laut ciptaan Allah">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#BAE6FD"/>
+          <!-- Awan Hujan -->
+          <path d="M42 46 Q52 28 70 34 Q86 22 104 36 Q118 38 114 52 H42 Z" fill="#FFFFFF"/>
+          <g stroke="#0284C7" stroke-width="3" stroke-linecap="round">
+            <line x1="56" y1="60" x2="52" y2="72"/>
+            <line x1="78" y1="60" x2="74" y2="72"/>
+            <line x1="100" y1="60" x2="96" y2="72"/>
+          </g>
+          <!-- Gunung Hijau -->
+          <polygon points="135,114 205,40 275,114" fill="#16A34A"/>
+          <polygon points="205,40 186,62 205,58 224,62" fill="#F8FAFC"/>
+          <!-- Laut Biru -->
+          <rect x="8" y="106" width="284" height="51" rx="14" fill="#0284C7"/>
+          <path d="M25 120 Q45 113 65 120 T105 120 T145 120" fill="none" stroke="#7DD3FC" stroke-width="3" stroke-linecap="round"/>
+          <!-- Ikan Lucu -->
+          <ellipse cx="215" cy="130" rx="16" ry="8" fill="#FACC15"/>
+          <polygon points="230,130 242,122 242,138" fill="#F97316"/>
+          <circle cx="207" cy="128" r="2" fill="#1E293B"/>
+          <text x="150" y="150" text-anchor="middle" font-size="12.5" font-weight="800" fill="#FFFFFF">Hujan, Gunung &amp; Laut Ciptaan Allah Swt.</text>
+        </svg>`,
+
+      // 8. Anak Berbagi Roti & Bersikap Jujur (Bab 2 - Cinta Allah dan Rasul)
+      berbagiTeman: `
+        <svg viewBox="0 0 300 165" aria-label="Dua anak tersenyum saling berbagi makanan">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#FEF3C7"/>
+          <!-- Anak Kiri -->
+          <circle cx="95" cy="68" r="26" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+          <path d="M72 56 Q95 34 118 56" fill="#1E293B"/>
+          <circle cx="87" cy="66" r="3" fill="#1E293B"/>
+          <circle cx="103" cy="66" r="3" fill="#1E293B"/>
+          <path d="M87 77 Q95 85 103 77" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <!-- Anak Kanan -->
+          <circle cx="205" cy="68" r="26" fill="#FED7AA" stroke="#EA580C" stroke-width="3"/>
+          <path d="M180 62 Q205 32 230 62 L226 92 H184 Z" fill="#38BDF8" opacity="0.45"/>
+          <circle cx="197" cy="66" r="3" fill="#1E293B"/>
+          <circle cx="213" cy="66" r="3" fill="#1E293B"/>
+          <path d="M197 77 Q205 85 213 77" fill="none" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <!-- Kue / Roti di tengah -->
+          <ellipse cx="150" cy="86" rx="22" ry="12" fill="#D97706"/>
+          <ellipse cx="150" cy="83" rx="18" ry="8" fill="#FBBF24"/>
+          <path d="M150 42 C143 32, 130 38, 150 54 C170 38, 157 32, 150 42 Z" fill="#EF4444"/>
+          <text x="150" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#92400E">Saling Berbagi &amp; Menyayangi Sesama</text>
+        </svg>`,
+
+      // 9. Panca Indra Ciptaan Allah (Mata, Telinga, Tangan) (Bab 2)
+      indraAllah: `
+        <svg viewBox="0 0 300 165" aria-label="Ilustrasi mata dan tangan ciptaan Allah">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#ECFDF5"/>
+          <!-- Mata -->
+          <ellipse cx="95" cy="72" rx="38" ry="22" fill="#FFFFFF" stroke="#059669" stroke-width="3.5"/>
+          <circle cx="95" cy="72" r="13" fill="#0284C7"/>
+          <circle cx="95" cy="72" r="6" fill="#0F172A"/>
+          <circle cx="99" cy="68" r="3" fill="#FFFFFF"/>
+          <!-- Tangan -->
+          <rect x="186" y="64" width="36" height="36" rx="12" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+          <line x1="191" y1="64" x2="191" y2="42" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+          <line x1="200" y1="62" x2="200" y2="38" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+          <line x1="209" y1="62" x2="209" y2="40" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+          <line x1="218" y1="65" x2="218" y2="46" stroke="#D97706" stroke-width="6" stroke-linecap="round"/>
+          <text x="150" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">Mata &amp; Tangan Adalah Anugerah Allah Swt.</text>
+        </svg>`,
+
+      // 10. Anak Membuka Buku Belajar di Kelas (Membaca Basmalah) (Bab 3)
+      belajarBasmalah: `
+        <svg viewBox="0 0 300 165" aria-label="Anak membuka buku pelajaran untuk belajar">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#EFF6FF"/>
+          <!-- Buku Terbuka -->
+          <path d="M68 104 L150 116 L232 104 V50 L150 62 L68 50 Z" fill="#3B82F6"/>
+          <path d="M74 99 L150 110 V58 L74 47 Z" fill="#FFFFFF"/>
+          <path d="M226 99 L150 110 V58 L226 47 Z" fill="#F8FAFC"/>
+          <!-- Pensil -->
+          <rect x="225" y="34" width="10" height="58" rx="3" transform="rotate(22 225 34)" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+          <!-- Teks -->
+          <rect x="86" y="20" width="128" height="24" rx="12" fill="#0284C7"/>
+          <text x="150" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#FFFFFF">Mulai Belajar Baca...</text>
+          <text x="150" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#1E40AF">Membaca Basmalah Agar Ilmu Bermanfaat</text>
+        </svg>`,
+
+      // 11. Anak Mencium Tangan Orang Tua Sebelum Berangkat Sekolah (Bab 3 - Santun)
+      ciumTangan: `
+        <svg viewBox="0 0 300 165" aria-label="Ilustrasi berpamitan dan mencium tangan orang tua">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#FFF7ED"/>
+          <!-- Pintu Rumah -->
+          <rect x="34" y="26" width="64" height="96" rx="8" fill="#FDBA74" stroke="#EA580C" stroke-width="3"/>
+          <circle cx="86" cy="76" r="4" fill="#9A3412"/>
+          <!-- Simbol Kasih Sayang Orang Tua & Anak -->
+          <circle cx="155" cy="58" r="22" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+          <circle cx="148" cy="55" r="2.5" fill="#1E293B"/>
+          <circle cx="162" cy="55" r="2.5" fill="#1E293B"/>
+          <path d="M148 64 Q155 71 162 64" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+
+          <circle cx="218" cy="72" r="18" fill="#FED7AA" stroke="#EA580C" stroke-width="3"/>
+          <circle cx="212" cy="69" r="2.5" fill="#1E293B"/>
+          <circle cx="224" cy="69" r="2.5" fill="#1E293B"/>
+          <path d="M213 77 Q218 82 223 77" fill="none" stroke="#1E293B" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Tangan saling berjabat/mencium tangan -->
+          <path d="M174 82 Q192 86 204 82" stroke="#D97706" stroke-width="7" stroke-linecap="round"/>
+          <text x="150" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#9A3412">Berpamitan &amp; Mencium Tangan Orang Tua</text>
+        </svg>`,
+
+      // 12. Piring Bersih Habis Tanpa Sisa (Mensyukuri Nikmat Makanan) (Bab 3)
+      piringBersih: `
+        <svg viewBox="0 0 300 165" aria-label="Piring makan yang bersih tanpa sisa makanan">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#DCFCE7"/>
+          <!-- Piring Bersih -->
+          <ellipse cx="150" cy="78" rx="68" ry="34" fill="#FFFFFF" stroke="#10B981" stroke-width="4"/>
+          <ellipse cx="150" cy="78" rx="46" ry="21" fill="#F0FDF4" stroke="#6EE7B7" stroke-width="2"/>
+          <!-- Kilau Bersih -->
+          <path d="M126 70 L132 64 M134 74 L142 66" stroke="#F59E0B" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Sendok & Garpu -->
+          <rect x="60" y="54" width="7" height="48" rx="3.5" fill="#94A3B8"/>
+          <ellipse cx="63.5" cy="48" rx="8" ry="11" fill="#94A3B8"/>
+          <rect x="233" y="54" width="7" height="48" rx="3.5" fill="#94A3B8"/>
+          <rect x="228" y="40" width="17" height="16" rx="3" fill="#94A3B8"/>
+          <text x="150" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">Menghabiskan Makanan = Tidak Mubazir</text>
+        </svg>`,
+
+      // 13. Jam 5 Waktu Salat Sehari Semalam (Bab 4 - Rukun Islam)
+      limaWaktuSalat: `
+        <svg viewBox="0 0 300 165" aria-label="Lima waktu salat wajib dalam sehari">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#E0F2FE"/>
+          <!-- 5 Lingkaran Waktu Salat -->
+          <g font-size="11" font-weight="800" text-anchor="middle">
+            <circle cx="46" cy="70" r="23" fill="#0284C7"/>
+            <text x="46" y="74" fill="#FFFFFF">Subuh</text>
+
+            <circle cx="98" cy="70" r="23" fill="#F59E0B"/>
+            <text x="98" y="74" fill="#FFFFFF">Zuhur</text>
+
+            <circle cx="150" cy="70" r="23" fill="#EA580C"/>
+            <text x="150" y="74" fill="#FFFFFF">Asar</text>
+
+            <circle cx="202" cy="70" r="23" fill="#7C3AED"/>
+            <text x="202" y="74" fill="#FFFFFF">Magrib</text>
+
+            <circle cx="254" cy="70" r="23" fill="#1E293B"/>
+            <text x="254" y="74" fill="#FFFFFF">Isya</text>
+          </g>
+          <text x="150" y="132" text-anchor="middle" font-size="13" font-weight="800" fill="#0369A1">Salat Wajib 5 Waktu Sehari Semalam</text>
+        </svg>`,
+
+      // 14. Bulan Sabit & Ketupat Ramadan (Puasa Bulan Ramadan) (Bab 4)
+      bulanRamadan: `
+        <svg viewBox="0 0 300 165" aria-label="Bulan sabit dan bintang tanda bulan suci Ramadan">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#1E1B4B"/>
+          <!-- Bulan Sabit Emas -->
+          <circle cx="122" cy="74" r="34" fill="#FACC15"/>
+          <circle cx="136" cy="66" r="30" fill="#1E1B4B"/>
+          <!-- Bintang -->
+          <polygon points="188,44 193,56 206,56 196,64 200,76 188,69 176,76 180,64 170,56 183,56" fill="#FDE047"/>
+          <circle cx="72" cy="44" r="3" fill="#FFFFFF"/>
+          <circle cx="228" cy="88" r="3.5" fill="#FFFFFF"/>
+          <text x="150" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#FEF08A">Puasa Wajib di Bulan Suci Ramadan</text>
+        </svg>`,
+
+      // 15. Karung Zakat Fitrah / Beras untuk Fakir Miskin (Bab 4)
+      zakatFitrah: `
+        <svg viewBox="0 0 300 165" aria-label="Karung beras zakat untuk membantu sesama">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#F3E8FF"/>
+          <!-- Karung Beras -->
+          <path d="M108 54 C96 76, 94 114, 114 118 H186 C206 114, 204 76, 192 54 Z" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+          <!-- Ikat Karung -->
+          <rect x="122" y="48" width="56" height="10" rx="5" fill="#7C3AED"/>
+          <path d="M114 48 L126 34 L150 44 L174 34 L186 48 Z" fill="#FCD34D" stroke="#D97706" stroke-width="2"/>
+          <text x="150" y="92" text-anchor="middle" font-size="14" font-weight="900" fill="#6B21A8">ZAKAT</text>
+          <text x="150" y="142" text-anchor="middle" font-size="13" font-weight="800" fill="#6B21A8">Membayar Zakat Membersihkan Harta</text>
+        </svg>`,
+
+      // 16. Kaligrafi Dua Kalimat Syahadat (Bab 4)
+      duaSyahadat: `
+        <svg viewBox="0 0 300 165" aria-label="Dua pilar kalimat syahadat">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#ECFDF5" stroke="#34D399" stroke-width="3"/>
+          <rect x="28" y="28" width="114" height="84" rx="16" fill="#059669"/>
+          <text x="85" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#FEF08A">1. Syahadat</text>
+          <text x="85" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">TAUHID</text>
+
+          <rect x="158" y="28" width="114" height="84" rx="16" fill="#0284C7"/>
+          <text x="215" y="64" text-anchor="middle" font-size="13" font-weight="800" fill="#FEF08A">2. Syahadat</text>
+          <text x="215" y="84" text-anchor="middle" font-size="15" font-weight="900" fill="#FFFFFF">RASUL</text>
+
+          <text x="150" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#065F46">Dua Kalimat Syahadat = Rukun Islam Ke-1</text>
+        </svg>`,
+
+      // 17. Malaikat Bersujud Hormat kepada Nabi Adam a.s. (Bab 10)
+      sujudHormat: `
+        <svg viewBox="0 0 300 165" aria-label="Ilustrasi kepatuhan malaikat kepada perintah Allah">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#FFFBEB"/>
+          <!-- Cahaya Kemuliaan Ilmu -->
+          <circle cx="150" cy="68" r="42" fill="#FEF08A"/>
+          <polygon points="150,24 157,46 180,46 161,59 168,81 150,68 132,81 139,59 120,46 143,46" fill="#F59E0B"/>
+          <text x="150" y="114" text-anchor="middle" font-size="13.5" font-weight="900" fill="#92400E">Semua Malaikat Patuh Perintah Allah</text>
+          <text x="150" y="136" text-anchor="middle" font-size="12" font-weight="700" fill="#B45309">(Kecuali Iblis yang Sombong)</text>
+        </svg>`,
+
+      // 18. Bola Dunia / Bumi Tempat Nabi Adam Menjadi Khalifah (Bab 10)
+      bumiKhalifah: `
+        <svg viewBox="0 0 300 165" aria-label="Planet bumi sebagai tempat tinggal manusia">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#0F172A"/>
+          <!-- Planet Bumi -->
+          <circle cx="150" cy="74" r="42" fill="#0284C7"/>
+          <path d="M126 52 Q142 44 154 58 Q164 68 148 82 Q132 88 124 72 Z" fill="#22C55E"/>
+          <path d="M166 74 Q182 70 184 88 Q174 102 162 94 Z" fill="#22C55E"/>
+          <circle cx="62" cy="40" r="2.5" fill="#FACC15"/>
+          <circle cx="238" cy="48" r="3" fill="#FACC15"/>
+          <circle cx="222" cy="105" r="2" fill="#FFFFFF"/>
+          <text x="150" y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#7DD3FC">Nabi Adam a.s. Menjadi Khalifah di Bumi</text>
+        </svg>`,
+
+      // 19. Bukit Jabal Rahmah Tempat Bertemunya Nabi Adam & Hawa (Bab 10)
+      jabalRahmah: `
+        <svg viewBox="0 0 300 165" aria-label="Ilustrasi Bukit Jabal Rahmah dan Tugu Putih">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#FEF3C7"/>
+          <!-- Bukit Batu Jabal Rahmah -->
+          <path d="M40 124 Q105 56 150 62 Q195 56 260 124 Z" fill="#D97706"/>
+          <path d="M72 124 Q125 74 150 76 Q175 74 228 124 Z" fill="#B45309"/>
+          <!-- Tugu Putih di Puncak -->
+          <rect x="142" y="34" width="16" height="32" rx="3" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+          <text x="150" y="144" text-anchor="middle" font-size="13" font-weight="800" fill="#78350F">Bukit Jabal Rahmah di Padang Arafah</text>
+        </svg>`,
+
+      // 20. Anak Berdoa Memohon Ampun (Doa Tobat Nabi Adam a.s.) (Bab 10)
+      doaTobat: `
+        <svg viewBox="0 0 300 165" aria-label="Anak menengadahkan tangan berdoa kepada Allah">
+          <rect x="8" y="8" width="284" height="149" rx="22" fill="#EFF6FF"/>
+          <!-- Dua Telapak Tangan Menengadah Berdoa -->
+          <path d="M104 88 C94 74, 108 54, 124 62 L146 78 L146 98 C132 104, 114 100, 104 88 Z" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+          <path d="M196 88 C206 74, 192 54, 176 62 L154 78 L154 98 C168 104, 186 100, 196 88 Z" fill="#FDE68A" stroke="#D97706" stroke-width="3"/>
+          <!-- Cahaya Doa -->
+          <path d="M150 24 V44 M130 30 L138 46 M170 30 L162 46" stroke="#0284C7" stroke-width="3.5" stroke-linecap="round"/>
+          <text x="150" y="136" text-anchor="middle" font-size="13" font-weight="800" fill="#1E40AF">Berdoa &amp; Memohon Ampun kepada Allah Swt.</text>
+        </svg>`
+    };
+
+    /* ==========================================================================
+       2. BANK 50 SOAL BARU (PAKET B - 100% BERBEDA DARI PAKET A)
+       Komposisi: 10 Soal per Bab (Bab 1, Bab 2, Bab 3, Bab 4, dan Bab 10)
+       ========================================================================== */
+    const QUESTION_BANK_B = [
+      // ==================== BAB 1: AKU CINTA AL-QUR'AN (10 SOAL) ====================
+      {
+        id: 1,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Perhatikan gambar di bawah ini! Sebelum memegang dan membaca Al-Qur'an, sebaiknya kita dalam keadaan suci dengan cara ....",
+        svg: SVG_ART.adabQuran,
+        options: ["Berwudu terlebih dahulu", "Langsung makan kue", "Bermain tanah"],
+        correctIndex: 0,
+        explanation: "Salah satu adab mencintai Al-Qur'an adalah bersuci (berwudu) terlebih dahulu sebelum menyentuh dan membacanya."
+      },
+      {
+        id: 2,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Ketika membaca Al-Qur'an, arah bacaannya dimulai dari sebelah ....",
+        options: ["Kanan ke kiri", "Kiri ke kanan", "Bawah ke atas"],
+        correctIndex: 0,
+        explanation: "Berbeda dengan tulisan Latin, huruf Hijaiah dalam Al-Qur'an dibaca dan ditulis mulai dari sebelah kanan ke kiri."
+      },
+      {
+        id: 3,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Amati papan tulis di bawah ini! Huruf hijaiah yang melengkung dan tidak memiliki titik ini bernama huruf ....",
+        svg: SVG_ART.boardDal,
+        options: ["Dal (د)", "Zal (ذ)", "Ra (ر)"],
+        correctIndex: 0,
+        explanation: "Huruf Dal (د) tidak bertitik, sedangkan huruf Zal (ذ) memiliki satu titik di atasnya."
+      },
+      {
+        id: 4,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Perhatikan gambar papan tulis berikut! Huruf hijaiah berbentuk mangkuk dalam dengan satu titik di atasnya adalah huruf ....",
+        svg: SVG_ART.boardNun,
+        options: ["Nun (ن)", "Ba (ب)", "Ta (ت)"],
+        correctIndex: 0,
+        explanation: "Huruf Nun (ن) memiliki satu titik di atas, berbeda dengan huruf Ba (ب) yang titiknya satu di bawah."
+      },
+      {
+        id: 5,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Lihatlah huruf hijaiah pada papan tulis berikut! Huruf yang memiliki tiga gigi dan tanpa titik ini adalah ....",
+        svg: SVG_ART.boardSin,
+        options: ["Sin (س)", "Syin (ش)", "Sad (ص)"],
+        correctIndex: 0,
+        explanation: "Huruf Sin (س) bergigi tiga tanpa titik, sedangkan huruf Syin (ش) memiliki tiga titik di atasnya."
+      },
+      {
+        id: 6,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Perhatikan kartu huruf berikut! Huruf Mim (م) yang diberi harakat kasrah di bawah dibaca ....",
+        svg: SVG_ART.cardKasrahMi,
+        options: ["Mi", "Ma", "Mu"],
+        correctIndex: 0,
+        explanation: "Harakat kasrah terletak di bawah huruf dan berbunyi 'i', sehingga huruf Mim berharakat kasrah dibaca 'Mi'."
+      },
+      {
+        id: 7,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Amati kartu huruf di bawah ini! Huruf Ba (ب) yang diberi tanda harakat dammah di atas berbunyi ....",
+        svg: SVG_ART.cardDammahBu,
+        options: ["Bu", "Ba", "Bi"],
+        correctIndex: 0,
+        explanation: "Harakat dammah berbentuk seperti wawu kecil di atas huruf dan berbunyi 'u', sehingga huruf Ba berharakat dammah dibaca 'Bu'."
+      },
+      {
+        id: 8,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Surah Al-Fatihah disebut juga 'Ummul Kitab' yang artinya ....",
+        options: ["Induk Al-Qur'an", "Penutup Al-Qur'an", "Kisah para nabi"],
+        correctIndex: 0,
+        explanation: "Surah Al-Fatihah memiliki nama lain Ummul Kitab yang berarti Induk Al-Qur'an karena merangkum pokok-pokok ajaran Islam."
+      },
+      {
+        id: 9,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Lanjutan ayat Surah Al-Fatihah: 'Maliki yaumid-...' adalah ....",
+        options: ["Din", "Rahim", "Mustaqim"],
+        correctIndex: 0,
+        explanation: "Ayat keempat Surah Al-Fatihah berbunyi 'Maliki yaumid-din' yang artinya Pemilik hari pembalasan."
+      },
+      {
+        id: 10,
+        bab: "Bab 1 • Aku Cinta Al-Qur'an",
+        babClass: "bab-1",
+        question: "Dalam Surah Al-Fatihah ayat ke-6 berbunyi 'Ihdinas-siratal-mustaqim' yang artinya Tunjukilah kami jalan yang ....",
+        options: ["Lurus", "Panjang", "Berliku"],
+        correctIndex: 0,
+        explanation: "'Ihdinas-siratal-mustaqim' artinya Tunjukilah kami jalan yang lurus (jalan kebenaran yang diridai Allah Swt.)."
+      },
+
+      // ==================== BAB 2: MENGENAL RUKUN IMAN (10 SOAL) ====================
+      {
+        id: 11,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Urutan Rukun Iman yang kedua adalah iman kepada ....",
+        options: ["Malaikat-malaikat Allah", "Kitab-kitab Allah", "Hari Kiamat"],
+        correctIndex: 0,
+        explanation: "Rukun Iman ke-1 adalah iman kepada Allah Swt., dan Rukun Iman ke-2 adalah iman kepada malaikat-malaikat Allah."
+      },
+      {
+        id: 12,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Urutan Rukun Iman yang ketiga adalah iman kepada ....",
+        options: ["Kitab-kitab Allah", "Rasul-rasul Allah", "Qada dan Qadar"],
+        correctIndex: 0,
+        explanation: "Rukun Iman ke-3 adalah beriman kepada kitab-kitab suci yang diturunkan Allah Swt., termasuk Al-Qur'an."
+      },
+      {
+        id: 13,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Iman kepada Hari Akhir (Hari Kiamat) merupakan Rukun Iman yang ke-....",
+        options: ["5", "2", "4"],
+        correctIndex: 0,
+        explanation: "Rukun Iman ke-5 adalah percaya akan datangnya Hari Akhir (Hari Kiamat)."
+      },
+      {
+        id: 14,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Rukun Iman yang keenam (terakhir) adalah iman kepada ....",
+        options: ["Qada dan Qadar", "Malaikat Jibril", "Kitab Zabur"],
+        correctIndex: 0,
+        explanation: "Rukun Iman ke-6 adalah iman kepada Qada dan Qadar (ketetapan dan takdir Allah Swt.)."
+      },
+      {
+        id: 15,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Perhatikan gambar berikut! Awan yang menurunkan air hujan ke gunung dan lautan adalah bukti kekuasaan ....",
+        svg: SVG_ART.alamLautHujan,
+        options: ["Allah Swt.", "Manusia", "Burung di langit"],
+        correctIndex: 0,
+        explanation: "Turunnya air hujan yang menyuburkan bumi serta luasnya lautan adalah bukti nyata adanya Allah Swt. Sang Pencipta."
+      },
+      {
+        id: 16,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Perhatikan gambar mata dan tangan berikut! Anggota tubuh kita yang lengkap dan sehat adalah pemberian dari ....",
+        svg: SVG_ART.indraAllah,
+        options: ["Allah Swt.", "Teman sekolah", "Dokter"],
+        correctIndex: 0,
+        explanation: "Mata untuk melihat, telinga untuk mendengar, dan tangan untuk berbuat baik adalah anugerah ciptaan Allah Swt."
+      },
+      {
+        id: 17,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Tugas utama para rasul yang diutus oleh Allah Swt. adalah ....",
+        options: [
+          "Menyampaikan wahyu dan ajaran kebenaran",
+          "Mengumpulkan harta benda",
+          "Membangun gedung tinggi"
+        ],
+        correctIndex: 0,
+        explanation: "Allah mengutus para rasul untuk menyampaikan wahyu dan membimbing umat manusia menuju jalan kebenaran."
+      },
+      {
+        id: 18,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Perhatikan gambar berikut! Fatimah berbagi kue dengan temannya di sekolah. Perilaku tersebut menunjukkan rasa cinta kepada ....",
+        svg: SVG_ART.berbagiTeman,
+        options: ["Allah dan Rasul-Nya", "Mainan sendiri", "Uang jajan"],
+        correctIndex: 0,
+        explanation: "Menyayangi sesama teman dan suka berbagi adalah wujud nyata cinta kepada Allah Swt. dan Nabi Muhammad saw."
+      },
+      {
+        id: 19,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Nabi Muhammad saw. terkenal dengan gelar 'Al-Amin' karena beliau selalu bersikap ....",
+        options: ["Jujur dan dapat dipercaya", "Pemarah", "Sombong"],
+        correctIndex: 0,
+        explanation: "Nabi Muhammad saw. tidak pernah berbohong sehingga diberi gelar Al-Amin (orang yang sangat jujur dan dapat dipercaya)."
+      },
+      {
+        id: 20,
+        bab: "Bab 2 • Mengenal Rukun Iman",
+        babClass: "bab-2",
+        question: "Jika kita menemukan pensil teman yang terjatuh di kelas, sikap anak yang mencintai Rasul adalah ....",
+        options: [
+          "Mengembalikannya kepada pemiliknya",
+          "Menyembunyikannya di tas",
+          "Mematahkannya"
+        ],
+        correctIndex: 0,
+        explanation: "Meneladani kejujuran Nabi Muhammad saw. dilakukan dengan mengembalikan barang yang bukan milik kita."
+      },
+
+      // ==================== BAB 3: BASMALAH DAN HAMDALAH (10 SOAL) ====================
+      {
+        id: 21,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Perhatikan gambar berikut! Sebelum membuka buku dan mulai belajar di kelas, Ahmad membaca ....",
+        svg: SVG_ART.belajarBasmalah,
+        options: ["Basmalah", "Hamdalah", "Takbir"],
+        correctIndex: 0,
+        explanation: "Membaca Basmalah (Bismillahir-rahmanir-rahim) sebelum belajar membuat ilmu yang dipelajari menjadi berkah dan mudah dipahami."
+      },
+      {
+        id: 22,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Kegiatan di bawah ini yang harus diawali dengan membaca Basmalah adalah ....",
+        options: [
+          "Memakai baju dan keluar rumah",
+          "Masuk ke kamar mandi",
+          "Mengganggu adik"
+        ],
+        correctIndex: 0,
+        explanation: "Semua perbuatan baik seperti memakai pakaian, belajar, makan, dan keluar rumah diawali dengan membaca Basmalah."
+      },
+      {
+        id: 23,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Ketika selesai bersin, ucapan yang disunahkan untuk dibaca adalah ....",
+        options: ["Alhamdulillahi rabbil 'alamin", "Innalillahi", "Astaghfirullah"],
+        correctIndex: 0,
+        explanation: "Setelah bersin, umat Islam dianjurkan mengucapkan Hamdalah (Alhamdulillahi rabbil 'alamin) sebagai tanda syukur atas kesehatan."
+      },
+      {
+        id: 24,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Siti berhasil meraih juara lomba mewarnai di sekolah. Ungkapan syukur yang diucapkan Siti adalah ....",
+        options: ["Alhamdulillah", "Bismillah", "Subhanallah"],
+        correctIndex: 0,
+        explanation: "Mendapat keberhasilan atau juara adalah nikmat dari Allah Swt., sehingga kita bersyukur dengan mengucapkan Hamdalah (Alhamdulillah)."
+      },
+      {
+        id: 25,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Saat bangun tidur di pagi hari dalam keadaan sehat, kita bersyukur dengan membaca ....",
+        options: ["Hamdalah", "Basmalah", "Ta'awuz"],
+        correctIndex: 0,
+        explanation: "Bangun tidur dengan tubuh segar adalah nikmat besar dari Allah, sehingga kita mengucap syukur dengan Hamdalah."
+      },
+      {
+        id: 26,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Perhatikan gambar di bawah ini! Sebelum berangkat ke sekolah, sikap santun seorang anak kepada ayah dan ibu adalah ....",
+        svg: SVG_ART.ciumTangan,
+        options: [
+          "Berpamitan dan mencium tangan dengan hormat",
+          "Langsung pergi tanpa pamit",
+          "Berteriak dari luar pagar"
+        ],
+        correctIndex: 0,
+        explanation: "Berpamitan, mengucapkan salam, dan mencium tangan orang tua menunjukkan sikap santun dan hormat."
+      },
+      {
+        id: 27,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Apabila kita tidak sengaja menyenggol teman hingga bukunya terjatuh, kata santun yang harus diucapkan adalah ....",
+        options: ["Maaf ya, saya tidak sengaja", "Salahmu sendiri", "Biarkan saja"],
+        correctIndex: 0,
+        explanation: "Anak yang santun berani meminta maaf dengan lembut apabila melakukan kesalahan kepada siapa pun."
+      },
+      {
+        id: 28,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Saat berbicara dengan ibu guru di kelas, suara kita sebaiknya ....",
+        options: ["Lembut dan sopan", "Keras sambil berteriak", "Sambil membelakangi guru"],
+        correctIndex: 0,
+        explanation: "Berbicara dengan nada suara lembut, wajah ramah, dan bahasa yang sopan adalah ciri anak santun."
+      },
+      {
+        id: 29,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Perhatikan gambar piring berikut! Menghabiskan makanan yang sudah diambil tanpa menyisakannya adalah cara mensyukuri nikmat ....",
+        svg: SVG_ART.piringBersih,
+        options: ["Makanan dan rezeki", "Pakaian baru", "Mainan"],
+        correctIndex: 0,
+        explanation: "Mengambil makanan secukupnya dan menghabiskannya adalah bentuk syukur atas nikmat rezeki agar tidak mubazir."
+      },
+      {
+        id: 30,
+        bab: "Bab 3 • Basmalah dan Hamdalah",
+        babClass: "bab-3",
+        question: "Cara mensyukuri nikmat telinga yang diberikan oleh Allah Swt. adalah dengan menggunakannya untuk ....",
+        options: [
+          "Mendengarkan nasihat orang tua dan bacaan Al-Qur'an",
+          "Mendengarkan perkataan yang buruk",
+          "Mengabaikan panggilan ibu"
+        ],
+        correctIndex: 0,
+        explanation: "Nikmat pendengaran disyukuri dengan mendengarkan hal-hal yang baik seperti ayat Al-Qur'an, nasihat guru, dan panggilan orang tua."
+      },
+
+      // ==================== BAB 4: MENGENAL RUKUN ISLAM (10 SOAL) ====================
+      {
+        id: 31,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Perhatikan gambar dua pilar berikut! Mengucapkan dua kalimat syahadat adalah Rukun Islam yang ke-....",
+        svg: SVG_ART.duaSyahadat,
+        options: ["1", "2", "3"],
+        correctIndex: 0,
+        explanation: "Rukun Islam yang pertama (ke-1) adalah mengucapkan dua kalimat syahadat."
+      },
+      {
+        id: 32,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Syahadat yang berisi kesaksian bahwa tidak ada Tuhan selain Allah disebut syahadat ....",
+        options: ["Tauhid", "Rasul", "Iman"],
+        correctIndex: 0,
+        explanation: "Syahadat Tauhid berbunyi 'Asyhadu alla ilaha illallah' yang menegaskan keesaan Allah Swt."
+      },
+      {
+        id: 33,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Syahadat yang berisi kesaksian bahwa Nabi Muhammad saw. adalah utusan Allah disebut syahadat ....",
+        options: ["Rasul", "Tauhid", "Islam"],
+        correctIndex: 0,
+        explanation: "Syahadat Rasul berbunyi 'Wa asyhadu anna Muhammadar-rasulullah' yang artinya Dan aku bersaksi bahwa Nabi Muhammad adalah utusan Allah."
+      },
+      {
+        id: 34,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Perhatikan gambar 5 waktu berikut! Dalam sehari semalam, umat Islam wajib melaksanakan salat sebanyak .... waktu.",
+        svg: SVG_ART.limaWaktuSalat,
+        options: ["5", "3", "7"],
+        correctIndex: 0,
+        explanation: "Salat wajib lima waktu dalam sehari semalam adalah Subuh, Zuhur, Asar, Magrib, dan Isya."
+      },
+      {
+        id: 35,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Salat wajib yang dikerjakan pada waktu pagi hari sebelum matahari terbit adalah salat ....",
+        options: ["Subuh", "Zuhur", "Asar"],
+        correctIndex: 0,
+        explanation: "Salat Subuh berjumlah 2 rakaat dan dikerjakan pada pagi hari menjelang terbit fajar."
+      },
+      {
+        id: 36,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Perhatikan gambar karung beras zakat berikut! Zakat fitrah diberikan untuk membantu ....",
+        svg: SVG_ART.zakatFitrah,
+        options: ["Fakir miskin yang membutuhkan", "Orang yang sudah kaya", "Pedagang besar"],
+        correctIndex: 0,
+        explanation: "Membayar zakat adalah Rukun Islam ke-3 yang bertujuan membersihkan harta serta membantu fakir miskin."
+      },
+      {
+        id: 37,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Perhatikan gambar bulan sabit dan bintang berikut! Berpuasa pada bulan suci Ramadan adalah Rukun Islam yang ke-....",
+        svg: SVG_ART.bulanRamadan,
+        options: ["4", "2", "5"],
+        correctIndex: 0,
+        explanation: "Urutan Rukun Islam ke-4 adalah melaksanakan ibadah puasa pada bulan Ramadan."
+      },
+      {
+        id: 38,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Saat menjalankan ibadah puasa Ramadan, umat Islam menahan diri dari makan dan minum mulai dari terbit fajar hingga ....",
+        options: ["Terbenam matahari (Magrib)", "Tengah hari (Zuhur)", "Pukul sepuluh pagi"],
+        correctIndex: 0,
+        explanation: "Puasa Ramadan dilakukan sejak terbit fajar (waktu Subuh) sampai terbenamnya matahari (waktu Magrib)."
+      },
+      {
+        id: 39,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Ibadah haji ke Baitullah (Ka'bah) diwajibkan bagi umat Islam yang ....",
+        options: ["Mampu (sehat dan punya biaya)", "Masih bayi", "Belum balig"],
+        correctIndex: 0,
+        explanation: "Rukun Islam ke-5 adalah menunaikan ibadah haji bagi umat Islam yang mampu secara fisik, kesehatan, dan biaya."
+      },
+      {
+        id: 40,
+        bab: "Bab 4 • Mengenal Rukun Islam",
+        babClass: "bab-4",
+        question: "Ciri-ciri anak muslim yang taat mengamalkan Rukun Islam adalah ....",
+        options: [
+          "Rajin salat, berkata jujur, dan patuh kepada orang tua",
+          "Suka meninggalkan salat",
+          "Suka membantah nasihat ibu"
+        ],
+        correctIndex: 0,
+        explanation: "Anak muslim yang baik selalu menjaga salatnya, jujur dalam ucapan, serta berbakti kepada kedua orang tua."
+      },
+
+      // ==================== BAB 10: NABI ADAM A.S. MANUSIA PERTAMA (10 SOAL) ====================
+      {
+        id: 41,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Perhatikan gambar bola bumi berikut! Allah Swt. menciptakan Nabi Adam a.s. untuk menjadi .... di muka bumi.",
+        svg: SVG_ART.bumiKhalifah,
+        options: ["Khalifah (pemimpin yang memakmurkan bumi)", "Penghuni lautan", "Penjaga bulan"],
+        correctIndex: 0,
+        explanation: "Allah Swt. berfirman kepada para malaikat bahwa Dia hendak menciptakan manusia (Nabi Adam a.s.) sebagai khalifah di muka bumi."
+      },
+      {
+        id: 42,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Allah Swt. memberikan kelebihan ilmu kepada Nabi Adam a.s. berupa pengetahuan tentang ....",
+        options: [
+          "Nama-nama benda di alam semesta",
+          "Cara membuat pesawat terbang",
+          "Cara mengubah batu menjadi emas"
+        ],
+        correctIndex: 0,
+        explanation: "Allah mengajarkan kepada Nabi Adam a.s. nama-nama seluruh benda sehingga para malaikat mengakui kemuliaan ilmu Nabi Adam."
+      },
+      {
+        id: 43,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Perhatikan gambar di bawah ini! Semua malaikat bersujud memberi hormat kepada Nabi Adam a.s. kecuali ....",
+        svg: SVG_ART.sujudHormat,
+        options: ["Iblis", "Malaikat Mikail", "Malaikat Israfil"],
+        correctIndex: 0,
+        explanation: "Seluruh malaikat patuh bersujud menghormati Nabi Adam a.s., tetapi Iblis menolak karena kesombongannya."
+      },
+      {
+        id: 44,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Iblis merasa dirinya lebih hebat dari Nabi Adam a.s. karena Iblis diciptakan dari ....",
+        options: ["Api yang panas", "Tanah liat", "Air hujan"],
+        correctIndex: 0,
+        explanation: "Iblis menyombongkan diri dengan berkata bahwa ia diciptakan dari api, sedangkan Nabi Adam diciptakan dari tanah."
+      },
+      {
+        id: 45,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Ketika tinggal di dalam surga yang sangat indah, Nabi Adam a.s. ditemani oleh istrinya yang bernama ....",
+        options: ["Ibu Hawa", "Ibu Aminah", "Ibu Khadijah"],
+        correctIndex: 0,
+        explanation: "Allah Swt. menciptakan Ibu Hawa sebagai pendamping hidup Nabi Adam a.s. selama tinggal di surga."
+      },
+      {
+        id: 46,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Iblis membujuk Nabi Adam a.s. dan Hawa memakan buah khuldi dengan berbohong bahwa buah itu dapat membuat mereka ....",
+        options: [
+          "Kekal abadi di surga seperti malaikat",
+          "Menjadi cepat mengantuk",
+          "Bisa terbang ke awan"
+        ],
+        correctIndex: 0,
+        explanation: "Iblis menipu Nabi Adam dan Hawa dengan mengatakan bahwa buah khuldi adalah buah keabadian."
+      },
+      {
+        id: 47,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Ketika diturunkan dari surga ke bumi, Nabi Adam a.s. dan Hawa awalnya diturunkan di tempat yang ....",
+        options: ["Terpisah jauh satu sama lain", "Sama persis di satu rumah", "Di dasar lautan"],
+        correctIndex: 0,
+        explanation: "Nabi Adam a.s. dan Hawa diturunkan ke bumi secara terpisah sehingga keduanya saling mencari sambil terus bertobat."
+      },
+      {
+        id: 48,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Perhatikan gambar bukit dan tugu putih berikut! Setelah bertahun-tahun mencari, Nabi Adam a.s. dan Hawa akhirnya dipertemukan kembali oleh Allah di ....",
+        svg: SVG_ART.jabalRahmah,
+        options: ["Bukit Jabal Rahmah", "Gunung Semeru", "Gua Hira"],
+        correctIndex: 0,
+        explanation: "Allah Swt. mempertemukan kembali Nabi Adam a.s. dan Hawa di Bukit Jabal Rahmah yang terletak di Padang Arafah."
+      },
+      {
+        id: 49,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Perhatikan gambar tangan berdoa berikut! Doa tobat Nabi Adam a.s. 'Rabbana zalamna anfusana...' berisi permohonan ....",
+        svg: SVG_ART.doaTobat,
+        options: [
+          "Ampunan dan rahmat dari Allah Swt.",
+          "Kekayaan harta benda",
+          "Istana yang megah"
+        ],
+        correctIndex: 0,
+        explanation: "Doa 'Rabbana zalamna anfusana...' artinya: Ya Tuhan kami, kami telah menzalimi diri kami sendiri, jika Engkau tidak mengampuni kami niscaya kami termasuk orang yang rugi."
+      },
+      {
+        id: 50,
+        bab: "Bab 10 • Nabi Adam a.s. Manusia Pertama",
+        babClass: "bab-10",
+        question: "Dari kisah Nabi Adam a.s. dan Iblis, sifat buruk Iblis yang wajib kita jauhi adalah ....",
+        options: [
+          "Sombong dan tidak mau mengakui kesalahan",
+          "Rajin berdoa dan memohon ampun",
+          "Suka menolong teman"
+        ],
+        correctIndex: 0,
+        explanation: "Sifat sombong membuat Iblis celaka dan diusir dari surga. Kita harus meneladani Nabi Adam a.s. yang rendah hati dan segera bertobat."
+      }
+    ];
+
+    /* ==========================================================================
+       3. STATE & LOGIKA PENGACAKAN FISHER-YATES, PENILAIAN, FILTER & MODAL
+       ========================================================================== */
+    let activeQuestions = [];
+    let selectedAnswers = {}; // { questionIndex: optionIndex }
+    let quizFinished = false;
+    let currentFilter = 'all';
+
+    // Pengacakan adil Fisher-Yates
+    function fisherYatesShuffle(list) {
+      const copy = [...list];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Mengacak urutan 50 soal & urutan opsi A, B, C setiap kali mulai/ulang
+    function buildRandomizedQuiz() {
+      const shuffledQuestions = fisherYatesShuffle(QUESTION_BANK_B);
+      activeQuestions = shuffledQuestions.map((item) => {
+        const mappedOpts = item.options.map((label, index) => ({
+          label,
+          isRight: index === item.correctIndex
+        }));
+        const shuffledOpts = fisherYatesShuffle(mappedOpts);
+        return {
+          ...item,
+          options: shuffledOpts.map((o) => o.label),
+          correctIndex: shuffledOpts.findIndex((o) => o.isRight)
+        };
+      });
+      selectedAnswers = {};
+      quizFinished = false;
+      currentFilter = 'all';
+    }
+
+    // Render seluruh soal dan panel navigasi sticky
+    function renderAll() {
+      const questionsListEl = document.getElementById('questions-list');
+      const numberGridEl = document.getElementById('number-grid');
+      questionsListEl.innerHTML = '';
+      numberGridEl.innerHTML = '';
+
+      const letters = ['A', 'B', 'C'];
+
+      activeQuestions.forEach((q, idx) => {
+        const displayNum = idx + 1;
+
+        // 1. Tombol nomor pada panel navigasi sticky
+        const numBtn = document.createElement('button');
+        numBtn.type = 'button';
+        numBtn.id = `nav-num-${idx}`;
+        numBtn.className = 'num-btn';
+        numBtn.textContent = displayNum;
+        numBtn.title = `Ke Soal Nomor ${displayNum}`;
+        numBtn.onclick = () => jumpToQuestion(idx);
+        numberGridEl.appendChild(numBtn);
+
+        // 2. Kartu soal
+        const card = document.createElement('article');
+        card.id = `q-card-${idx}`;
+        card.className = 'question-card';
+
+        const illustrationHtml = q.svg
+          ? `<div class="svg-frame">${q.svg}</div>`
+          : '';
+
+        const optionsHtml = q.options
+          .map(
+            (optText, optIdx) => `
+            <button type="button" id="opt-btn-${idx}-${optIdx}" class="opt-button" onclick="chooseAnswer(${idx}, ${optIdx})">
+              <span class="opt-letter">${letters[optIdx]}</span>
+              <span class="opt-text">${optText}</span>
+              <span id="opt-mark-${idx}-${optIdx}" class="opt-mark"></span>
+            </button>
+          `
+          )
+          .join('');
+
+        card.innerHTML = `
+          <div class="q-header">
+            <div class="q-meta-left">
+              <span class="q-number-badge">${displayNum}</span>
+              <span class="bab-tag ${q.babClass}">${q.bab}</span>
+            </div>
+            <span id="q-status-${idx}" class="q-status-label">Belum dijawab</span>
+          </div>
+
+          <h3 class="q-text">${q.question}</h3>
+
+          ${illustrationHtml}
+
+          <div class="options-list">
+            ${optionsHtml}
+          </div>
+
+          <div id="exp-box-${idx}" class="explanation-box">
+            <span id="exp-icon-${idx}" class="exp-icon">💡</span>
+            <div>
+              <div id="exp-head-${idx}" class="exp-heading"></div>
+              <p class="exp-body"><strong>Pembahasan:</strong> ${q.explanation}</p>
+            </div>
+          </div>
+        `;
+
+        questionsListEl.appendChild(card);
+      });
+
+      syncSidebarCounters();
+    }
+
+    // Memilih jawaban opsi A, B, atau C
+    function chooseAnswer(qIdx, optIdx) {
+      if (quizFinished) return;
+
+      selectedAnswers[qIdx] = optIdx;
+
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById(`opt-btn-${qIdx}-${i}`);
+        if (i === optIdx) {
+          btn.classList.add('selected');
+        } else {
+          btn.classList.remove('selected');
+        }
+      }
+
+      const statusEl = document.getElementById(`q-status-${qIdx}`);
+      statusEl.textContent = '✓ Sudah dijawab';
+      statusEl.className = 'q-status-label done';
+
+      const navBtn = document.getElementById(`nav-num-${qIdx}`);
+      navBtn.classList.add('answered');
+
+      syncSidebarCounters();
+    }
+
+    // Perbarui penghitung pada panel sticky
+    function syncSidebarCounters() {
+      const total = activeQuestions.length;
+      const answeredCount = Object.keys(selectedAnswers).length;
+      const unansweredCount = total - answeredCount;
+
+      document.getElementById('panel-progress').textContent = `${answeredCount} / ${total} Dijawab`;
+      document.getElementById('stat-answered').textContent = answeredCount;
+      document.getElementById('stat-unanswered').textContent = unansweredCount;
+    }
+
+    // Scroll mulus ke soal nomor tertentu
+    function jumpToQuestion(qIdx) {
+      // Jika sedang dalam mode filter 'wrong' dan soal yang diklik ternyata benar, kembalikan filter ke 'all' dulu
+      if (quizFinished && currentFilter === 'wrong') {
+        const isCorrect = selectedAnswers[qIdx] === activeQuestions[qIdx].correctIndex;
+        if (isCorrect) {
+          filterQuestions('all');
+        }
+      }
+
+      const card = document.getElementById(`q-card-${qIdx}`);
+      if (card) {
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        card.classList.add('highlight-pulse');
+        setTimeout(() => card.classList.remove('highlight-pulse'), 1100);
+      }
+    }
+
+    // Validasi sebelum menyelesaikan kuis
+    function validateAndFinish() {
+      const unansweredNumbers = [];
+      activeQuestions.forEach((_, idx) => {
+        if (selectedAnswers[idx] === undefined) {
+          unansweredNumbers.push(idx + 1);
+        }
+      });
+
+      const boxEl = document.getElementById('modal-unanswered-box');
+
+      if (unansweredNumbers.length > 0) {
+        boxEl.textContent = `Nomor soal yang belum diisi: ${unansweredNumbers.join(', ')}`;
+        boxEl.classList.remove('hidden');
+        openModal(
+          '🧐',
+          'Masih Ada Soal yang Kosong!',
+          `Kamu baru menjawab ${50 - unansweredNumbers.length} dari 50 soal. Mau dilengkapi dulu atau langsung lihat nilainya sekarang?`,
+          'Lengkapi Dulu',
+          'Kumpulkan Sekarang',
+          () => {
+            closeModal();
+            // Otomatis arahkan ke soal pertama yang belum dijawab jika klik Lengkapi Dulu
+          },
+          () => {
+            closeModal();
+            finishAndGradeQuiz();
+          }
+        );
+        // Jika pengguna memilih "Lengkapi Dulu", gulir ke soal kosong pertama
+        document.getElementById('modal-btn-cancel').onclick = () => {
+          closeModal();
+          jumpToQuestion(unansweredNumbers[0] - 1);
+        };
+      } else {
+        boxEl.classList.add('hidden');
+        openModal(
+          '🎉',
+          'Kumpulkan Semua Jawaban?',
+          'MasyaAllah! Semua 50 soal sudah kamu jawab dengan lengkap. Yuk, lihat nilai dan pembahasannya sekarang!',
+          'Periksa Lagi',
+          'Ya, Lihat Nilai!',
+          () => closeModal(),
+          () => {
+            closeModal();
+            finishAndGradeQuiz();
+          }
+        );
+      }
+    }
+
+    // Proses penilaian, tampilan skor, dan pembukaan pembahasan semua soal
+    function finishAndGradeQuiz() {
+      quizFinished = true;
+      let correctCount = 0;
+      let wrongCount = 0;
+      const letters = ['A', 'B', 'C'];
+
+      activeQuestions.forEach((q, idx) => {
+        const userOpt = selectedAnswers[idx];
+        const isRight = userOpt === q.correctIndex;
+
+        if (isRight) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+
+        // Kunci opsi & beri tanda hijau/merah
+        for (let i = 0; i < 3; i++) {
+          const btn = document.getElementById(`opt-btn-${idx}-${i}`);
+          const mark = document.getElementById(`opt-mark-${idx}-${i}`);
+          btn.disabled = true;
+          btn.classList.remove('selected');
+
+          if (i === q.correctIndex) {
+            btn.classList.add('ans-correct');
+            mark.textContent = '✅';
+          } else if (i === userOpt && !isRight) {
+            btn.classList.add('ans-wrong');
+            mark.textContent = '❌';
+          } else {
+            btn.classList.add('ans-dim');
+          }
+        }
+
+        // Status kartu soal
+        const card = document.getElementById(`q-card-${idx}`);
+        const statusEl = document.getElementById(`q-status-${idx}`);
+        const navBtn = document.getElementById(`nav-num-${idx}`);
+        navBtn.classList.remove('answered');
+
+        if (isRight) {
+          card.classList.add('card-correct');
+          statusEl.textContent = '✅ Benar (+2 Poin)';
+          statusEl.className = 'q-status-label res-ok';
+          navBtn.classList.add('correct');
+        } else {
+          card.classList.add('card-wrong');
+          statusEl.textContent = userOpt === undefined ? '⚠️ Tidak Dijawab' : '❌ Kurang Tepat';
+          statusEl.className = 'q-status-label res-no';
+          navBtn.classList.add('wrong');
+        }
+
+        // Tampilkan pembahasan
+        const expBox = document.getElementById(`exp-box-${idx}`);
+        const expIcon = document.getElementById(`exp-icon-${idx}`);
+        const expHead = document.getElementById(`exp-head-${idx}`);
+
+        if (isRight) {
+          expBox.className = 'explanation-box show exp-ok';
+          expIcon.textContent = '🌟';
+          expHead.textContent = `Hebat! Jawabanmu (${letters[q.correctIndex]}) Benar.`;
+        } else {
+          expBox.className = 'explanation-box show exp-no';
+          expIcon.textContent = '📖';
+          const infoUser =
+            userOpt !== undefined
+              ? `Jawabanmu (${letters[userOpt]}) belum tepat.`
+              : 'Soal ini belum sempat kamu jawab.';
+          expHead.textContent = `${infoUser} Kunci jawaban yang benar adalah ${letters[q.correctIndex]}.`;
+        }
+      });
+
+      // Hitung nilai akhir (skala 0 - 100)
+      const finalScore = Math.round((correctCount / activeQuestions.length) * 100);
+
+      let stars = '⭐⭐⭐⭐⭐';
+      let predikat = 'Predikat: Mumtaz (Sempurna!)';
+      let title = 'MasyaAllah, Nilai Sempurna 100!';
+      let desc = 'Luar biasa! Kamu menguasai seluruh materi PAI Kelas 1 Semester 1 dengan sangat baik.';
+
+      if (finalScore < 100 && finalScore >= 86) {
+        stars = '⭐⭐⭐⭐⭐';
+        predikat = 'Predikat: Hebat Sekali!';
+        title = 'Alhamdulillah, Hasilmu Sangat Bagus!';
+        desc = 'Hampir sempurna! Yuk, tekan tombol "Soal Salah Saja" pada panel samping untuk melihat pembahasan soal yang masih keliru.';
+      } else if (finalScore >= 70) {
+        stars = '⭐⭐⭐⭐';
+        predikat = 'Predikat: Bagus!';
+        title = 'Bagus Sekali! Terus Pertahankan Ya!';
+        desc = 'Kamu sudah menjawab sebagian besar soal dengan tepat. Mari baca pembahasan pada nomor merah agar semakin paham!';
+      } else if (finalScore >= 50) {
+        stars = '⭐⭐⭐';
+        predikat = 'Predikat: Cukup Baik';
+        title = 'Ayo Semangat Belajar Lagi!';
+        desc = 'Jangan berkecil hati ya, anak hebat! Yuk, baca pembahasannya bersama ayah, ibu, atau guru lalu ulangi kuisnya.';
+      } else {
+        stars = '⭐⭐';
+        predikat = 'Predikat: Ayo Semangat Belajar Lagi!';
+        title = 'Terus Berlatih Ya, Kamu Pasti Bisa!';
+        desc = 'Belajar adalah petualangan seru. Baca pembahasan di bawah setiap soal, lalu klik "Ulangi Kuis (Acak Soal)" untuk berlatih lagi!';
+      }
+
+      document.getElementById('res-stars').textContent = stars;
+      document.getElementById('res-predikat').textContent = predikat;
+      document.getElementById('res-title').textContent = title;
+      document.getElementById('res-desc').textContent = desc;
+      document.getElementById('res-correct').textContent = correctCount;
+      document.getElementById('res-wrong').textContent = wrongCount;
+      document.getElementById('res-score').textContent = finalScore;
+
+      // Perbarui panel navigasi sticky ke mode hasil
+      document.getElementById('legend-quiz').classList.add('hidden');
+      document.getElementById('legend-result').classList.remove('hidden');
+      document.getElementById('stat-correct').textContent = correctCount;
+      document.getElementById('stat-wrong').textContent = wrongCount;
+
+      document.getElementById('filter-bar').classList.add('show');
+      document.getElementById('filter-wrong-count').textContent = wrongCount;
+
+      document.getElementById('btn-finish').classList.add('hidden');
+      document.getElementById('btn-restart-side').classList.remove('hidden');
+
+      const resultCard = document.getElementById('result-card');
+      resultCard.classList.add('show');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Filter cepat melihat semua soal atau soal yang salah saja setelah selesai
+    function filterQuestions(mode) {
+      currentFilter = mode;
+      const btnAll = document.getElementById('btn-filter-all');
+      const btnWrong = document.getElementById('btn-filter-wrong');
+
+      if (mode === 'all') {
+        btnAll.className = 'filter-btn active';
+        btnWrong.className = 'filter-btn';
+      } else {
+        btnAll.className = 'filter-btn';
+        btnWrong.className = 'filter-btn active-wrong';
+      }
+
+      activeQuestions.forEach((q, idx) => {
+        const card = document.getElementById(`q-card-${idx}`);
+        const isRight = selectedAnswers[idx] === q.correctIndex;
+        if (mode === 'wrong' && isRight) {
+          card.classList.add('hidden');
+        } else {
+          card.classList.remove('hidden');
+        }
+      });
+    }
+
+    // Konfirmasi acak ulang saat kuis masih berlangsung
+    function confirmShuffleRestart() {
+      if (!quizFinished && Object.keys(selectedAnswers).length > 0) {
+        document.getElementById('modal-unanswered-box').classList.add('hidden');
+        openModal(
+          '🔀',
+          'Acak Soal Baru?',
+          'Jawabanmu saat ini akan dihapus dan seluruh 50 soal akan diacak kembali urutannya. Apakah kamu yakin?',
+          'Batal',
+          'Ya, Acak Soal',
+          () => closeModal(),
+          () => {
+            closeModal();
+            restartQuizImmediately();
+          }
+        );
+      } else {
+        restartQuizImmediately();
+      }
+    }
+
+    // Mengulang kuis dari awal dengan urutan acak baru
+    function restartQuizImmediately() {
+      document.getElementById('result-card').classList.remove('show');
+      document.getElementById('legend-quiz').classList.remove('hidden');
+      document.getElementById('legend-result').classList.add('hidden');
+      document.getElementById('filter-bar').classList.remove('show');
+      document.getElementById('btn-filter-all').className = 'filter-btn active';
+      document.getElementById('btn-filter-wrong').className = 'filter-btn';
+      document.getElementById('btn-finish').classList.remove('hidden');
+      document.getElementById('btn-restart-side').classList.add('hidden');
+
+      buildRandomizedQuiz();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Kontrol Modal Kustom
+    function openModal(emoji, title, text, cancelLabel, okLabel, onCancel, onOk) {
+      document.getElementById('modal-emoji').textContent = emoji;
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-text').textContent = text;
+      const btnCancel = document.getElementById('modal-btn-cancel');
+      const btnOk = document.getElementById('modal-btn-ok');
+      btnCancel.textContent = cancelLabel;
+      btnOk.textContent = okLabel;
+      btnCancel.onclick = onCancel;
+      btnOk.onclick = onOk;
+      document.getElementById('kid-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('kid-modal').classList.remove('open');
+    }
+
+    // Unduh file HTML mandiri agar dapat dibuka secara offline kapan saja
+    function downloadStandaloneHtml() {
+      const fullSource = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([fullSource], { type: 'text/html;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = 'Kuis_PAI_Kelas1_SD_Paket_B.html';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(link.href);
+    }
+
+    // Jalankan kuis saat halaman siap
+    window.addEventListener('DOMContentLoaded', () => {
+      buildRandomizedQuiz();
+      renderAll();
+    });
+  </script>
+</body>
+</html>

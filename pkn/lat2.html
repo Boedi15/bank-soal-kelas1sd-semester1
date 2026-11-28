@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Seru Pendidikan Pancasila - Kelas 1 SD (Bergambar)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-sky: #e0f2fe;
+      --bg-card: #ffffff;
+      --primary: #ef4444;
+      --primary-dark: #dc2626;
+      --secondary: #3b82f6;
+      --accent: #f59e0b;
+      --success: #22c55e;
+      --success-bg: #dcfce7;
+      --danger: #ef4444;
+      --danger-bg: #fee2e2;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 50%, #dcfce7 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding-bottom: 50px;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(90deg, #ef4444 0%, #f97316 100%);
+      color: white;
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.25);
+      border-bottom: 5px solid #fde047;
+    }
+
+    header h1 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      letter-spacing: 0.5px;
+      text-shadow: 1px 2px 0 rgba(0,0,0,0.15);
+    }
+
+    header p {
+      font-size: 1rem;
+      margin-top: 4px;
+      opacity: 0.95;
+      font-weight: 700;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 24px auto;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 1fr 330px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 900px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-panel {
+        position: sticky;
+        top: 10px;
+        z-index: 100;
+        order: -1;
+      }
+    }
+
+    /* Sticky Panel Samping */
+    .sidebar-panel {
+      position: sticky;
+      top: 20px;
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      border: 3px solid #93c5fd;
+    }
+
+    .panel-title {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: #1d4ed8;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+      border: 1.5px solid #94a3b8;
+    }
+
+    .dot.unanswered { background: #ffffff; }
+    .dot.answered { background: #3b82f6; border-color: #2563eb; }
+    .dot.correct { background: #22c55e; border-color: #16a34a; }
+    .dot.wrong { background: #ef4444; border-color: #dc2626; }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      max-height: 290px;
+      overflow-y: auto;
+      padding-right: 2px;
+    }
+
+    @media (max-width: 900px) {
+      .nav-grid {
+        grid-template-columns: repeat(10, 1fr);
+        max-height: 135px;
+      }
+    }
+
+    .nav-btn {
+      aspect-ratio: 1;
+      border: 2px solid #cbd5e1;
+      background: #ffffff;
+      color: var(--text-main);
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.85rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .nav-btn:hover {
+      transform: scale(1.1);
+      border-color: #3b82f6;
+    }
+
+    .nav-btn.answered {
+      background: #3b82f6;
+      color: white;
+      border-color: #1d4ed8;
+    }
+
+    .nav-btn.correct {
+      background: #22c55e;
+      color: white;
+      border-color: #15803d;
+    }
+
+    .nav-btn.wrong {
+      background: #ef4444;
+      color: white;
+      border-color: #b91c1c;
+    }
+
+    .panel-actions {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 0 rgba(0,0,0,0.15);
+    }
+
+    .btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 rgba(0,0,0,0.15);
+    }
+
+    .btn-submit {
+      background: #22c55e;
+      color: white;
+    }
+
+    .btn-submit:hover {
+      background: #16a34a;
+    }
+
+    .btn-reset {
+      background: #f59e0b;
+      color: white;
+    }
+
+    .btn-reset:hover {
+      background: #d97706;
+    }
+
+    /* Score Banner */
+    #score-banner {
+      display: none;
+      background: linear-gradient(135deg, #fef08a 0%, #fde047 100%);
+      border: 4px solid #eab308;
+      border-radius: 24px;
+      padding: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      animation: popIn 0.4s ease;
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.9); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    #score-banner h2 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.8rem;
+      color: #854d0e;
+    }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      background: white;
+      border: 6px solid #22c55e;
+      border-radius: 50%;
+      margin: 14px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .score-circle span.num {
+      font-size: 2.5rem;
+      color: #16a34a;
+      line-height: 1;
+    }
+
+    .score-circle span.lbl {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    .score-details {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #713f12;
+      margin-bottom: 12px;
+    }
+
+    /* Question Cards */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .question-card {
+      background: var(--bg-card);
+      border-radius: 24px;
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      border: 3px solid #e2e8f0;
+      scroll-margin-top: 24px;
+      transition: border-color 0.3s;
+    }
+
+    @media (max-width: 900px) {
+      .question-card {
+        scroll-margin-top: 250px;
+      }
+    }
+
+    .question-card.card-correct {
+      border-color: #22c55e;
+      background: #f0fdf4;
+    }
+
+    .question-card.card-wrong {
+      border-color: #ef4444;
+      background: #fef2f2;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .q-number {
+      background: #3b82f6;
+      color: white;
+      font-family: 'Fredoka', sans-serif;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 1rem;
+    }
+
+    .q-topic {
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    /* Ilustrasi Gambar SVG Realistis/Mendekati Aslinya */
+    .q-illustration {
+      background: #f8fafc;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 20px;
+      padding: 12px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      max-width: 340px;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.04);
+    }
+
+    .q-illustration svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      border-radius: 12px;
+    }
+
+    .q-caption {
+      margin-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #475569;
+      background: #e2e8f0;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1.2rem;
+      font-weight: 800;
+      line-height: 1.5;
+      margin-bottom: 16px;
+      color: #0f172a;
+    }
+
+    .options-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-label {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border: 2.5px solid #cbd5e1;
+      border-radius: 16px;
+      cursor: pointer;
+      font-size: 1.08rem;
+      font-weight: 700;
+      background: #ffffff;
+      transition: all 0.15s;
+    }
+
+    .option-label:hover {
+      border-color: #3b82f6;
+      background: #eff6ff;
+    }
+
+    .option-label input[type="radio"] {
+      display: none;
+    }
+
+    .option-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #334155;
+      font-family: 'Fredoka', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 1rem;
+    }
+
+    .option-label.selected {
+      border-color: #3b82f6;
+      background: #dbeafe;
+    }
+
+    .option-label.selected .option-badge {
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* Post-submit Option States */
+    .option-label.opt-correct {
+      border-color: #16a34a !important;
+      background: #dcfce7 !important;
+      color: #14532d;
+    }
+
+    .option-label.opt-correct .option-badge {
+      background: #16a34a !important;
+      color: white !important;
+    }
+
+    .option-label.opt-wrong {
+      border-color: #dc2626 !important;
+      background: #fee2e2 !important;
+      color: #7f1d1d;
+    }
+
+    .option-label.opt-wrong .option-badge {
+      background: #dc2626 !important;
+      color: white !important;
+    }
+
+    .explanation-box {
+      display: none;
+      margin-top: 16px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: #fffbeb;
+      border: 2px solid #fcd34d;
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #78350f;
+    }
+
+    .explanation-box strong {
+      color: #b45309;
+      display: block;
+      margin-bottom: 4px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.05rem;
+    }
+
+    /* Modal Konfirmasi */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: white;
+      border-radius: 24px;
+      padding: 24px;
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+      border: 4px solid #3b82f6;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+    }
+
+    .modal-box h3 {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+      color: #1e3a8a;
+    }
+
+    .modal-box p {
+      font-size: 1rem;
+      margin-bottom: 20px;
+      color: #475569;
+    }
+
+    .modal-btns {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🇮🇩 Kuis Seru Pendidikan Pancasila 🇮🇩</h1>
+    <p>Kelas 1 SD • Semester 1 • Kurikulum Merdeka Terbaru</p>
+  </header>
+
+  <div class="container">
+    <!-- Kolom Soal -->
+    <main>
+      <div id="score-banner">
+        <h2 id="score-greeting">Hebat Sekali! 🎉</h2>
+        <div class="score-circle">
+          <span class="num" id="final-score">100</span>
+          <span class="lbl">NILAI KAMU</span>
+        </div>
+        <div class="score-details" id="score-summary">Benar: 50 | Salah: 0 dari 50 Soal</div>
+        <p style="font-size: 0.95rem; color: #854d0e; margin-bottom: 14px;">Yuk, baca pembahasan di bawah setiap soal agar makin pintar!</p>
+        <button class="btn btn-reset" style="margin: 0 auto;" onclick="resetQuiz()">🔄 Main & Acak Soal Lagi</button>
+      </div>
+
+      <div class="questions-list" id="questions-container"></div>
+    </main>
+
+    <!-- Panel Navigasi Soal (Sticky / Tidak Bergeser Saat Scroll) -->
+    <aside class="sidebar-panel">
+      <div class="panel-title">
+        <span>📋 Peta Soal</span>
+        <span id="answered-count" style="font-size: 0.95rem; background: #dbeafe; color: #1d4ed8; padding: 3px 10px; border-radius: 12px;">0 / 50</span>
+      </div>
+
+      <div class="progress-stats">
+        <span>✅ Sudah: <b id="stat-done" style="color:#2563eb;">0</b></span>
+        <span>⬜ Belum: <b id="stat-left" style="color:#64748b;">50</b></span>
+      </div>
+
+      <div class="legend" id="legend-box">
+        <div class="legend-item"><span class="dot unanswered"></span> Belum</div>
+        <div class="legend-item"><span class="dot answered"></span> Sudah</div>
+        <div class="legend-item post-legend" style="display:none;"><span class="dot correct"></span> Benar</div>
+        <div class="legend-item post-legend" style="display:none;"><span class="dot wrong"></span> Salah</div>
+      </div>
+
+      <div class="nav-grid" id="nav-grid"></div>
+
+      <div class="panel-actions">
+        <button class="btn btn-submit" id="btn-finish" onclick="confirmFinish()">🏁 Selesai & Lihat Nilai</button>
+        <button class="btn btn-reset" onclick="resetQuiz()">🔀 Acak Ulang Soal</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal Konfirmasi -->
+  <div class="modal-overlay" id="confirm-modal">
+    <div class="modal-box">
+      <h3>Sudah Selesai Mengerjakan? 🤔</h3>
+      <p id="modal-msg">Masih ada soal yang belum dijawab. Yakin mau langsung melihat nilai?</p>
+      <div class="modal-btns">
+        <button class="btn" style="background:#e2e8f0; color:#334155;" onclick="closeModal()">Kembali</button>
+        <button class="btn btn-submit" onclick="gradeQuiz()">Ya, Lihat Nilai!</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Koleksi Gambar Vektor (SVG) Mendekati Bentuk Aslinya untuk Soal yang Membutuhkan Visual
+    const illustrations = {
+      bintang_emas: {
+        caption: "Lambang Sila Pertama Pancasila",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldStar" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fef08a"/>
+              <stop offset="50%" stop-color="#facc15"/>
+              <stop offset="100%" stop-color="#ca8a04"/>
+            </linearGradient>
+          </defs>
+          <!-- Perisai Hitam -->
+          <rect x="45" y="12" width="150" height="136" rx="18" fill="#18181b" stroke="#eab308" stroke-width="5"/>
+          <!-- Cahaya Bintang -->
+          <circle cx="120" cy="80" r="46" fill="#fef08a" opacity="0.18"/>
+          <!-- Bintang Emas Bersudut Lima -->
+          <polygon points="120,24 134,63 175,63 142,87 154,126 120,102 86,126 98,87 65,63 106,63"
+            fill="url(#goldStar)" stroke="#fef9c3" stroke-width="2" stroke-linejoin="round"/>
+        </svg>`
+      },
+      rantai_emas: {
+        caption: "Lambang Sila Kedua Pancasila",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="goldChain" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <!-- Latar Merah Perisai -->
+          <rect x="35" y="12" width="170" height="136" rx="18" fill="#dc2626" stroke="#fde047" stroke-width="5"/>
+          <!-- Lingkaran Mata Rantai (Kotak & Bulat berselang-seling mendekati asli) -->
+          <circle cx="120" cy="36" r="13" fill="none" stroke="url(#goldChain)" stroke-width="6"/>
+          <rect x="148" y="38" width="24" height="24" rx="5" fill="none" stroke="url(#goldChain)" stroke-width="6" transform="rotate(35 160 50)"/>
+          <circle cx="174" cy="80" r="13" fill="none" stroke="url(#goldChain)" stroke-width="6"/>
+          <rect x="148" y="98" width="24" height="24" rx="5" fill="none" stroke="url(#goldChain)" stroke-width="6" transform="rotate(-35 160 110)"/>
+          <circle cx="120" cy="124" r="13" fill="none" stroke="url(#goldChain)" stroke-width="6"/>
+          <rect x="68" y="98" width="24" height="24" rx="5" fill="none" stroke="url(#goldChain)" stroke-width="6" transform="rotate(35 80 110)"/>
+          <circle cx="66" cy="80" r="13" fill="none" stroke="url(#goldChain)" stroke-width="6"/>
+          <rect x="68" y="38" width="24" height="24" rx="5" fill="none" stroke="url(#goldChain)" stroke-width="6" transform="rotate(-35 80 50)"/>
+        </svg>`
+      },
+      pohon_beringin: {
+        caption: "Lambang Sila Ketiga Pancasila",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- Latar Putih Perisai -->
+          <rect x="35" y="12" width="170" height="136" rx="18" fill="#ffffff" stroke="#16a34a" stroke-width="5"/>
+          <!-- Batang & Akar Gantung Pohon Beringin -->
+          <path d="M108,136 Q112,102 106,82 L134,82 Q128,102 132,136 Z" fill="#78350f"/>
+          <path d="M92,85 Q90,115 86,134 M100,85 Q98,112 96,135 M140,85 Q142,112 144,135 M148,85 Q150,115 154,134"
+            stroke="#92400e" stroke-width="3" fill="none" stroke-linecap="round"/>
+          <!-- Rimbun Daun Hijau -->
+          <ellipse cx="120" cy="56" rx="58" ry="32" fill="#15803d"/>
+          <ellipse cx="88" cy="64" rx="34" ry="22" fill="#16a34a"/>
+          <ellipse cx="152" cy="64" rx="34" ry="22" fill="#16a34a"/>
+          <ellipse cx="120" cy="46" rx="42" ry="24" fill="#22c55e"/>
+        </svg>`
+      },
+      perisai_garuda: {
+        caption: "Perisai pada Dada Garuda Pancasila",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <!-- Bentuk Perisai Garuda -->
+          <path d="M55,15 H185 V88 C185,122 120,148 120,148 C120,148 55,122 55,88 Z" fill="#ffffff" stroke="#1e293b" stroke-width="5"/>
+          <!-- Kiri Atas: Putih (Pohon Beringin) -->
+          <path d="M58,18 H120 V78 H58 Z" fill="#ffffff"/>
+          <circle cx="89" cy="42" r="16" fill="#16a34a"/>
+          <rect x="85" y="54" width="8" height="16" fill="#78350f"/>
+          <!-- Kanan Atas: Merah (Kepala Banteng) -->
+          <path d="M120,18 H182 V78 H120 Z" fill="#dc2626"/>
+          <circle cx="151" cy="48" r="13" fill="#18181b"/>
+          <path d="M136,38 Q134,26 144,32 M166,38 Q168,26 158,32" stroke="#f8fafc" stroke-width="3" fill="none"/>
+          <!-- Kiri Bawah: Merah (Padi & Kapas) -->
+          <path d="M58,78 H120 V115 L120,144 C90,132 58,112 58,88 Z" fill="#dc2626"/>
+          <path d="M78,116 Q72,96 86,86" stroke="#fde047" stroke-width="4" fill="none"/>
+          <path d="M102,116 Q108,96 94,86" stroke="#ffffff" stroke-width="4" fill="none"/>
+          <!-- Kanan Bawah: Putih (Rantai) -->
+          <path d="M120,78 H182 V88 C182,112 150,132 120,144 Z" fill="#ffffff"/>
+          <circle cx="150" cy="105" r="12" fill="none" stroke="#eab308" stroke-width="4"/>
+          <!-- Garis Khatulistiwa Tebal -->
+          <line x1="56" y1="78" x2="184" y2="78" stroke="#0f172a" stroke-width="6"/>
+          <line x1="120" y1="16" x2="120" y2="146" stroke="#0f172a" stroke-width="5"/>
+          <!-- Perisai Hitam Tengah + Bintang -->
+          <path d="M96,56 H144 V86 C144,102 120,112 120,112 C120,112 96,102 96,86 Z" fill="#18181b" stroke="#eab308" stroke-width="2.5"/>
+          <polygon points="120,63 125,77 140,77 128,85 132,99 120,90 108,99 112,85 100,77 115,77" fill="#facc15"/>
+        </svg>`
+      },
+      berdoa_makan: {
+        caption: "Keluarga Berdoa Sebelum Makan",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#fef3c7"/>
+          <!-- Meja Makan -->
+          <rect x="25" y="112" width="190" height="38" rx="8" fill="#b45309"/>
+          <!-- Piring & Makanan -->
+          <ellipse cx="85" cy="112" rx="24" ry="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+          <ellipse cx="155" cy="112" rx="24" ry="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+          <!-- Anak 1 -->
+          <circle cx="85" cy="58" r="20" fill="#fed7aa"/>
+          <path d="M65,54 Q85,32 105,54" fill="#1e293b"/>
+          <path d="M77,58 Q80,61 83,58 M87,58 Q90,61 93,58" stroke="#1e293b" stroke-width="2" fill="none"/>
+          <path d="M81,67 Q85,70 89,67" stroke="#dc2626" stroke-width="2" fill="none"/>
+          <path d="M63,112 Q65,80 85,80 Q105,80 107,112 Z" fill="#3b82f6"/>
+          <!-- Tangan Menengadah Berdoa -->
+          <ellipse cx="80" cy="96" rx="7" ry="10" fill="#fed7aa" transform="rotate(-15 80 96)"/>
+          <ellipse cx="90" cy="96" rx="7" ry="10" fill="#fed7aa" transform="rotate(15 90 96)"/>
+          <!-- Anak 2 / Ibu -->
+          <circle cx="155" cy="54" r="21" fill="#fed7aa"/>
+          <path d="M132,62 Q132,30 155,30 Q178,30 178,62 Z" fill="#ec4899"/>
+          <circle cx="155" cy="55" r="16" fill="#fed7aa"/>
+          <path d="M148,55 Q151,58 154,55 M156,55 Q159,58 162,55" stroke="#1e293b" stroke-width="2" fill="none"/>
+          <path d="M132,112 Q135,78 155,78 Q175,78 178,112 Z" fill="#f472b6"/>
+          <ellipse cx="150" cy="95" rx="7" ry="10" fill="#fed7aa"/>
+          <ellipse cx="160" cy="95" rx="7" ry="10" fill="#fed7aa"/>
+        </svg>`
+      },
+      menolong_teman: {
+        caption: "Menolong Teman yang Terjatuh",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#dcfce7"/>
+          <rect x="0" y="125" width="240" height="35" fill="#86efac"/>
+          <!-- Teman Terjatuh di Tanah -->
+          <circle cx="80" cy="96" r="16" fill="#fed7aa"/>
+          <path d="M64,92 Q80,76 96,92" fill="#1e293b"/>
+          <path d="M74,102 Q80,98 86,102" stroke="#dc2626" stroke-width="2" fill="none"/>
+          <path d="M62,130 L96,130 L92,112 L68,112 Z" fill="#ef4444"/>
+          <line x1="94" y1="126" x2="122" y2="132" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Teman yang Menolong -->
+          <circle cx="155" cy="55" r="18" fill="#fed7aa"/>
+          <path d="M137,51 Q155,33 173,51" fill="#1e293b"/>
+          <path d="M149,61 Q155,66 161,61" stroke="#dc2626" stroke-width="2" fill="none"/>
+          <rect x="139" y="74" width="32" height="36" rx="8" fill="#2563eb"/>
+          <line x1="147" y1="110" x2="147" y2="134" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <line x1="163" y1="110" x2="163" y2="134" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Tangan Mengulur Membantu -->
+          <line x1="140" y1="84" x2="105" y2="106" stroke="#fed7aa" stroke-width="7" stroke-linecap="round"/>
+          <line x1="90" y1="114" x2="105" y2="106" stroke="#fed7aa" stroke-width="7" stroke-linecap="round"/>
+        </svg>`
+      },
+      berpamitan: {
+        caption: "Berpamitan kepada Orang Tua Sebelum Sekolah",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#e0f2fe"/>
+          <!-- Pintu Rumah -->
+          <rect x="16" y="18" width="60" height="130" rx="6" fill="#d97706" stroke="#92400e" stroke-width="3"/>
+          <circle cx="66" cy="85" r="4" fill="#fde047"/>
+          <!-- Orang Tua -->
+          <circle cx="105" cy="48" r="18" fill="#fed7aa"/>
+          <path d="M87,44 Q105,24 123,44" fill="#334155"/>
+          <rect x="88" y="68" width="34" height="52" rx="10" fill="#16a34a"/>
+          <line x1="98" y1="120" x2="98" y2="146" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <line x1="112" y1="120" x2="112" y2="146" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Anak Berseragam SD Merah Putih + Ransel -->
+          <rect x="176" y="78" width="14" height="32" rx="6" fill="#f59e0b"/>
+          <circle cx="165" cy="66" r="16" fill="#fed7aa"/>
+          <path d="M149,62 Q165,46 181,62" fill="#1e293b"/>
+          <rect x="151" y="83" width="28" height="24" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="151" y="107" width="28" height="18" fill="#dc2626"/>
+          <line x1="158" y1="125" x2="158" y2="146" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="172" y1="125" x2="172" y2="146" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <!-- Bersalaman -->
+          <line x1="118" y1="84" x2="148" y2="92" stroke="#fed7aa" stroke-width="7" stroke-linecap="round"/>
+        </svg>`
+      },
+      merapikan_mainan: {
+        caption: "Merapikan Mainan ke Dalam Kotak",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#fef9c3"/>
+          <rect x="0" y="128" width="240" height="32" fill="#fde68a"/>
+          <!-- Kotak Mainan -->
+          <rect x="42" y="88" width="76" height="46" rx="8" fill="#3b82f6" stroke="#1d4ed8" stroke-width="3"/>
+          <text x="80" y="116" font-family="sans-serif" font-size="12" font-weight="bold" fill="white" text-anchor="middle">MAINAN</text>
+          <!-- Balok & Bola Mainan Masuk Kotak -->
+          <rect x="52" y="72" width="20" height="20" rx="4" fill="#ef4444"/>
+          <circle cx="88" cy="78" r="12" fill="#22c55e"/>
+          <!-- Anak Merapikan -->
+          <circle cx="162" cy="56" r="18" fill="#fed7aa"/>
+          <path d="M144,52 Q162,34 180,52" fill="#1e293b"/>
+          <rect x="146" y="76" width="32" height="36" rx="8" fill="#f97316"/>
+          <line x1="154" y1="112" x2="154" y2="136" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <line x1="170" y1="112" x2="170" y2="136" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <line x1="148" y1="88" x2="114" y2="82" stroke="#fed7aa" stroke-width="7" stroke-linecap="round"/>
+        </svg>`
+      },
+      vas_pecah: {
+        caption: "Akibat Bermain Bola di Dalam Kelas",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#fee2e2"/>
+          <!-- Meja Guru -->
+          <rect x="45" y="96" width="150" height="14" rx="4" fill="#92400e"/>
+          <rect x="60" y="110" width="12" height="40" fill="#78350f"/>
+          <rect x="168" y="110" width="12" height="40" fill="#78350f"/>
+          <!-- Bola Sepak -->
+          <circle cx="75" cy="62" r="20" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+          <polygon points="75,52 83,58 80,68 70,68 67,58" fill="#1e293b"/>
+          <!-- Vas Bunga Pecah -->
+          <path d="M132,95 L125,74 L142,82 L148,95 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <path d="M155,95 L164,76 L172,88 L166,95 Z" fill="#38bdf8" stroke="#0284c7" stroke-width="2"/>
+          <!-- Bunga Terjatuh -->
+          <line x1="138" y1="84" x2="178" y2="66" stroke="#16a34a" stroke-width="3"/>
+          <circle cx="180" cy="65" r="7" fill="#f43f5e"/>
+          <circle cx="180" cy="65" r="3" fill="#facc15"/>
+          <!-- Garis Benturan -->
+          <path d="M102,52 L114,58 M104,68 L116,66" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+        </svg>`
+      },
+      piket_kelas: {
+        caption: "Siswa Melaksanakan Piket Kebersihan Kelas",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#e0f2fe"/>
+          <!-- Papan Tulis -->
+          <rect x="30" y="16" width="180" height="58" rx="6" fill="#15803d" stroke="#92400e" stroke-width="5"/>
+          <!-- Siswa 1 Menyapu -->
+          <circle cx="78" cy="68" r="15" fill="#fed7aa"/>
+          <path d="M63,64 Q78,50 93,64" fill="#1e293b"/>
+          <rect x="65" y="84" width="26" height="22" rx="5" fill="#ffffff"/>
+          <rect x="65" y="106" width="26" height="16" fill="#dc2626"/>
+          <line x1="72" y1="122" x2="72" y2="144" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="84" y1="122" x2="84" y2="144" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <!-- Sapu -->
+          <line x1="96" y1="78" x2="112" y2="136" stroke="#b45309" stroke-width="4" stroke-linecap="round"/>
+          <path d="M103,134 L121,134 L125,146 L100,146 Z" fill="#facc15"/>
+          <!-- Siswa 2 Menghapus Papan -->
+          <circle cx="162" cy="68" r="15" fill="#fed7aa"/>
+          <path d="M147,64 Q162,50 177,64" fill="#1e293b"/>
+          <rect x="149" y="84" width="26" height="22" rx="5" fill="#ffffff"/>
+          <rect x="149" y="106" width="26" height="16" fill="#dc2626"/>
+          <line x1="156" y1="122" x2="156" y2="144" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="168" y1="122" x2="168" y2="144" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <rect x="136" y="54" width="14" height="8" rx="2" fill="#f97316"/>
+        </svg>`
+      },
+      antre_tertib: {
+        caption: "Siswa Mengantre dengan Tertib",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#f0fdf4"/>
+          <rect x="0" y="132" width="240" height="28" fill="#bbf7d0"/>
+          <!-- Barisan 3 Anak Mengantre Rapi -->
+          <!-- Anak 1 -->
+          <circle cx="62" cy="62" r="15" fill="#fed7aa"/>
+          <path d="M47,58 Q62,44 77,58" fill="#1e293b"/>
+          <rect x="49" y="78" width="26" height="22" rx="5" fill="#ffffff"/>
+          <rect x="49" y="100" width="26" height="16" fill="#dc2626"/>
+          <line x1="56" y1="116" x2="56" y2="136" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="68" y1="116" x2="68" y2="136" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <!-- Anak 2 -->
+          <circle cx="118" cy="62" r="15" fill="#fed7aa"/>
+          <path d="M103,58 Q118,44 133,58" fill="#1e293b"/>
+          <rect x="105" y="78" width="26" height="22" rx="5" fill="#ffffff"/>
+          <rect x="105" y="100" width="26" height="16" fill="#dc2626"/>
+          <line x1="112" y1="116" x2="112" y2="136" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="124" y1="116" x2="124" y2="136" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <!-- Anak 3 -->
+          <circle cx="174" cy="62" r="15" fill="#fed7aa"/>
+          <path d="M159,58 Q174,44 189,58" fill="#1e293b"/>
+          <rect x="161" y="78" width="26" height="22" rx="5" fill="#ffffff"/>
+          <rect x="161" y="100" width="26" height="16" fill="#dc2626"/>
+          <line x1="168" y1="116" x2="168" y2="136" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+          <line x1="180" y1="116" x2="180" y2="136" stroke="#1e293b" stroke-width="6" stroke-linecap="round"/>
+        </svg>`
+      },
+      cuci_tangan: {
+        caption: "Mencuci Tangan dengan Sabun dan Air Mengalir",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#e0f2fe"/>
+          <!-- Keran Air -->
+          <path d="M90,22 H125 V44 H113 V34 H90 Z" fill="#64748b"/>
+          <rect x="111" y="16" width="16" height="6" rx="2" fill="#3b82f6"/>
+          <!-- Air Mengalir -->
+          <path d="M119,46 Q115,65 119,86" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <!-- Kedua Telapak Tangan -->
+          <ellipse cx="106" cy="96" rx="18" ry="11" fill="#fed7aa" transform="rotate(-15 106 96)"/>
+          <ellipse cx="132" cy="96" rx="18" ry="11" fill="#fed7aa" transform="rotate(15 132 96)"/>
+          <!-- Busa Sabun -->
+          <circle cx="114" cy="88" r="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+          <circle cx="124" cy="86" r="5" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+          <circle cx="119" cy="96" r="7" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+          <!-- Wastafel -->
+          <path d="M65,112 H175 C175,134 150,144 120,144 C90,144 65,134 65,112 Z" fill="#ffffff" stroke="#94a3b8" stroke-width="3"/>
+        </svg>`
+      },
+      perkenalan_diri: {
+        caption: "Memperkenalkan Diri dengan Ramah di Kelas",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#fef3c7"/>
+          <!-- Anak Tersenyum Melambai -->
+          <circle cx="88" cy="58" r="20" fill="#fed7aa"/>
+          <path d="M68,54 Q88,34 108,54" fill="#1e293b"/>
+          <circle cx="81" cy="56" r="2.5" fill="#1e293b"/>
+          <circle cx="95" cy="56" r="2.5" fill="#1e293b"/>
+          <path d="M81,64 Q88,71 95,64" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+          <rect x="70" y="80" width="36" height="30" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+          <rect x="70" y="110" width="36" height="22" fill="#dc2626"/>
+          <!-- Tangan Melambai -->
+          <line x1="106" y1="88" x2="128" y2="66" stroke="#fed7aa" stroke-width="8" stroke-linecap="round"/>
+          <!-- Balon Kata -->
+          <rect x="128" y="20" width="96" height="38" rx="12" fill="#ffffff" stroke="#3b82f6" stroke-width="2.5"/>
+          <text x="176" y="43" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1d4ed8" text-anchor="middle">Halo, namaku Edo!</text>
+        </svg>`
+      },
+      beda_fisik_rukun: {
+        caption: "Berteman Rukun Tanpa Membeda-bedakan Ciri Fisik",
+        svg: `<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
+          <rect width="240" height="160" rx="14" fill="#dcfce7"/>
+          <!-- Anak 1: Kulit Sawo Matang & Rambut Keriting -->
+          <circle cx="85" cy="56" r="18" fill="#b45309"/>
+          <circle cx="72" cy="44" r="7" fill="#18181b"/>
+          <circle cx="85" cy="39" r="8" fill="#18181b"/>
+          <circle cx="98" cy="44" r="7" fill="#18181b"/>
+          <path d="M78,61 Q85,67 92,61" stroke="#ffffff" stroke-width="2" fill="none"/>
+          <rect x="69" y="76" width="32" height="38" rx="8" fill="#3b82f6"/>
+          <line x1="77" y1="114" x2="77" y2="140" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <line x1="93" y1="114" x2="93" y2="140" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Anak 2: Kulit Cerah & Rambut Lurus -->
+          <circle cx="155" cy="56" r="18" fill="#fed7aa"/>
+          <path d="M137,54 Q137,36 155,36 Q173,36 173,54 L175,74 L168,74 L168,54 L142,54 L142,74 L135,74 Z" fill="#1e293b"/>
+          <path d="M148,61 Q155,67 162,61" stroke="#dc2626" stroke-width="2" fill="none"/>
+          <rect x="139" y="76" width="32" height="38" rx="8" fill="#f43f5e"/>
+          <line x1="147" y1="114" x2="147" y2="140" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <line x1="163" y1="114" x2="163" y2="140" stroke="#1e293b" stroke-width="7" stroke-linecap="round"/>
+          <!-- Bergandengan Tangan -->
+          <line x1="101" y1="88" x2="139" y2="88" stroke="#d97706" stroke-width="7" stroke-linecap="round"/>
+        </svg>`
+      }
+    };
+
+    const bankSoal = [
+      // --- TOPIK 1: LAMBANG DAN SIKAP PANCASILA (17 Soal) ---
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "bintang_emas",
+        question: "Perhatikan gambar lambang di atas! Gambar bintang berwarna emas adalah lambang Pancasila sila ke-...",
+        options: ["1 (Satu)", "2 (Dua)", "3 (Tiga)"],
+        answer: 0,
+        explanation: "Gambar bintang emas pada perisai hitam adalah lambang sila ke-1 Pancasila yang berbunyi Ketuhanan Yang Maha Esa."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "rantai_emas",
+        question: "Perhatikan gambar di atas! Lambang sila ke-2 Pancasila berbentuk gambar...",
+        options: ["Pohon beringin", "Rantai emas", "Bintang"],
+        answer: 1,
+        explanation: "Sila ke-2 Pancasila (Kemanusiaan yang adil dan beradab) dilambangkan dengan gambar rantai emas yang saling berkaitan."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "pohon_beringin",
+        question: "Perhatikan gambar di atas! Gambar pohon beringin yang rindang adalah lambang sila ke-...",
+        options: ["1 (Satu)", "2 (Dua)", "3 (Tiga)"],
+        answer: 2,
+        explanation: "Pohon beringin adalah lambang sila ke-3 Pancasila yang berbunyi Persatuan Indonesia."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "perisai_garuda",
+        question: "Perhatikan gambar perisai Garuda Pancasila di atas! Di bagian tengah perisai terdapat gambar...",
+        options: ["Bintang", "Rantai", "Pohon beringin"],
+        answer: 0,
+        explanation: "Di bagian tengah perisai Garuda Pancasila terdapat perisai hitam bergambar bintang emas (sila ke-1)."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "berdoa_makan",
+        question: "Perhatikan gambar di atas! Sebelum makan bersama keluarga, sebaiknya kita...",
+        options: ["Langsung makan", "Berdoa bersama", "Bermain mainan"],
+        answer: 1,
+        explanation: "Berdoa sebelum makan adalah tanda syukur kepada Tuhan sesuai pengamalan sila ke-1 Pancasila."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: null,
+        question: "Beribadah bersama ayah dan ibu merupakan contoh sikap yang sesuai dengan sila ke-...",
+        options: ["1 (Satu)", "2 (Dua)", "3 (Tiga)"],
+        answer: 0,
+        explanation: "Beribadah kepada Tuhan Yang Maha Esa merupakan wujud pengamalan sila ke-1 Pancasila."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: null,
+        question: "Kita berdoa kepada Tuhan sebagai tanda...",
+        options: ["Rasa takut", "Syukur kepada Tuhan", "Ingin dipuji teman"],
+        answer: 1,
+        explanation: "Berdoa dan beribadah dilakukan sebagai ungkapan rasa syukur atas nikmat yang diberikan Tuhan."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "menolong_teman",
+        question: "Perhatikan gambar di atas! Siti melihat Beni terjatuh saat berlari. Sikap Siti yang sesuai sila ke-2 Pancasila adalah...",
+        options: ["Menertawakan Beni", "Membantu Beni berdiri", "Pura-pura tidak melihat"],
+        answer: 1,
+        explanation: "Membantu teman yang kesusahan dengan penuh kasih sayang adalah contoh pengamalan sila ke-2 Pancasila."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: null,
+        question: "Lani lupa membawa pensil ke sekolah. Sebagai teman yang baik, sikapmu adalah...",
+        options: ["Meminjamkan pensil", "Mengejek Lani", "Menyembunyikan pensil"],
+        answer: 0,
+        explanation: "Saling membantu dan berbagi dengan teman menunjukkan sikap kasih sayang sesuai sila ke-2."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "perisai_garuda",
+        question: "Urutan lambang sila ke-1, ke-2, dan ke-3 Pancasila yang benar adalah...",
+        options: ["Rantai, bintang, pohon beringin", "Bintang, rantai, pohon beringin", "Pohon beringin, bintang, rantai"],
+        answer: 1,
+        explanation: "Urutan lambang Pancasila dari sila 1 sampai 3 adalah Bintang (1), Rantai (2), dan Pohon Beringin (3)."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "rantai_emas",
+        question: "Mata rantai pada lambang sila ke-2 saling menyambung. Artinya kita harus saling...",
+        options: ["Bermusuhan", "Menyayangi dan membantu", "Bertengkar"],
+        answer: 1,
+        explanation: "Mata rantai yang saling berkaitan melambangkan manusia yang saling membutuhkan dan harus saling menyayangi."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "pohon_beringin",
+        question: "Pohon beringin memiliki daun yang lebat untuk berteduh. Lambang ini mengajak kita untuk selalu menjaga...",
+        options: ["Persatuan dan kerukunan", "Kebersihan kamar mandi", "Mainan sendiri"],
+        answer: 0,
+        explanation: "Pohon beringin melambangkan sila ke-3 (Persatuan Indonesia) agar semua rakyat hidup rukun dan bersatu."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: null,
+        question: "Saat bangun tidur di pagi hari, Dayu selalu mengucap syukur dan berdoa. Dayu mengamalkan sila berlambang...",
+        options: ["Bintang", "Rantai", "Pohon beringin"],
+        answer: 0,
+        explanation: "Berdoa dan bersyukur kepada Tuhan adalah pengamalan sila ke-1 yang dilambangkan dengan Bintang."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: null,
+        question: "Edo sedang sakit di rumah. Teman-teman menjenguk dan mendoakan Edo. Sikap mereka menunjukkan...",
+        options: ["Kasih sayang kepada teman", "Rasa malas belajar", "Sikap sombong"],
+        answer: 0,
+        explanation: "Menjenguk teman yang sakit adalah bentuk kepedulian dan kasih sayang kepada sesama (sila ke-2)."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: "bintang_emas",
+        question: "Lihat gambar lambang sila ke-1 di atas! Warna latar belakang gambar bintang pada perisai Garuda Pancasila adalah...",
+        options: ["Merah", "Putih", "Hitam"],
+        answer: 2,
+        explanation: "Bintang emas pada sila ke-1 berada di atas perisai yang berwarna hitam."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: null,
+        question: "Dasar negara Indonesia adalah...",
+        options: ["Pancasila", "UUD 1945", "Bhinneka Tunggal Ika"],
+        answer: 0,
+        explanation: "Pancasila adalah dasar negara Republik Indonesia yang memiliki lima sila."
+      },
+      {
+        topic: "Lambang & Sikap Pancasila",
+        img: null,
+        question: "Bekerja sama membersihkan halaman sekolah bersama teman-teman sesuai dengan sila berlambang...",
+        options: ["Bintang", "Pohon beringin", "Rantai"],
+        answer: 1,
+        explanation: "Bekerja sama menjaga persatuan di sekolah sesuai dengan sila ke-3 yang berlambang pohon beringin."
+      },
+
+      // --- TOPIK 2: ATURAN DI RUMAH DAN DI SEKOLAH (17 Soal) ---
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: "berpamitan",
+        question: "Perhatikan gambar di atas! Sebelum berangkat ke sekolah, aturan yang harus dilakukan di rumah adalah...",
+        options: ["Langsung pergi diam-diam", "Berpamitan kepada orang tua", "Menangis minta uang jajan"],
+        answer: 1,
+        explanation: "Berpamitan dan mencium tangan orang tua sebelum berangkat sekolah adalah aturan baik di rumah."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Agar tidak terlambat bangun pagi ke sekolah, aturan di rumah pada malam hari adalah...",
+        options: ["Tidak tidur larut malam", "Menonton TV sampai tengah malam", "Bermain game terus-menerus"],
+        answer: 0,
+        explanation: "Tidur tepat waktu dan tidak begadang membuat tubuh segar dan tidak terlambat bangun pagi."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: "merapikan_mainan",
+        question: "Perhatikan gambar di atas! Setelah selesai bermain di rumah, kita harus segera...",
+        options: ["Membiarkan mainan berantakan", "Merapikan mainan ke tempatnya", "Menyuruh adik membereskan"],
+        answer: 1,
+        explanation: "Merapikan kembali mainan setelah digunakan membuat rumah tetap rapi dan tidak membuat orang tersandung."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Bangun tidur ku terus mandi, tidak lupa menggosok gigi. Habis mandi ku tolong ibu membersihkan...",
+        options: ["Tempat tidurku", "Sepeda ayah", "Atap rumah"],
+        answer: 0,
+        explanation: "Merapikan tempat tidur setelah bangun tidur melatih kemandirian dan mematuhi aturan di rumah."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Di dalam ruang kelas, anak-anak dilarang bermain bola karena...",
+        options: ["Bola bisa hilang", "Bisa memecahkan barang dan melukai teman", "Guru tidak suka bola"],
+        answer: 1,
+        explanation: "Bermain bola di dalam kelas berbahaya karena dapat memecahkan kaca/vas bunga dan mengenai teman."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: "vas_pecah",
+        question: "Perhatikan gambar di atas! Udin bermain bola di dalam kelas. Akibat dari melanggar aturan tersebut adalah...",
+        options: ["Kelas menjadi sangat rapi", "Vas bunga di meja guru pecah", "Mendapat hadiah dari guru"],
+        answer: 1,
+        explanation: "Melanggar aturan dengan bermain bola di kelas bisa menyebabkan vas bunga atau barang di kelas pecah."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: "piket_kelas",
+        question: "Perhatikan gambar di atas! Agar ruang kelas bersih dan nyaman untuk belajar, siswa harus melaksanakan...",
+        options: ["Piket kebersihan kelas", "Lomba lari di kelas", "Makan di dalam kelas"],
+        answer: 0,
+        explanation: "Ikut melaksanakan piket kelas adalah aturan sekolah untuk menjaga kebersihan bersama."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: "antre_tertib",
+        question: "Perhatikan gambar di atas! Saat membeli makanan di kantin atau mencuci tangan, kita harus...",
+        options: ["Saling mendorong", "Mengantre dengan tertib", "Menyerobot barisan depan"],
+        answer: 1,
+        explanation: "Mengantre dengan tertib adalah aturan di sekolah agar tidak terjadi keributan atau saling dorong."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: "cuci_tangan",
+        question: "Perhatikan gambar di atas! Sebelum dan sesudah makan bekal di sekolah, kita wajib...",
+        options: ["Mencuci tangan pakai sabun", "Mengelap tangan ke baju", "Langsung bermain tanah"],
+        answer: 0,
+        explanation: "Mencuci tangan sebelum dan sesudah makan menjaga kebersihan dan mencegah kuman masuk ke perut."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Jika banyak siswa berteriak dan mengobrol saat guru menjelaskan, akibatnya adalah...",
+        options: ["Pelajaran cepat selesai", "Suasana kelas ramai dan tidak nyaman", "Semua siswa menjadi pintar"],
+        answer: 1,
+        explanation: "Melanggar aturan ketertiban kelas membuat suasana menjadi ramai sehingga teman lain terganggu saat belajar."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Akibat jika anak tidur terlalu larut malam adalah...",
+        options: ["Bangun kesiangan dan mengantuk di kelas", "Badan menjadi sangat kuat", "Bisa berangkat paling pagi"],
+        answer: 0,
+        explanation: "Tidur larut malam membuat tubuh kurang istirahat sehingga bangun terlambat dan mengantuk saat belajar."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Sepulang dari sekolah, sepatu sebaiknya diletakkan di...",
+        options: ["Atas kasur", "Rak sepatu", "Depan pintu ruang tamu"],
+        answer: 1,
+        explanation: "Meletakkan sepatu di rak sepatu adalah aturan di rumah agar rumah terlihat rapi."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Membuang sampah kulit pisang sembarangan di lantai kelas dapat berakibat...",
+        options: ["Teman bisa terpeleset jatuh", "Lantai menjadi wangi", "Kelas terlihat indah"],
+        answer: 0,
+        explanation: "Sampah yang dibuang sembarangan membuat kelas kotor dan berbahaya karena bisa membuat orang terpeleset."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Aturan di sekolah dibuat agar semua warga sekolah hidup...",
+        options: ["Tertib dan disiplin", "Bebas berbuat sesukanya", "Takut kepada guru"],
+        answer: 0,
+        explanation: "Aturan sekolah bertujuan menciptakan ketertiban, keamanan, dan kenyamanan bagi semua warga sekolah."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Saat waktunya belajar di rumah, sebaiknya televisi...",
+        options: ["Dimatikan agar fokus belajar", "Dikeraskan suaranya", "Ditonton sambil menulis"],
+        answer: 0,
+        explanation: "Mematikan televisi saat jam belajar adalah aturan di rumah agar anak bisa berkonsentrasi."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Jika ingin bertanya kepada ibu guru di kelas, sebaiknya kita...",
+        options: ["Berteriak memanggil guru", "Mengangkat tangan dengan sopan", "Naik ke atas meja"],
+        answer: 1,
+        explanation: "Mengangkat tangan sebelum berbicara adalah aturan kesopanan dan ketertiban di dalam kelas."
+      },
+      {
+        topic: "Aturan di Rumah & Sekolah",
+        img: null,
+        question: "Mainan yang dibiarkan berserakan di lantai rumah dapat menyebabkan...",
+        options: ["Adik atau ibu terinjak dan terjatuh", "Rumah menjadi luas", "Mainan bertambah banyak"],
+        answer: 0,
+        explanation: "Tidak merapikan mainan berakibat rumah berantakan dan membahayakan anggota keluarga yang lewat."
+      },
+
+      // --- TOPIK 3: MENGENAL DIRI & HIDUP RUKUN DENGAN TEMAN (16 Soal) ---
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: "perkenalan_diri",
+        question: "Perhatikan gambar di atas! Saat berkenalan dengan teman baru di kelas, pertama-tama kita menyebutkan...",
+        options: ["Nama lengkap dan nama panggilan", "Jumlah uang saku", "Mainan yang paling mahal"],
+        answer: 0,
+        explanation: "Memperkenalkan diri diawali dengan menyebutkan nama lengkap dan nama panggilan dengan ramah."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Memanggil teman harus menggunakan nama panggilan yang...",
+        options: ["Baik dan sopan", "Lucu untuk mengejek", "Sesuka hati kita"],
+        answer: 0,
+        explanation: "Kita harus memanggil teman dengan nama yang baik dan tidak boleh mengejek nama teman."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Mengejek nama orang tua atau nama panggilan teman adalah perbuatan yang...",
+        options: ["Terpuji", "Tidak baik dan menyakiti hati", "Sangat lucu"],
+        answer: 1,
+        explanation: "Mengejek teman dapat menyakiti perasaannya dan merusak kerukunan."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Ketika teman sedang bercerita di depan kelas, sikap kita sebaiknya...",
+        options: ["Mendengarkan dengan baik", "Mengobrol sendiri dengan teman sebangku", "Menutup telinga"],
+        answer: 0,
+        explanation: "Mendengarkan saat teman berbicara atau bercerita adalah tanda kita menghargai teman."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Edo suka bermain sepak bola, sedangkan Lani suka menggambar. Meski berbeda hobi, mereka harus saling...",
+        options: ["Menghargai", "Mengejek", "Memaksa ikut hobi sendiri"],
+        answer: 0,
+        explanation: "Setiap anak memiliki kegemaran (hobi) yang berbeda, dan kita harus saling menghargai perbedaan tersebut."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Teman-teman di kelas berasal dari suku bangsa yang berbeda-beda. Sikap kita sebaiknya...",
+        options: ["Berteman dengan semuanya", "Hanya berteman dengan yang satu suku", "Menjauhi teman yang berbeda bahasa daerah"],
+        answer: 0,
+        explanation: "Perbedaan suku adalah kekayaan bangsa. Kita harus berteman dengan siapa saja tanpa membeda-bedakan."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: "beda_fisik_rukun",
+        question: "Perhatikan gambar di atas! Ada teman yang berkulit sawo matang dan ada yang berkulit putih. Kita tidak boleh membeda-bedakan teman berdasarkan...",
+        options: ["Ciri fisik", "Kebaikan hati", "Kerajinan belajar"],
+        answer: 0,
+        explanation: "Semua anak diciptakan Tuhan dengan keunikan masing-masing. Kita tidak boleh membeda-bedakan ciri fisik teman."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: "beda_fisik_rukun",
+        question: "Rambut Dayu lurus, sedangkan rambut Edo keriting. Perbedaan ini harus kita syukuri karena...",
+        options: ["Semua ciptaan Tuhan itu istimewa", "Rambut lurus lebih bagus", "Rambut keriting harus diejek"],
+        answer: 0,
+        explanation: "Perbedaan ciri fisik seperti bentuk rambut dan tinggi badan adalah anugerah Tuhan yang harus dihargai."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Jika kita hidup rukun dan tidak pilih-pilih teman di sekolah, maka kita akan memiliki...",
+        options: ["Banyak teman", "Banyak musuh", "Kesulitan belajar"],
+        answer: 0,
+        explanation: "Sikap ramah, sopan, dan tidak membeda-bedakan membuat kita disayang dan memiliki banyak teman."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Saat mendapat tugas kelompok dari guru, semua anggota kelompok harus...",
+        options: ["Bekerja sama dengan rukun", "Bertengkar berebut tugas", "Diam saja tidak membantu"],
+        answer: 0,
+        explanation: "Bekerja sama dengan rukun tanpa membeda-bedakan teman membuat tugas cepat selesai."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: "perkenalan_diri",
+        question: "Saat memperkenalkan diri di depan teman-teman, wajah kita sebaiknya terlihat...",
+        options: ["Ceria dan tersenyum ramah", "Cemberut dan marah", "Menunduk ketakutan"],
+        answer: 0,
+        explanation: "Tersenyum ramah saat berkenalan menunjukkan sikap sopan dan bersahabat."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Siti suka membaca buku, sedangkan Dayu suka menyanyi. Mereka tetap bisa bermain bersama karena saling...",
+        options: ["Menghormati perbedaan hobi", "Menjelekkan hobi teman", "Berebut buku"],
+        answer: 0,
+        explanation: "Menghormati perbedaan kegemaran membuat pertemanan tetap harmonis dan menyenangkan."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Beni berasal dari suku Batak, Udin dari suku Betawi, dan Siti dari suku Jawa. Mereka adalah satu bangsa yaitu bangsa...",
+        options: ["Indonesia", "Malaysia", "Singapura"],
+        answer: 0,
+        explanation: "Walaupun berbeda-beda suku daerah, kita semua adalah satu bangsa Indonesia."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Saat teman sedang bercerita tentang pengalamannya, kita tidak boleh...",
+        options: ["Memotong pembicaraan teman", "Menatap wajah teman yang bercerita", "Tersenyum ramah"],
+        answer: 0,
+        explanation: "Memotong pembicaraan orang lain adalah sikap yang kurang sopan. Tunggu sampai teman selesai bercerita."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Dalam permainan kelompok, ada teman yang larinya pelan. Sikap kita yang baik adalah...",
+        options: ["Tetap menyemangati dan bekerja sama", "Memarahinya di depan teman lain", "Mengeluarkannya dari kelompok"],
+        answer: 0,
+        explanation: "Setiap teman punya kemampuan berbeda. Kita harus tetap bekerja sama dan saling menyemangati."
+      },
+      {
+        topic: "Mengenal Diri & Hidup Rukun",
+        img: null,
+        question: "Hidup rukun dengan teman di sekolah membuat hati terasa...",
+        options: ["Senang dan damai", "Sedih dan kesepian", "Marah dan kesal"],
+        answer: 0,
+        explanation: "Kerukunan menciptakan suasana belajar dan bermain yang damai, aman, dan menyenangkan."
+      }
+    ];
+
+    let currentQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+
+    // Fungsi mengacak array (Fisher-Yates Shuffle)
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function initQuiz() {
+      isSubmitted = false;
+      userAnswers = {};
+
+      // Acak urutan soal dan acak urutan pilihan jawaban di tiap soal
+      currentQuestions = shuffleArray(bankSoal).map((item, idx) => {
+        const indexedOptions = item.options.map((optText, optIdx) => ({
+          text: optText,
+          isCorrect: optIdx === item.answer
+        }));
+        const shuffledOptions = shuffleArray(indexedOptions);
+        return {
+          id: idx + 1,
+          topic: item.topic,
+          img: item.img,
+          question: item.question,
+          options: shuffledOptions,
+          explanation: item.explanation
+        };
+      });
+
+      document.getElementById("score-banner").style.display = "none";
+      document.getElementById("btn-finish").style.display = "flex";
+      document.querySelectorAll(".post-legend").forEach(el => el.style.display = "none");
+
+      renderQuestions();
+      renderNavGrid();
+      updateStats();
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questions-container");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C"];
+
+      currentQuestions.forEach((q) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+        card.id = `question-${q.id}`;
+
+        let illustrationHTML = "";
+        if (q.img && illustrations[q.img]) {
+          const illus = illustrations[q.img];
+          illustrationHTML = `
+            <div class="q-illustration">
+              ${illus.svg}
+              <span class="q-caption">${illus.caption}</span>
+            </div>
+          `;
+        }
+
+        let optionsHTML = "";
+        q.options.forEach((opt, optIdx) => {
+          optionsHTML += `
+            <label class="option-label" id="opt-label-${q.id}-${optIdx}" onclick="selectOption(${q.id}, ${optIdx})">
+              <input type="radio" name="q_${q.id}" value="${optIdx}">
+              <span class="option-badge">${letters[optIdx]}</span>
+              <span>${opt.text}</span>
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Soal ${q.id}</span>
+            <span class="q-topic">📚 ${q.topic}</span>
+          </div>
+          ${illustrationHTML}
+          <div class="q-text">${q.question}</div>
+          <div class="options-grid">
+            ${optionsHTML}
+          </div>
+          <div class="explanation-box" id="exp-${q.id}">
+            <strong>💡 Pembahasan:</strong>
+            ${q.explanation}
+          </div>
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderNavGrid() {
+      const navGrid = document.getElementById("nav-grid");
+      navGrid.innerHTML = "";
+
+      currentQuestions.forEach(q => {
+        const btn = document.createElement("button");
+        btn.className = "nav-btn";
+        btn.id = `nav-btn-${q.id}`;
+        btn.textContent = q.id;
+        btn.title = `Ke Soal Nomor ${q.id}`;
+        btn.onclick = () => {
+          document.getElementById(`question-${q.id}`).scrollIntoView({ behavior: "smooth" });
+        };
+        navGrid.appendChild(btn);
+      });
+    }
+
+    function selectOption(qId, optIdx) {
+      if (isSubmitted) return; // Tidak bisa ubah jawaban setelah selesai dinilai
+
+      userAnswers[qId] = optIdx;
+
+      // Update tampilan radio pilihan
+      const qObj = currentQuestions.find(item => item.id === qId);
+      qObj.options.forEach((_, idx) => {
+        const lbl = document.getElementById(`opt-label-${qId}-${idx}`);
+        if (idx === optIdx) {
+          lbl.classList.add("selected");
+        } else {
+          lbl.classList.remove("selected");
+        }
+      });
+
+      // Update tombol peta soal
+      const navBtn = document.getElementById(`nav-btn-${qId}`);
+      navBtn.classList.add("answered");
+
+      updateStats();
+    }
+
+    function updateStats() {
+      const total = currentQuestions.length;
+      const done = Object.keys(userAnswers).length;
+      const left = total - done;
+
+      document.getElementById("answered-count").textContent = `${done} / ${total}`;
+      document.getElementById("stat-done").textContent = done;
+      document.getElementById("stat-left").textContent = left;
+    }
+
+    function confirmFinish() {
+      const total = currentQuestions.length;
+      const done = Object.keys(userAnswers).length;
+      const left = total - done;
+
+      if (left > 0) {
+        document.getElementById("modal-msg").textContent =
+          `Kamu baru menjawab ${done} dari ${total} soal (masih ada ${left} soal yang belum diisi). Yakin mau langsung lihat nilai?`;
+        document.getElementById("confirm-modal").style.display = "flex";
+      } else {
+        gradeQuiz();
+      }
+    }
+
+    function closeModal() {
+      document.getElementById("confirm-modal").style.display = "none";
+    }
+
+    function gradeQuiz() {
+      closeModal();
+      isSubmitted = true;
+
+      let correctCount = 0;
+      const total = currentQuestions.length;
+
+      document.querySelectorAll(".post-legend").forEach(el => el.style.display = "flex");
+      document.getElementById("btn-finish").style.display = "none";
+
+      currentQuestions.forEach(q => {
+        const chosenIdx = userAnswers[q.id];
+        const card = document.getElementById(`question-${q.id}`);
+        const navBtn = document.getElementById(`nav-btn-${q.id}`);
+        const expBox = document.getElementById(`exp-${q.id}`);
+
+        navBtn.classList.remove("answered");
+
+        let isUserCorrect = false;
+        if (chosenIdx !== undefined && q.options[chosenIdx].isCorrect) {
+          isUserCorrect = true;
+          correctCount++;
+        }
+
+        // Tandai pilihan benar dan salah
+        q.options.forEach((opt, idx) => {
+          const lbl = document.getElementById(`opt-label-${q.id}-${idx}`);
+          lbl.style.cursor = "default";
+          if (opt.isCorrect) {
+            lbl.classList.add("opt-correct");
+          } else if (idx === chosenIdx && !opt.isCorrect) {
+            lbl.classList.add("opt-wrong");
+          }
+        });
+
+        if (isUserCorrect) {
+          card.classList.add("card-correct");
+          navBtn.classList.add("correct");
+        } else {
+          card.classList.add("card-wrong");
+          navBtn.classList.add("wrong");
+        }
+
+        // Tampilkan pembahasan pada semua soal
+        expBox.style.display = "block";
+      });
+
+      const score = Math.round((correctCount / total) * 100);
+      const wrongCount = total - correctCount;
+
+      document.getElementById("final-score").textContent = score;
+      document.getElementById("score-summary").textContent =
+        `Benar: ${correctCount} | Salah: ${wrongCount} dari ${total} Soal`;
+
+      let greeting = "Tetap Semangat Belajar! 💪";
+      if (score === 100) greeting = "Sempurna! Juara Pancasila! 🏆🌟";
+      else if (score >= 80) greeting = "Hebat Sekali! Pintar! 🎉👏";
+      else if (score >= 60) greeting = "Bagus! Terus Berlatih Ya! 😊👍";
+
+      document.getElementById("score-greeting").textContent = greeting;
+      document.getElementById("score-banner").style.display = "block";
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function resetQuiz() {
+      initQuiz();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Mulai kuis pertama kali
+    initQuiz();
+  </script>
+</body>
+</html>

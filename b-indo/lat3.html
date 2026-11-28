@@ -1,0 +1,1379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Seru SD Kelas 1 Set 2 — 50 Soal Baru & Pembahasan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --font-display: 'Fredoka', 'Nunito', 'Comic Sans MS', cursive, sans-serif;
+      --font-body: 'Nunito', 'Comic Sans MS', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: #F0FDF4;
+      background-image:
+        radial-gradient(circle at 8% 12%, rgba(56, 189, 248, 0.22) 0%, transparent 28%),
+        radial-gradient(circle at 92% 14%, rgba(251, 191, 36, 0.22) 0%, transparent 30%),
+        radial-gradient(circle at 15% 88%, rgba(167, 139, 250, 0.18) 0%, transparent 30%),
+        radial-gradient(circle at 88% 85%, rgba(52, 211, 153, 0.20) 0%, transparent 32%);
+      color: #1E293B;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3, .font-kid {
+      font-family: var(--font-display);
+    }
+
+    .btn-bubbly {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background-color 0.2s ease;
+    }
+    .btn-bubbly:hover {
+      transform: translateY(-2px);
+    }
+    .btn-bubbly:active {
+      transform: translateY(2px);
+    }
+
+    .option-card {
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .option-card:hover:not(.option-locked) {
+      transform: translateX(3px);
+      border-color: #34D399;
+      background-color: #ECFDF5;
+    }
+
+    /* Panel samping yang tetap menempel saat halaman di-scroll */
+    .sticky-tracker {
+      position: sticky;
+      top: 1.25rem;
+      max-height: calc(100vh - 2.5rem);
+      overflow-y: auto;
+    }
+
+    .sticky-tracker::-webkit-scrollbar {
+      width: 6px;
+    }
+    .sticky-tracker::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.28s ease-out forwards;
+    }
+
+    .highlight-pulse {
+      animation: highlightFlash 1.2s ease-out;
+    }
+    @keyframes highlightFlash {
+      0% { box-shadow: 0 0 0 6px rgba(52, 211, 153, 0.65); }
+      100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-200 selection:text-slate-900">
+
+  <!-- Header Utama -->
+  <header class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-3">
+    <div class="bg-white/95 backdrop-blur border-4 border-emerald-300 rounded-3xl p-5 sm:p-7 shadow-[0_10px_0_#A7F3D0]">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-5">
+        <div class="space-y-2">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+              🌟 Paket Soal Baru (Set 2)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-amber-100 text-amber-800 border border-amber-300">
+              🎒 SD / MI Kelas 1 • Semester 1
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-sky-100 text-sky-800 border border-sky-300">
+              50 Soal Pilihan Ganda
+            </span>
+          </div>
+          <h1 class="font-kid text-2xl sm:text-4xl font-bold text-slate-800 leading-tight">
+            Kuis Ceria Kelas 1 Set 2: <span class="text-emerald-600">Belajar Asyik &amp; Penuh Kejutan!</span>
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 font-semibold max-w-3xl">
+            Semua soal di paket Set 2 ini baru dan berbeda! Amati gambarnya, pilih jawaban A, B, atau C, lalu lihat nilai dan pembahasan lengkapnya.
+          </p>
+        </div>
+
+        <!-- Tombol Aksi Utama -->
+        <div class="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
+          <button
+            id="btnShuffleTop"
+            type="button"
+            onclick="reshuffleQuiz(true)"
+            class="btn-bubbly w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm sm:text-base shadow-[0_5px_0_#0284C7] cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>🔀</span>
+            <span>Acak &amp; Ulangi Kuis</span>
+          </button>
+          <button
+            id="btnFinishTop"
+            type="button"
+            onclick="handleSubmitQuiz()"
+            class="btn-bubbly w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm sm:text-base shadow-[0_5px_0_#059669] cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>🏆</span>
+            <span>Selesai &amp; Lihat Nilai</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bab Cepat -->
+      <div class="mt-5 pt-4 border-t-2 border-dashed border-emerald-200 flex flex-wrap items-center gap-2">
+        <span class="text-xs sm:text-sm font-extrabold text-slate-500 mr-1">Filter Bab:</span>
+        <button data-bab="ALL" onclick="setBabFilter('ALL')" class="bab-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-400 text-slate-900 border-2 border-emerald-500 cursor-pointer transition">
+          Semua Bab (50)
+        </button>
+        <button data-bab="Bab 1: Bunyi Apa?" onclick="setBabFilter('Bab 1: Bunyi Apa?')" class="bab-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 cursor-pointer transition">
+          Bab 1: Bunyi Apa? (13)
+        </button>
+        <button data-bab="Bab 2: Ayo Bermain!" onclick="setBabFilter('Bab 2: Ayo Bermain!')" class="bab-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 cursor-pointer transition">
+          Bab 2: Ayo Bermain! (12)
+        </button>
+        <button data-bab="Bab 3: Awas Kuman!" onclick="setBabFilter('Bab 3: Awas Kuman!')" class="bab-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 cursor-pointer transition">
+          Bab 3: Awas Kuman! (12)
+        </button>
+        <button data-bab="Bab 4: Aku Bisa!" onclick="setBabFilter('Bab 4: Aku Bisa!')" class="bab-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 cursor-pointer transition">
+          Bab 4: Aku Bisa! (13)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kotak Pesan / Notifikasi -->
+  <div id="toastBanner" class="hidden max-w-7xl mx-auto px-4 sm:px-6 mb-4">
+    <div id="toastInner" class="rounded-2xl border-2 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-md bg-amber-50 border-amber-300 text-amber-950">
+      <div class="flex items-start sm:items-center gap-3">
+        <span id="toastIcon" class="text-2xl">💡</span>
+        <p id="toastText" class="text-sm sm:text-base font-bold"></p>
+      </div>
+      <div id="toastActions" class="flex items-center gap-2 shrink-0"></div>
+    </div>
+  </div>
+
+  <!-- Kartu Hasil Nilai -->
+  <section id="scoreCardSection" class="hidden max-w-7xl mx-auto px-4 sm:px-6 mb-6 animate-pop">
+    <div class="bg-white border-4 border-amber-400 rounded-3xl p-6 sm:p-8 shadow-[0_10px_0_#FDE68A]">
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+        <div class="flex flex-col sm:flex-row items-center text-center sm:text-left gap-5">
+          <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-emerald-300 via-teal-200 to-sky-300 border-4 border-emerald-500 flex flex-col items-center justify-center shadow-inner shrink-0">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-950">Skor Kamu</span>
+            <span id="finalScoreValue" class="font-kid text-4xl sm:text-5xl font-bold text-slate-900">0</span>
+          </div>
+          <div class="space-y-2">
+            <div id="scoreStars" class="text-2xl sm:text-3xl">⭐⭐⭐</div>
+            <h2 id="scoreHeading" class="font-kid text-2xl sm:text-3xl font-bold text-slate-800">Hebat Sekali!</h2>
+            <p id="scoreEncouragement" class="text-sm sm:text-base font-bold text-slate-600 max-w-xl"></p>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+              <span id="statCorrectBadge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">
+                ✅ Benar: 0
+              </span>
+              <span id="statWrongBadge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-rose-100 text-rose-800 border border-rose-300">
+                ❌ Salah: 0
+              </span>
+              <span id="statUnansweredBadge" class="px-3 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 border border-slate-300">
+                ⬜ Kosong: 0
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-3 w-full sm:w-auto">
+          <button
+            type="button"
+            onclick="reshuffleQuiz(true)"
+            class="btn-bubbly px-6 py-3.5 rounded-2xl bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-sm sm:text-base shadow-[0_5px_0_#0284C7] cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>🔀</span>
+            <span>Acak &amp; Ulangi Kuis</span>
+          </button>
+          <a
+            href="#questionsListContainer"
+            class="btn-bubbly px-6 py-3 rounded-2xl bg-emerald-100 hover:bg-emerald-200 text-emerald-950 border-2 border-emerald-300 font-extrabold text-sm text-center cursor-pointer"
+          >
+            📖 Cek Pembahasan 50 Soal
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Konten Utama -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Daftar 50 Soal -->
+      <div id="questionsListContainer" class="lg:col-span-8 space-y-5"></div>
+
+      <!-- Panel Samping Tetap (Sticky) -->
+      <aside class="lg:col-span-4">
+        <div class="sticky-tracker bg-white/95 backdrop-blur border-4 border-emerald-300 rounded-3xl p-5 shadow-[0_8px_0_#A7F3D0]">
+          <div class="flex items-center justify-between gap-2 pb-3 border-b-2 border-emerald-100">
+            <div>
+              <h2 class="font-kid text-xl font-bold text-slate-800 flex items-center gap-2">
+                <span>🗺️</span>
+                <span>Status Soal (1–50)</span>
+              </h2>
+              <p class="text-xs font-bold text-slate-500">Menempel saat di-scroll • Klik untuk lompat</p>
+            </div>
+            <span id="progressPercentText" class="px-3 py-1 rounded-xl bg-emerald-100 text-emerald-900 font-extrabold text-sm">
+              0%
+            </span>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden mt-3 border border-slate-200">
+            <div id="progressBarFill" class="h-full bg-gradient-to-r from-emerald-400 to-sky-400 rounded-full transition-all duration-300" style="width: 0%;"></div>
+          </div>
+
+          <!-- Ringkasan Status -->
+          <div class="grid grid-cols-3 gap-2 mt-4 text-center">
+            <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-2.5">
+              <div id="sidebarDoneCount" class="font-kid text-xl font-bold text-sky-700">0</div>
+              <div class="text-[11px] font-extrabold text-sky-800 leading-tight">Sudah Dikerjakan</div>
+            </div>
+            <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-2.5">
+              <div id="sidebarTodoCount" class="font-kid text-xl font-bold text-slate-700">50</div>
+              <div class="text-[11px] font-extrabold text-slate-600 leading-tight">Belum Dikerjakan</div>
+            </div>
+            <div class="bg-rose-50 border-2 border-rose-200 rounded-2xl p-2.5">
+              <div id="sidebarWrongCount" class="font-kid text-xl font-bold text-rose-600">0</div>
+              <div class="text-[11px] font-extrabold text-rose-700 leading-tight">Jawaban Salah</div>
+            </div>
+          </div>
+
+          <!-- Legenda -->
+          <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap gap-x-4 gap-y-1.5 text-xs font-bold text-slate-600">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-white border-2 border-slate-300 inline-block"></span>
+              Belum
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-sky-500 inline-block"></span>
+              Dikerjakan
+            </span>
+            <span id="legendCorrect" class="hidden items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-emerald-500 inline-block"></span>
+              Benar
+            </span>
+            <span id="legendWrong" class="hidden items-center gap-1.5">
+              <span class="w-3.5 h-3.5 rounded-md bg-rose-500 inline-block"></span>
+              Salah
+            </span>
+          </div>
+
+          <!-- Grid Nomor 1-50 -->
+          <div id="numberGrid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-5 gap-2 mt-4"></div>
+
+          <!-- Tombol Aksi Panel -->
+          <div class="mt-5 pt-4 border-t-2 border-emerald-100 space-y-2.5">
+            <button
+              id="btnFinishSidebar"
+              type="button"
+              onclick="handleSubmitQuiz()"
+              class="btn-bubbly w-full py-3.5 px-4 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-sm sm:text-base shadow-[0_5px_0_#059669] cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>🏆</span>
+              <span>Selesai &amp; Lihat Nilai</span>
+            </button>
+            <button
+              type="button"
+              onclick="reshuffleQuiz(true)"
+              class="btn-bubbly w-full py-2.5 px-4 rounded-2xl bg-sky-100 hover:bg-sky-200 text-sky-950 border-2 border-sky-300 font-extrabold text-xs sm:text-sm cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>🔀</span>
+              <span>Acak &amp; Ulangi Kuis</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Ilustrasi SVG baru & sesuai bentuk asli untuk paket soal Set 2
+     */
+    const SVG_ART_SET_2 = {
+      peluitWasit: `
+        <svg viewBox="0 0 220 120" class="w-full max-w-[220px] h-28 mx-auto" role="img" aria-label="Gambar peluit berbunyi prit-prit">
+          <rect x="8" y="8" width="204" height="104" rx="18" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2.5"/>
+          <circle cx="52" cy="34" r="10" fill="none" stroke="#059669" stroke-width="4"/>
+          <path d="M56 43 L78 62" stroke="#059669" stroke-width="4.5" stroke-linecap="round"/>
+          <path d="M74 56 L132 56 C144 56, 152 65, 152 76 C152 88, 142 96, 130 96 C120 96, 113 90, 109 82 L74 82 C68 82, 64 77, 64 69 C64 61, 68 56, 74 56 Z" fill="#10B981" stroke="#047857" stroke-width="2.5"/>
+          <circle cx="130" cy="76" r="10" fill="#A7F3D0" stroke="#047857" stroke-width="2"/>
+          <circle cx="130" cy="76" r="3.5" fill="#064E3B"/>
+          <text x="156" y="42" font-family="Fredoka, sans-serif" font-size="14" font-weight="700" fill="#047857">prit-prit!</text>
+        </svg>
+      `,
+      ayamJantan: `
+        <svg viewBox="0 0 220 120" class="w-full max-w-[220px] h-28 mx-auto" role="img" aria-label="Gambar ayam jantan berkokok">
+          <rect x="8" y="8" width="204" height="104" rx="18" fill="#FEF3C7" stroke="#FCD34D" stroke-width="2.5"/>
+          <!-- Jengger merah -->
+          <path d="M98 34 C96 22, 106 22, 106 32 C108 21, 118 22, 115 34" fill="#EF4444" stroke="#B91C1C" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Badan ayam -->
+          <ellipse cx="114" cy="74" rx="30" ry="22" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>
+          <circle cx="106" cy="48" r="16" fill="#FFFFFF" stroke="#B45309" stroke-width="2.5"/>
+          <!-- Paruh -->
+          <polygon points="90,48 78,52 90,56" fill="#F59E0B" stroke="#B45309" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="102" cy="45" r="2.5" fill="#1E293B"/>
+          <!-- Ekor -->
+          <path d="M142 66 C164 46, 174 62, 158 76 C172 72, 170 88, 144 82" fill="#F59E0B" stroke="#B45309" stroke-width="2.2" stroke-linejoin="round"/>
+          <text x="128" y="34" font-family="Fredoka, sans-serif" font-size="12" font-weight="700" fill="#B45309">Kukuruyuk!</text>
+        </svg>
+      `,
+      bolaBasket: `
+        <svg viewBox="0 0 220 120" class="w-full max-w-[220px] h-28 mx-auto" role="img" aria-label="Gambar bola oranye bergaris">
+          <rect x="8" y="8" width="204" height="104" rx="18" fill="#FFEDD5" stroke="#FDBA74" stroke-width="2.5"/>
+          <circle cx="110" cy="60" r="38" fill="#FB923C" stroke="#9A3412" stroke-width="3"/>
+          <line x1="72" y1="60" x2="148" y2="60" stroke="#9A3412" stroke-width="2.5"/>
+          <line x1="110" y1="22" x2="110" y2="98" stroke="#9A3412" stroke-width="2.5"/>
+          <path d="M84 30 Q104 60 84 90" fill="none" stroke="#9A3412" stroke-width="2.5"/>
+          <path d="M136 30 Q116 60 136 90" fill="none" stroke="#9A3412" stroke-width="2.5"/>
+        </svg>
+      `,
+      membacaTerang: `
+        <svg viewBox="0 0 230 120" class="w-full max-w-[230px] h-28 mx-auto" role="img" aria-label="Gambar anak membaca buku dengan posisi duduk tegak dan cahaya cukup">
+          <rect x="8" y="8" width="214" height="104" rx="18" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2.5"/>
+          <!-- Matahari / cahaya terang -->
+          <circle cx="188" cy="30" r="11" fill="#FACC15" stroke="#EAB308" stroke-width="2"/>
+          <path d="M188 12 V16 M188 44 V48 M170 30 H174 M202 30 H206" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round"/>
+          <!-- Meja & Kursi -->
+          <rect x="46" y="76" width="42" height="7" rx="3" fill="#B45309"/>
+          <rect x="52" y="83" width="7" height="20" rx="2" fill="#78350F"/>
+          <rect x="98" y="68" width="78" height="7" rx="3" fill="#D97706"/>
+          <rect x="108" y="75" width="7" height="28" rx="2" fill="#78350F"/>
+          <rect x="160" y="75" width="7" height="28" rx="2" fill="#78350F"/>
+          <!-- Anak -->
+          <circle cx="72" cy="36" r="11" fill="#FDBA74" stroke="#7C2D12" stroke-width="2"/>
+          <path d="M72 47 V76 H92 V98" fill="none" stroke="#16A34A" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M114 66 L128 60 L142 66 L128 70 Z" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+        </svg>
+      `,
+      berbagiMainan: `
+        <svg viewBox="0 0 230 120" class="w-full max-w-[230px] h-28 mx-auto" role="img" aria-label="Gambar anak berbagi mainan dan mengucapkan terima kasih">
+          <rect x="8" y="8" width="214" height="104" rx="18" fill="#FDF4FF" stroke="#E879F9" stroke-width="2.5"/>
+          <circle cx="74" cy="44" r="12" fill="#FDBA74" stroke="#7C2D12" stroke-width="2"/>
+          <path d="M60 94 L66 60 L82 60 L88 94" fill="#A855F7" stroke="#7E22CE" stroke-width="2"/>
+          <circle cx="154" cy="44" r="12" fill="#FED7AA" stroke="#7C2D12" stroke-width="2"/>
+          <path d="M140 94 L146 60 L162 60 L168 94" fill="#14B8A6" stroke="#0F766E" stroke-width="2"/>
+          <!-- Buku / mainan diserahkan -->
+          <rect x="102" y="54" width="26" height="18" rx="4" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+          <path d="M108 32 C110 26, 115 26, 115 31 C115 26, 120 26, 122 32 C122 38, 115 42, 115 42 C115 42, 108 38, 108 32 Z" fill="#F43F5E"/>
+        </svg>
+      `,
+      tandaTanyaSeru: `
+        <svg viewBox="0 0 220 120" class="w-full max-w-[220px] h-28 mx-auto" role="img" aria-label="Gambar tanda tanya dan tanda seru">
+          <rect x="8" y="8" width="204" height="104" rx="18" fill="#FEF9C3" stroke="#FACC15" stroke-width="2.5"/>
+          <circle cx="74" cy="60" r="34" fill="#FFFFFF" stroke="#0284C7" stroke-width="2.5"/>
+          <text x="74" y="75" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="44" font-weight="700" fill="#0284C7">?</text>
+          <circle cx="148" cy="60" r="34" fill="#FFFFFF" stroke="#DC2626" stroke-width="2.5"/>
+          <text x="148" y="75" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="44" font-weight="700" fill="#DC2626">!</text>
+        </svg>
+      `,
+      sukuHa: `
+        <svg viewBox="0 0 220 110" class="w-full max-w-[220px] h-24 mx-auto" role="img" aria-label="Gambar kartu suku kata ha dan harimau">
+          <rect x="8" y="8" width="204" height="94" rx="16" fill="#FFEDD5" stroke="#FB923C" stroke-width="2.5"/>
+          <rect x="28" y="24" width="66" height="62" rx="14" fill="#F97316" stroke="#9A3412" stroke-width="2.5"/>
+          <text x="61" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">ha-</text>
+          <ellipse cx="148" cy="56" rx="34" ry="24" fill="#FB923C" stroke="#9A3412" stroke-width="2.5"/>
+          <path d="M132 35 L134 45 M148 33 L148 44 M164 35 L162 45" stroke="#1E293B" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="138" cy="52" r="2.8" fill="#1E293B"/>
+          <circle cx="158" cy="52" r="2.8" fill="#1E293B"/>
+          <path d="M143 62 Q148 67 153 62" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `,
+      sukuCe: `
+        <svg viewBox="0 0 220 110" class="w-full max-w-[220px] h-24 mx-auto" role="img" aria-label="Gambar kartu suku kata ce dan celana">
+          <rect x="8" y="8" width="204" height="94" rx="16" fill="#E0F2FE" stroke="#38BDF8" stroke-width="2.5"/>
+          <rect x="28" y="24" width="66" height="62" rx="14" fill="#0284C7" stroke="#0369A1" stroke-width="2.5"/>
+          <text x="61" y="64" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">ce-</text>
+          <path d="M122 26 H176 L184 86 H156 L149 54 L142 86 H114 Z" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5" stroke-linejoin="round"/>
+        </svg>
+      `,
+      sabunMandi: `
+        <svg viewBox="0 0 220 120" class="w-full max-w-[220px] h-28 mx-auto" role="img" aria-label="Gambar sabun mandi dan gelembung bersih">
+          <rect x="8" y="8" width="204" height="104" rx="18" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2.5"/>
+          <rect x="68" y="48" width="84" height="44" rx="16" transform="rotate(-8 110 70)" fill="#F472B6" stroke="#BE185D" stroke-width="2.5"/>
+          <ellipse cx="104" cy="64" rx="18" ry="5" transform="rotate(-8 104 64)" fill="#FBCFE8"/>
+          <circle cx="62" cy="36" r="8" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+          <circle cx="156" cy="34" r="10" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+          <circle cx="172" cy="52" r="6" fill="#FFFFFF" stroke="#38BDF8" stroke-width="2"/>
+        </svg>
+      `,
+      kumanKu: `
+        <svg viewBox="0 0 220 115" class="w-full max-w-[220px] h-28 mx-auto" role="img" aria-label="Gambar suku kata ku pada kuman">
+          <rect x="8" y="8" width="204" height="99" rx="18" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2.5"/>
+          <rect x="28" y="26" width="68" height="62" rx="16" fill="#EF4444" stroke="#991B1B" stroke-width="2.5"/>
+          <text x="62" y="67" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="30" font-weight="700" fill="#FFFFFF">ku-</text>
+          <!-- Karakter kuman -->
+          <circle cx="150" cy="58" r="24" fill="#A3E635" stroke="#4D7C0F" stroke-width="2.5"/>
+          <path d="M150 34 V24 M132 42 L124 34 M168 42 L176 34 M126 58 H116 M174 58 H184" stroke="#4D7C0F" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="142" cy="54" r="3" fill="#1E293B"/>
+          <circle cx="158" cy="54" r="3" fill="#1E293B"/>
+          <path d="M142 66 Q150 61 158 66" fill="none" stroke="#1E293B" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      `,
+      makananBersih: `
+        <svg viewBox="0 0 230 120" class="w-full max-w-[230px] h-28 mx-auto" role="img" aria-label="Gambar makanan sehat di piring bersih">
+          <rect x="8" y="8" width="214" height="104" rx="18" fill="#ECFDF5" stroke="#6EE7B7" stroke-width="2.5"/>
+          <ellipse cx="115" cy="86" rx="58" ry="11" fill="#FFFFFF" stroke="#059669" stroke-width="2.5"/>
+          <!-- Apel sehat -->
+          <circle cx="96" cy="70" r="14" fill="#EF4444" stroke="#991B1B" stroke-width="2"/>
+          <path d="M96 56 V50" stroke="#78350F" stroke-width="2.5" stroke-linecap="round"/>
+          <ellipse cx="101" cy="52" rx="5" ry="2.5" fill="#22C55E"/>
+          <!-- Roti / nasi -->
+          <ellipse cx="132" cy="74" rx="18" ry="9" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+          <path d="M172 34 L176 39 L183 31" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      `,
+      burungTerbang: `
+        <svg viewBox="0 0 220 120" class="w-full max-w-[220px] h-28 mx-auto" role="img" aria-label="Gambar burung terbang di langit">
+          <rect x="8" y="8" width="204" height="104" rx="18" fill="#E0F2FE" stroke="#7DD3FC" stroke-width="2.5"/>
+          <circle cx="176" cy="30" r="12" fill="#FDE047"/>
+          <ellipse cx="110" cy="64" rx="26" ry="15" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+          <circle cx="88" cy="56" r="11" fill="#38BDF8" stroke="#0369A1" stroke-width="2.5"/>
+          <polygon points="77,56 67,59 77,62" fill="#F59E0B" stroke="#B45309" stroke-width="1.8"/>
+          <circle cx="85" cy="54" r="2.2" fill="#1E293B"/>
+          <!-- Sayap mengepak -->
+          <path d="M108 56 Q124 24 146 38 Q134 52 122 58 Z" fill="#BAE6FD" stroke="#0369A1" stroke-width="2.2" stroke-linejoin="round"/>
+          <polygon points="134,64 156,56 150,72" fill="#0284C7" stroke="#0369A1" stroke-width="2"/>
+        </svg>
+      `,
+      hurufL: `
+        <svg viewBox="0 0 220 110" class="w-full max-w-[220px] h-24 mx-auto" role="img" aria-label="Gambar huruf L dan kartu suku kata ma - li">
+          <rect x="8" y="8" width="204" height="94" rx="16" fill="#EDE9FE" stroke="#C4B5FD" stroke-width="2.5"/>
+          <rect x="30" y="24" width="64" height="62" rx="14" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+          <text x="62" y="66" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="36" font-weight="700" fill="#7C3AED">l</text>
+          <rect x="114" y="28" width="38" height="54" rx="10" fill="#DDD6FE" stroke="#6D28D9" stroke-width="2"/>
+          <text x="133" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="700" fill="#4C1D95">ma</text>
+          <rect x="158" y="28" width="38" height="54" rx="10" fill="#C4B5FD" stroke="#6D28D9" stroke-width="2"/>
+          <text x="177" y="62" text-anchor="middle" font-family="Fredoka, sans-serif" font-size="20" font-weight="700" fill="#4C1D95">li</text>
+        </svg>
+      `
+    };
+
+    /**
+     * 50 SOAL PILIHAN GANDA BARU (SET 2)
+     * Setiap pertanyaan, pilihan jawaban, contoh, dan penjelasan dibuat berbeda dari Set 1.
+     */
+    const QUESTION_BANK_SET_2 = [
+      // ==================== BAB 1: BUNYI APA? (13 SOAL) ====================
+      {
+        id: 201,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Bunyi Benda",
+        svg: "peluitWasit",
+        question: "Saat jam olahraga di sekolah, guru meniup peluit seperti gambar. Bunyi yang terdengar adalah ....",
+        options: ["Prit-prit", "Kring-kring", "Tok-tok"],
+        answer: "Prit-prit",
+        explanation: "Peluit olahraga berbunyi prit-prit sebagai tanda memulai atau menghentikan permainan."
+      },
+      {
+        id: 202,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Bunyi Hewan",
+        svg: "ayamJantan",
+        question: "Pada pagi hari, ayam jantan pada gambar berkokok dengan bunyi ....",
+        options: ["Kukuruyuk", "Meong", "Cit-cit"],
+        answer: "Kukuruyuk",
+        explanation: "Ayam jantan berkokok dengan bunyi kukuruyuk di pagi hari."
+      },
+      {
+        id: 203,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Bunyi Benda",
+        question: "Ketika ada yang mengetuk pintu kayu di ruang tamu, bunyi yang kita dengar adalah ....",
+        options: ["Tok-tok-tok", "Mbeek-mbeek", "Petok-petok"],
+        answer: "Tok-tok-tok",
+        explanation: "Ketukan pada pintu berbunyi tok-tok-tok. Biasakan mengetuk pintu dan memberi salam sebelum masuk."
+      },
+      {
+        id: 204,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Bunyi Hewan",
+        question: "Di kebun dekat rumah, kambing yang sedang makan rumput bersuara ....",
+        options: ["Mbeek", "Guk-guk", "Kring"],
+        answer: "Mbeek",
+        explanation: "Suara kambing adalah mbeek. Mendengarkan bunyi di sekitar melatih kepekaan telinga kita."
+      },
+      {
+        id: 205,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Huruf Vokal",
+        question: "Huruf vokal pertama dan terakhir dari deretan huruf vokal adalah ....",
+        options: ["a dan o", "b dan u", "e dan k"],
+        answer: "a dan o",
+        explanation: "Urutan huruf vokal adalah a, i, u, e, o. Jadi huruf awalnya a dan huruf akhirnya o."
+      },
+      {
+        id: 206,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Huruf Vokal",
+        question: "Pada kata \"mata\", huruf vokal yang muncul berulang adalah huruf ....",
+        options: ["a", "m", "t"],
+        answer: "a",
+        explanation: "Kata m-a-t-a memiliki dua huruf a yang merupakan huruf vokal."
+      },
+      {
+        id: 207,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Huruf Vokal",
+        question: "Kelompok huruf di bawah ini yang semuanya merupakan huruf vokal adalah ....",
+        options: ["i, u, e", "b, c, d", "m, n, p"],
+        answer: "i, u, e",
+        explanation: "Huruf i, u, dan e termasuk huruf vokal. Huruf b, c, d, m, n, p adalah huruf konsonan."
+      },
+      {
+        id: 208,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Huruf & Suku Kata b",
+        svg: "bolaBasket",
+        question: "Benda bulat seperti pada gambar diawali dengan suku kata ....",
+        options: ["bo- pada bo-la", "ba- pada ba-n", "bi- pada bi-ru"],
+        answer: "bo- pada bo-la",
+        explanation: "Kata bola diawali suku kata bo- (huruf b bertemu vokal o)."
+      },
+      {
+        id: 209,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Suku Kata Awalan b",
+        question: "Kata \"ba-tu\" memiliki suku kata awal berbunyi ....",
+        options: ["ba-", "bu-", "be-"],
+        answer: "ba-",
+        explanation: "Pada kata ba-tu, suku kata pertamanya adalah ba-."
+      },
+      {
+        id: 210,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Suku Kata Awalan b",
+        question: "Manakah kata yang diawali suku kata \"bi-\"?",
+        options: ["biru", "buka", "bantal"],
+        answer: "biru",
+        explanation: "Kata biru (bi-ru) diawali suku kata bi-. Buka diawali bu- dan bantal diawali ban-."
+      },
+      {
+        id: 211,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Cara Duduk & Jarak Mata",
+        svg: "membacaTerang",
+        question: "Perhatikan gambar di atas! Membaca buku sebaiknya dilakukan saat ....",
+        options: ["Duduk tegap dan cahaya cukup terang", "Berbaring miring sambil menguap", "Di tempat yang gelap gulita"],
+        answer: "Duduk tegap dan cahaya cukup terang",
+        explanation: "Posisi duduk tegap dan cahaya yang cukup terang menjaga mata serta badan tetap sehat saat membaca."
+      },
+      {
+        id: 212,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Jarak Mata Membaca",
+        question: "Apa yang sebaiknya dilakukan saat mata mulai terasa lelah ketika membaca?",
+        options: ["Mengistirahatkan mata sejenak dan melihat jauh", "Menempelkan hidung ke kertas buku", "Mengucek mata dengan tangan kotor"],
+        answer: "Mengistirahatkan mata sejenak dan melihat jauh",
+        explanation: "Istirahatkan mata sejenak jika lelah dan jangan mengucek mata dengan tangan yang belum tentu bersih."
+      },
+      {
+        id: 213,
+        bab: "Bab 1: Bunyi Apa?",
+        topik: "Menulis Nama Panggilan",
+        question: "Di sampul depan buku gambar, Sani ingin menulis nama panggilannya sendiri. Sikap Sani menunjukkan ....",
+        options: ["Kemandirian dan tanggung jawab", "Malas belajar menulis", "Meniru milik teman tanpa izin"],
+        answer: "Kemandirian dan tanggung jawab",
+        explanation: "Menulis nama panggilan sendiri di buku milik kita melatih sikap mandiri dan rapi."
+      },
+
+      // ==================== BAB 2: AYO BERMAIN! (12 SOAL) ====================
+      {
+        id: 214,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Aturan Bermain",
+        svg: "berbagiMainan",
+        question: "Saat bermain bersama di kelas seperti pada gambar, aturan penting yang harus ditaati adalah ....",
+        options: ["Tidak berebut mainan dengan teman", "Memaksa teman mengikuti kemauan sendiri", "Menyembunyikan mainan agar tidak dipakai"],
+        answer: "Tidak berebut mainan dengan teman",
+        explanation: "Tidak berebut mainan menjaga suasana bermain tetap rukun dan menyenangkan untuk semua."
+      },
+      {
+        id: 215,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Menjaga Keselamatan",
+        question: "Ketika bermain kejar-kejaran di sekolah, kita harus berhati-hati agar ....",
+        options: ["Tidak menabrak meja atau terjatuh", "Lantai menjadi basah dan licin", "Mainan tertinggal di selokan"],
+        answer: "Tidak menabrak meja atau terjatuh",
+        explanation: "Berhati-hati saat berlari dan bermain menjaga keselamatan diri sendiri maupun teman."
+      },
+      {
+        id: 216,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Aturan Bermain",
+        question: "Setelah selesai bermain balok susun bersama teman, apa yang sebaiknya dilakukan?",
+        options: ["Merapikan balok kembali ke tempatnya", "Meninggalkannya berserakan di lantai", "Membuangnya ke luar pagar"],
+        answer: "Merapikan balok kembali ke tempatnya",
+        explanation: "Merapikan mainan setelah selesai bermain adalah aturan baik agar ruangan rapi dan aman dilangkahi."
+      },
+      {
+        id: 217,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Menjaga Keselamatan",
+        question: "Benda tajam seperti gunting atau pecahan kaca saat bermain harus ....",
+        options: ["Dijauhi dan dilaporkan kepada guru atau orang tua", "Dijadikan mainan lempar-lemparan", "Dipegang sambil berlari kencang"],
+        answer: "Dijauhi dan dilaporkan kepada guru atau orang tua",
+        explanation: "Benda tajam berbahaya. Kita harus menjaga keselamatan dengan menjauhinya dan meminta bantuan orang dewasa."
+      },
+      {
+        id: 218,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Tanda Tanya (?)",
+        svg: "tandaTanyaSeru",
+        question: "Tanda baca (?) digunakan untuk menandai kalimat yang berisi ....",
+        options: ["Pertanyaan", "Perintah keras", "Ucapan selamat"],
+        answer: "Pertanyaan",
+        explanation: "Tanda tanya (?) diletakkan di akhir kalimat tanya, contohnya: \"Kapan kita mulai bermain?\""
+      },
+      {
+        id: 219,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Tanda Seru (!)",
+        question: "Kalimat \"Awas, ada genangan air!\" memakai tanda baca apa di akhirnya?",
+        options: ["Tanda seru (!)", "Tanda tanya (?)", "Tanda titik dua (:)"],
+        answer: "Tanda seru (!)",
+        explanation: "Kalimat peringatan atau ajakan seperti \"Awas, ada genangan air!\" diakhiri tanda seru (!)."
+      },
+      {
+        id: 220,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Tanda Tanya (?)",
+        question: "Manakah kalimat yang tepat diberi tanda tanya (?) di akhir kalimat?",
+        options: ["Berapa jumlah kelerengmu", "Simpanlah kelereng di kotak", "Hore, tim kita menang"],
+        answer: "Berapa jumlah kelerengmu",
+        explanation: "\"Berapa jumlah kelerengmu?\" menanyakan jumlah sehingga menggunakan tanda tanya (?)."
+      },
+      {
+        id: 221,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Kata Baik: Terima Kasih",
+        question: "Budi meminjamkan penghapus kepada Dita. Kata baik yang diucapkan Dita adalah ....",
+        options: ["Terima kasih, Budi", "Mana penghapus yang baru", "Aku tidak mau"],
+        answer: "Terima kasih, Budi",
+        explanation: "Mengucapkan terima kasih saat dipinjami atau ditolong teman adalah kebiasaan sopan dan baik."
+      },
+      {
+        id: 222,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Kata Baik: Tolong",
+        question: "Saat kesulitan membuka tutup botol minuman, kata sopan yang sebaiknya kamu ucapkan kepada kakak adalah ....",
+        options: ["Tolong bantu buka botol ini ya, Kak", "Cepat buka sekarang", "Kamu saja yang minum"],
+        answer: "Tolong bantu buka botol ini ya, Kak",
+        explanation: "Mengucapkan kata tolong saat meminta bantuan membuat permintaan terdengar ramah dan sopan."
+      },
+      {
+        id: 223,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Suku Kata ha-",
+        svg: "sukuHa",
+        question: "Perhatikan kartu dan gambar di atas! Kata \"harimau\" diawali suku kata ....",
+        options: ["ha-", "ce-", "ku-"],
+        answer: "ha-",
+        explanation: "Kata harimau diawali dengan suku kata ha-."
+      },
+      {
+        id: 224,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Suku Kata ce-",
+        svg: "sukuCe",
+        question: "Perhatikan kartu dan gambar di atas! Kata \"celana\" diawali suku kata ....",
+        options: ["ce-", "ha-", "la-"],
+        answer: "ce-",
+        explanation: "Kata celana diawali dengan suku kata ce-."
+      },
+      {
+        id: 225,
+        bab: "Bab 2: Ayo Bermain!",
+        topik: "Suku Kata ha- & ce-",
+        question: "Kata \"ha-ti\" diawali suku kata ....",
+        options: ["ha-", "ce-", "ti-"],
+        answer: "ha-",
+        explanation: "Kata hati (ha-ti) diawali suku kata ha-, sedangkan kata ceria diawali suku kata ce-."
+      },
+
+      // ==================== BAB 3: AWAS KUMAN! (12 SOAL) ====================
+      {
+        id: 226,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Menjaga Tubuh Bersih",
+        svg: "sabunMandi",
+        question: "Sabun dan air bersih seperti pada gambar berguna untuk ....",
+        options: ["Membersihkan tubuh dari kotoran dan kuman", "Mewarnai lantai kamar", "Menjadikan baju sobek"],
+        answer: "Membersihkan tubuh dari kotoran dan kuman",
+        explanation: "Mandi dan mencuci tangan memakai sabun membantu membersihkan kotoran serta kuman di tubuh."
+      },
+      {
+        id: 227,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Menjaga Tubuh Sehat",
+        question: "Setelah pulang sekolah dan bermain di luar, cara menjaga tubuh tetap sehat adalah ....",
+        options: ["Mencuci tangan, kaki, lalu mengganti baju", "Langsung tidur memakai sepatu", "Jajan sembarangan tanpa cuci tangan"],
+        answer: "Mencuci tangan, kaki, lalu mengganti baju",
+        explanation: "Membersihkan tangan dan kaki serta mengganti baju setelah bermain menjaga tubuh tetap bersih dan sehat."
+      },
+      {
+        id: 228,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Manfaat Cuci Tangan",
+        question: "Mengapa kita perlu menggosok sela-sela jari dan telapak tangan saat cuci tangan pakai sabun?",
+        options: ["Agar kuman yang menempel hilang semua", "Supaya sabun cepat habis", "Agar jari menjadi kaku"],
+        answer: "Agar kuman yang menempel hilang semua",
+        explanation: "Menggosok seluruh bagian tangan dengan sabun membuat kuman terangkat sehingga tidak masuk ke tubuh."
+      },
+      {
+        id: 229,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Manfaat Cuci Tangan",
+        question: "Tangan yang kotor lalu dipakai memegang roti sebelum dimakan dapat menyebabkan ....",
+        options: ["Kuman masuk ke tubuh dan membuat sakit", "Roti menjadi lebih besar", "Tangan menjadi bersinar"],
+        answer: "Kuman masuk ke tubuh dan membuat sakit",
+        explanation: "Makan dengan tangan kotor memudahkan kuman masuk ke tubuh. Selalu cuci tangan sebelum makan ya!"
+      },
+      {
+        id: 230,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Batuk & Bersin",
+        question: "Ketika tiba-tiba ingin bersin di dekat teman, sikap yang benar adalah ....",
+        options: ["Menutup hidung dan mulut dengan tisu atau siku bagian dalam", "Mengarahkan bersin tepat ke buku teman", "Berteriak keras-keras"],
+        answer: "Menutup hidung dan mulut dengan tisu atau siku bagian dalam",
+        explanation: "Menutup hidung dan mulut saat bersin atau batuk mencegah percikan kuman menyebar ke sekitar."
+      },
+      {
+        id: 231,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Batuk & Bersin",
+        question: "Setelah memakai tisu untuk menutup mulut saat batuk, sebaiknya tisu dibuang ke ....",
+        options: ["Tempat sampah tertutup", "Atas meja makan", "Kolong kursi kelas"],
+        answer: "Tempat sampah tertutup",
+        explanation: "Buanglah tisu bekas batuk atau bersin ke tempat sampah, lalu cuci tangan agar tetap higienis."
+      },
+      {
+        id: 232,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Memilih Makanan Bersih",
+        svg: "makananBersih",
+        question: "Makanan sehat dan bersih seperti pada gambar aman dimakan karena ....",
+        options: ["Bebas dari lalat, debu, dan kotoran", "Dibiarkan terbuka di pinggir jalan", "Sudah basi selama tiga hari"],
+        answer: "Bebas dari lalat, debu, dan kotoran",
+        explanation: "Memilih makanan yang bersih dan tidak dihinggapi lalat menjaga perut kita tetap sehat."
+      },
+      {
+        id: 233,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Memilih Makanan Bersih",
+        question: "Jika melihat kue di meja sedang dihinggapi lalat, sebaiknya kita ....",
+        options: ["Tidak memakannya dan memberi tahu orang tua", "Menepuk lalat lalu langsung memakannya", "Meletakkannya di saku baju"],
+        answer: "Tidak memakannya dan memberi tahu orang tua",
+        explanation: "Lalat dapat meninggalkan kuman pada makanan. Hindari makanan yang sudah dihinggapi lalat."
+      },
+      {
+        id: 234,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Suku Kata ku-",
+        svg: "kumanKu",
+        question: "Perhatikan gambar di atas! Kata \"kuman\" diawali dengan suku kata ....",
+        options: ["ku-", "man-", "ka-"],
+        answer: "ku-",
+        explanation: "Kata kuman terdiri dari suku kata ku dan man, diawali suku kata ku-."
+      },
+      {
+        id: 235,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Suku Kata ku-",
+        question: "Huruf vokal pada suku kata \"ku-\" adalah huruf ....",
+        options: ["u", "a", "i"],
+        answer: "u",
+        explanation: "Suku kata ku- tersusun dari huruf konsonan k dan huruf vokal u."
+      },
+      {
+        id: 236,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Suku Kata ku-",
+        question: "Kata yang memiliki suku kata awal \"ku-\" adalah ....",
+        options: ["kuda", "meja", "topi"],
+        answer: "kuda",
+        explanation: "Kata kuda (ku-da) diawali suku kata ku-."
+      },
+      {
+        id: 237,
+        bab: "Bab 3: Awas Kuman!",
+        topik: "Hidup Bersih & Sehat",
+        question: "Anak yang rajin mandi, cuci tangan, dan memilih makanan bersih akan ....",
+        options: ["Tetap sehat dan kuat belajar", "Mudah sakit perut", "Malas ke sekolah"],
+        answer: "Tetap sehat dan kuat belajar",
+        explanation: "Kebiasaan hidup bersih membuat tubuh sehat sehingga kita bisa belajar dan bermain dengan ceria."
+      },
+
+      // ==================== BAB 4: AKU BISA! (13 SOAL) ====================
+      {
+        id: 238,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Cara Hewan Bergerak",
+        svg: "burungTerbang",
+        question: "Hewan pada gambar di atas bergerak di udara dengan cara ....",
+        options: ["Terbang", "Berenang", "Melompat"],
+        answer: "Terbang",
+        explanation: "Burung terbang di udara menggunakan sayapnya."
+      },
+      {
+        id: 239,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Cara Hewan Bergerak",
+        question: "Ikan lele di kolam bergerak dengan cara ....",
+        options: ["Berenang", "Terbang", "Berjalan kaki"],
+        answer: "Berenang",
+        explanation: "Ikan bergerak di air dengan cara berenang."
+      },
+      {
+        id: 240,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Cara Hewan Bergerak",
+        question: "Katak yang sedang melompat dari tepi kolam bergerak dengan cara ....",
+        options: ["Melompat", "Merayap di tembok", "Terbang tinggi"],
+        answer: "Melompat",
+        explanation: "Katak memiliki kaki belakang panjang yang kuat untuk melompat."
+      },
+      {
+        id: 241,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Cara Hewan Bergerak",
+        question: "Sapi yang berjalan menuju padang rumput bergerak menggunakan ....",
+        options: ["Empat kakinya", "Siripnya", "Sayapnya"],
+        answer: "Empat kakinya",
+        explanation: "Sapi berjalan di darat menggunakan empat kakinya."
+      },
+      {
+        id: 242,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Mengenal Huruf l",
+        svg: "hurufL",
+        question: "Perhatikan kartu di atas! Huruf \"l\" terdapat pada suku kata ....",
+        options: ["li", "ma", "bu"],
+        answer: "li",
+        explanation: "Huruf l terdapat pada suku kata li (l-i). Suku kata ma terdiri dari m dan a."
+      },
+      {
+        id: 243,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Mengenal Huruf l",
+        question: "Kata \"lampu\" dimulai dengan huruf ....",
+        options: ["l", "r", "s"],
+        answer: "l",
+        explanation: "Kata lampu diawali dengan huruf l."
+      },
+      {
+        id: 244,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Menyusun Potongan Suku Kata",
+        question: "Potongan suku kata \"ma\" dan \"li\" jika disusun menjadi kata bilangan adalah ....",
+        options: ["lima", "lamu", "malu"],
+        answer: "lima",
+        explanation: "Susunan suku kata li + ma (atau dari potongan ma dan li yang disusun) menjadi kata lima."
+      },
+      {
+        id: 245,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Menyusun Potongan Suku Kata",
+        question: "Susunlah potongan suku kata \"ka\" dan \"ki\" menjadi bagian tubuh untuk berjalan!",
+        options: ["kaki", "kika", "kaku"],
+        answer: "kaki",
+        explanation: "Suku kata ka + ki disusun menjadi kata kaki."
+      },
+      {
+        id: 246,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Menyusun Potongan Suku Kata",
+        question: "Potongan suku kata \"su\" dan \"su\" jika digabungkan menjadi kata ....",
+        options: ["susu", "suka", "saku"],
+        answer: "susu",
+        explanation: "Gabungan suku kata su dan su menjadi kata susu."
+      },
+      {
+        id: 247,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Menyusun 3 Kata Menjadi Kalimat",
+        question: "Susunlah 3 kata acak berikut menjadi kalimat yang rapi: \"susu - minum - kakak\"",
+        options: ["Kakak minum susu", "Minum susu kakak", "Susu kakak minum"],
+        answer: "Kakak minum susu",
+        explanation: "Kalimat yang rapi dan jelas maknanya adalah \"Kakak minum susu\"."
+      },
+      {
+        id: 248,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Menyusun 3 Kata Menjadi Kalimat",
+        question: "Susunlah 3 kata acak berikut menjadi kalimat yang rapi: \"apel - makan - dani\"",
+        options: ["Dani makan apel", "Apel makan dani", "Makan apel dani"],
+        answer: "Dani makan apel",
+        explanation: "Susunan 3 kata yang rapi menjadi kalimat adalah \"Dani makan apel\"."
+      },
+      {
+        id: 249,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Menyusun 3 Kata Menjadi Kalimat",
+        question: "Susunlah 3 kata acak berikut menjadi kalimat yang rapi: \"menyapu - lani - lantai\"",
+        options: ["Lani menyapu lantai", "Lantai menyapu lani", "Menyapu lantai lani"],
+        answer: "Lani menyapu lantai",
+        explanation: "Susunan 3 kata yang rapi dan tepat maknanya adalah \"Lani menyapu lantai\"."
+      },
+      {
+        id: 250,
+        bab: "Bab 4: Aku Bisa!",
+        topik: "Semangat Belajar",
+        question: "Ketika sudah bisa membaca dan menyusun kalimat sendiri, kita sebaiknya ....",
+        options: ["Terus berlatih dengan gembira", "Berhenti belajar selamanya", "Menyombongkan diri kepada teman"],
+        answer: "Terus berlatih dengan gembira",
+        explanation: "Terus berlatih dengan gembira membuat kemampuan membaca dan menulis kita semakin lancar."
+      }
+    ];
+
+    let orderedQuestions = [];
+    let userAnswers = {};
+    let isSubmitted = false;
+    let activeBabFilter = "ALL";
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildShuffledQuestions() {
+      return shuffleArray(QUESTION_BANK_SET_2).map((q) => ({
+        ...q,
+        shuffledOptions: shuffleArray(q.options)
+      }));
+    }
+
+    function reshuffleQuiz(showNotification = false) {
+      orderedQuestions = buildShuffledQuestions();
+      userAnswers = {};
+      isSubmitted = false;
+
+      document.getElementById("scoreCardSection").classList.add("hidden");
+      document.getElementById("legendCorrect").classList.add("hidden");
+      document.getElementById("legendCorrect").classList.remove("inline-flex");
+      document.getElementById("legendWrong").classList.add("hidden");
+      document.getElementById("legendWrong").classList.remove("inline-flex");
+
+      renderAll();
+
+      if (showNotification) {
+        showBanner(
+          "🔀",
+          "Kuis Set 2 sudah diacak ulang! Yuk mulai dari awal dengan penuh semangat.",
+          "info"
+        );
+      }
+    }
+
+    function showBanner(icon, text, type = "info", actionButtons = []) {
+      const banner = document.getElementById("toastBanner");
+      const inner = document.getElementById("toastInner");
+      const iconEl = document.getElementById("toastIcon");
+      const textEl = document.getElementById("toastText");
+      const actionsEl = document.getElementById("toastActions");
+
+      inner.className = "rounded-2xl border-2 px-4 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 shadow-md";
+      if (type === "warning") {
+        inner.classList.add("bg-amber-50", "border-amber-400", "text-amber-950");
+      } else if (type === "success") {
+        inner.classList.add("bg-emerald-50", "border-emerald-400", "text-emerald-950");
+      } else {
+        inner.classList.add("bg-sky-50", "border-sky-300", "text-sky-950");
+      }
+
+      iconEl.textContent = icon;
+      textEl.textContent = text;
+      actionsEl.innerHTML = "";
+
+      actionButtons.forEach((btn) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = btn.label;
+        button.className = btn.className;
+        button.onclick = btn.onClick;
+        actionsEl.appendChild(button);
+      });
+
+      const closeBtn = document.createElement("button");
+      closeBtn.type = "button";
+      closeBtn.textContent = "Tutup";
+      closeBtn.className = "px-3 py-1.5 rounded-xl text-xs font-extrabold bg-white/80 hover:bg-white border border-slate-300 text-slate-700 cursor-pointer";
+      closeBtn.onclick = () => banner.classList.add("hidden");
+      actionsEl.appendChild(closeBtn);
+
+      banner.classList.remove("hidden");
+    }
+
+    function setBabFilter(bab) {
+      activeBabFilter = bab;
+
+      document.querySelectorAll(".bab-filter-btn").forEach((btn) => {
+        const isSelected = btn.getAttribute("data-bab") === bab;
+        if (isSelected) {
+          btn.className = "bab-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-emerald-400 text-slate-900 border-2 border-emerald-500 cursor-pointer transition";
+        } else {
+          btn.className = "bab-filter-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-extrabold bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-200 cursor-pointer transition";
+        }
+      });
+
+      renderQuestions();
+    }
+
+    function selectAnswer(questionId, optionValue) {
+      if (isSubmitted) return;
+      userAnswers[questionId] = optionValue;
+      renderQuestions();
+      updateSidebarTracker();
+    }
+
+    function jumpToQuestion(displayIndex) {
+      const q = orderedQuestions[displayIndex];
+      if (!q) return;
+
+      if (activeBabFilter !== "ALL" && q.bab !== activeBabFilter) {
+        setBabFilter("ALL");
+      }
+
+      setTimeout(() => {
+        const card = document.getElementById(`question-card-${q.id}`);
+        if (card) {
+          card.scrollIntoView({ behavior: "smooth", block: "center" });
+          card.classList.remove("highlight-pulse");
+          void card.offsetWidth;
+          card.classList.add("highlight-pulse");
+        }
+      }, 40);
+    }
+
+    function handleSubmitQuiz(forceSubmit = false) {
+      const total = orderedQuestions.length;
+      const answeredCount = Object.keys(userAnswers).length;
+      const unansweredCount = total - answeredCount;
+
+      if (!forceSubmit && unansweredCount > 0 && !isSubmitted) {
+        showBanner(
+          "📝",
+          `Masih ada ${unansweredCount} soal yang belum dijawab. Kamu boleh langsung melihat nilai atau melengkapinya dulu ya!`,
+          "warning",
+          [
+            {
+              label: "Lihat Nilai Sekarang",
+              className: "px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-500 hover:bg-emerald-600 text-white cursor-pointer",
+              onClick: () => {
+                document.getElementById("toastBanner").classList.add("hidden");
+                finalizeQuizScore();
+              }
+            }
+          ]
+        );
+        return;
+      }
+
+      finalizeQuizScore();
+    }
+
+    function finalizeQuizScore() {
+      isSubmitted = true;
+
+      let correctCount = 0;
+      let wrongCount = 0;
+      let unansweredCount = 0;
+
+      orderedQuestions.forEach((q) => {
+        const chosen = userAnswers[q.id];
+        if (!chosen) {
+          unansweredCount++;
+        } else if (chosen === q.answer) {
+          correctCount++;
+        } else {
+          wrongCount++;
+        }
+      });
+
+      const total = orderedQuestions.length;
+      const score = Math.round((correctCount / total) * 100);
+
+      let heading = "Hebat Sekali!";
+      let message = "Kamu sudah mengerjakan kuis Set 2 dengan baik. Terus berlatih setiap hari ya!";
+      let stars = "⭐⭐⭐";
+
+      if (score >= 90) {
+        heading = "Keren Sekali! Juara Kelas 1!";
+        message = "Nilai kamu sangat bagus! Kamu hebat mengenal bunyi, aturan bermain, hidup bersih, dan menyusun kalimat.";
+        stars = "⭐⭐⭐⭐⭐";
+      } else if (score >= 75) {
+        heading = "Pintar & Rajin!";
+        message = "Bagus sekali! Yuk baca pembahasan semua soal di bawah agar makin paham.";
+        stars = "⭐⭐⭐⭐";
+      } else if (score >= 50) {
+        heading = "Usaha yang Bagus!";
+        message = "Kamu sudah berani menyelesaikan tantangan ini. Pelajari pembahasannya lalu coba acak lagi ya!";
+        stars = "⭐⭐⭐";
+      } else {
+        heading = "Tetap Semangat, Pasti Bisa!";
+        message = "Yuk baca pembahasannya pelan-pelan bersama ayah, ibu, atau guru. Kamu pasti bisa!";
+        stars = "⭐⭐";
+      }
+
+      document.getElementById("finalScoreValue").textContent = score;
+      document.getElementById("scoreStars").textContent = stars;
+      document.getElementById("scoreHeading").textContent = heading;
+      document.getElementById("scoreEncouragement").textContent = message;
+      document.getElementById("statCorrectBadge").textContent = `✅ Benar: ${correctCount}`;
+      document.getElementById("statWrongBadge").textContent = `❌ Salah: ${wrongCount}`;
+      document.getElementById("statUnansweredBadge").textContent = `⬜ Kosong: ${unansweredCount}`;
+
+      document.getElementById("legendCorrect").classList.remove("hidden");
+      document.getElementById("legendCorrect").classList.add("inline-flex");
+      document.getElementById("legendWrong").classList.remove("hidden");
+      document.getElementById("legendWrong").classList.add("inline-flex");
+
+      const scoreSection = document.getElementById("scoreCardSection");
+      scoreSection.classList.remove("hidden");
+
+      renderQuestions();
+      updateSidebarTracker();
+
+      scoreSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function renderQuestions() {
+      const container = document.getElementById("questionsListContainer");
+      const optionLabels = ["A", "B", "C"];
+
+      const filteredList = orderedQuestions
+        .map((q, idx) => ({ q, displayNumber: idx + 1 }))
+        .filter(({ q }) => activeBabFilter === "ALL" || q.bab === activeBabFilter);
+
+      if (filteredList.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white border-4 border-emerald-200 rounded-3xl p-8 text-center">
+            <p class="font-kid text-xl font-bold text-slate-700">Tidak ada soal pada filter ini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filteredList
+        .map(({ q, displayNumber }) => {
+          const chosen = userAnswers[q.id];
+          const isCorrect = isSubmitted && chosen === q.answer;
+          const isWrong = isSubmitted && chosen && chosen !== q.answer;
+
+          let cardBorder = "border-emerald-200";
+          let statusPill = `<span class="px-3 py-1 rounded-full text-xs font-extrabold ${
+            chosen ? "bg-sky-100 text-sky-800 border border-sky-300" : "bg-slate-100 text-slate-600 border border-slate-200"
+          }">${chosen ? "Sudah Dikerjakan" : "Belum Dikerjakan"}</span>`;
+
+          if (isSubmitted) {
+            if (isCorrect) {
+              cardBorder = "border-emerald-400";
+              statusPill = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">✅ Benar</span>`;
+            } else if (isWrong) {
+              cardBorder = "border-rose-400";
+              statusPill = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800 border border-rose-300">❌ Salah</span>`;
+            } else {
+              cardBorder = "border-amber-400";
+              statusPill = `<span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">⚠️ Belum Dijawab</span>`;
+            }
+          }
+
+          const illustrationHtml = q.svg && SVG_ART_SET_2[q.svg]
+            ? `<div class="my-4 p-3 rounded-2xl bg-emerald-50/70 border-2 border-dashed border-emerald-200">${SVG_ART_SET_2[q.svg]}</div>`
+            : "";
+
+          const optionsHtml = q.shuffledOptions
+            .map((opt, optIdx) => {
+              const letter = optionLabels[optIdx] || String(optIdx + 1);
+              const isSelected = chosen === opt;
+              const isRightOption = q.answer === opt;
+
+              let optClass = "bg-white border-slate-200 text-slate-800";
+              let badgeClass = "bg-amber-100 text-amber-900 border-amber-300";
+              let extraMark = "";
+
+              if (!isSubmitted) {
+                if (isSelected) {
+                  optClass = "bg-sky-50 border-sky-500 ring-2 ring-sky-200 text-slate-900";
+                  badgeClass = "bg-sky-500 text-white border-sky-600";
+                }
+              } else {
+                optClass += " option-locked cursor-default";
+                if (isRightOption) {
+                  optClass = "option-locked cursor-default bg-emerald-50 border-emerald-500 ring-2 ring-emerald-200 text-emerald-950 font-bold";
+                  badgeClass = "bg-emerald-500 text-white border-emerald-600";
+                  extraMark = `<span class="ml-auto text-xs sm:text-sm font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full">✓ Jawaban Benar</span>`;
+                } else if (isSelected && !isRightOption) {
+                  optClass = "option-locked cursor-default bg-rose-50 border-rose-500 ring-2 ring-rose-200 text-rose-950 font-bold";
+                  badgeClass = "bg-rose-500 text-white border-rose-600";
+                  extraMark = `<span class="ml-auto text-xs sm:text-sm font-extrabold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full">✗ Jawaban Kamu</span>`;
+                }
+              }
+
+              const safeOptAttr = opt.replace(/"/g, "&quot;");
+
+              return `
+                <button
+                  type="button"
+                  ${isSubmitted ? "disabled" : `onclick="selectAnswer(${q.id}, &quot;${safeOptAttr}&quot;)"`}
+                  class="option-card w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 ${optClass} flex items-center gap-3.5 ${isSubmitted ? "" : "cursor-pointer"}"
+                >
+                  <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl border-2 ${badgeClass} font-kid text-base sm:text-lg font-bold flex items-center justify-center shrink-0">
+                    ${letter}
+                  </span>
+                  <span class="text-sm sm:text-base font-bold leading-snug">${opt}</span>
+                  ${extraMark}
+                </button>
+              `;
+            })
+            .join("");
+
+          const userAnswerSummary = chosen
+            ? `<span class="${chosen === q.answer ? "text-emerald-700" : "text-rose-700"} font-extrabold">"${chosen}"</span>`
+            : `<span class="text-amber-700 font-extrabold">Belum dijawab</span>`;
+
+          const explanationHtml = isSubmitted
+            ? `
+              <div class="mt-4 p-4 rounded-2xl bg-sky-50 border-2 border-sky-200 text-slate-800 space-y-1.5">
+                <div class="flex items-center gap-2 font-extrabold text-sm sm:text-base text-sky-900">
+                  <span>💡</span>
+                  <span>Pembahasan Soal No. ${displayNumber}</span>
+                </div>
+                <p class="text-xs sm:text-sm font-bold text-slate-700">
+                  Jawaban kamu: ${userAnswerSummary} • Kunci jawaban benar: <span class="text-emerald-700 font-extrabold underline decoration-2">"${q.answer}"</span>
+                </p>
+                <p class="text-xs sm:text-sm font-semibold text-slate-700 leading-relaxed">
+                  ${q.explanation}
+                </p>
+              </div>
+            `
+            : "";
+
+          return `
+            <article id="question-card-${q.id}" class="bg-white border-4 ${cardBorder} rounded-3xl p-5 sm:p-6 shadow-[0_6px_0_rgba(15,23,42,0.05)] transition-colors">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="px-3.5 py-1 rounded-xl bg-emerald-400 text-slate-900 font-kid text-sm sm:text-base font-bold">
+                    Soal ${displayNumber}
+                  </span>
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-200">
+                    ${q.bab}
+                  </span>
+                  <span class="hidden sm:inline-block px-2.5 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">
+                    ${q.topik}
+                  </span>
+                </div>
+                ${statusPill}
+              </div>
+
+              <h3 class="text-base sm:text-lg font-extrabold text-slate-800 leading-relaxed">
+                ${q.question}
+              </h3>
+
+              ${illustrationHtml}
+
+              <div class="mt-4 space-y-2.5">
+                ${optionsHtml}
+              </div>
+
+              ${explanationHtml}
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function updateSidebarTracker() {
+      const total = orderedQuestions.length;
+      let doneCount = 0;
+      let wrongCount = 0;
+
+      orderedQuestions.forEach((q) => {
+        const chosen = userAnswers[q.id];
+        if (chosen) {
+          doneCount++;
+          if (isSubmitted && chosen !== q.answer) {
+            wrongCount++;
+          }
+        }
+      });
+
+      const todoCount = total - doneCount;
+      const percent = Math.round((doneCount / total) * 100);
+
+      document.getElementById("sidebarDoneCount").textContent = doneCount;
+      document.getElementById("sidebarTodoCount").textContent = todoCount;
+      document.getElementById("sidebarWrongCount").textContent = wrongCount;
+      document.getElementById("progressPercentText").textContent = `${percent}%`;
+      document.getElementById("progressBarFill").style.width = `${percent}%`;
+
+      const gridEl = document.getElementById("numberGrid");
+      gridEl.innerHTML = orderedQuestions
+        .map((q, idx) => {
+          const displayNum = idx + 1;
+          const chosen = userAnswers[q.id];
+
+          let btnStyle = "bg-white hover:bg-emerald-50 text-slate-700 border-2 border-slate-300";
+
+          if (!isSubmitted) {
+            if (chosen) {
+              btnStyle = "bg-sky-500 hover:bg-sky-600 text-white border-2 border-sky-600 shadow-sm";
+            }
+          } else {
+            if (chosen === q.answer) {
+              btnStyle = "bg-emerald-500 hover:bg-emerald-600 text-white border-2 border-emerald-600";
+            } else if (chosen && chosen !== q.answer) {
+              btnStyle = "bg-rose-500 hover:bg-rose-600 text-white border-2 border-rose-600";
+            } else {
+              btnStyle = "bg-amber-100 hover:bg-amber-200 text-amber-900 border-2 border-amber-400";
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              onclick="jumpToQuestion(${idx})"
+              title="Ke Soal ${displayNum} (${q.bab})"
+              class="h-10 rounded-xl font-kid text-sm font-bold ${btnStyle} cursor-pointer transition transform active:scale-95 flex items-center justify-center"
+            >
+              ${displayNum}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function renderAll() {
+      renderQuestions();
+      updateSidebarTracker();
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      orderedQuestions = buildShuffledQuestions();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
